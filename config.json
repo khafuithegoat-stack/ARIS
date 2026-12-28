@@ -33,6 +33,7 @@
     ],
     "autostart": true
   },
+  "rest_minutes": 5,
   "backdrop": "wallpaper",
   "workspace": "workspace",
   "db": "hive.db",

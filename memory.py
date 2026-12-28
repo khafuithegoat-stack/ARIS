@@ -27,6 +27,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import hardware
+
 LEARNED = {"owner": None, "projects": None, "lessons": 180, "notes": 30}  # box -> days until it is set aside
 LIBRARY = ("self", "skills", "files")
 TITLES = {"owner": "About the owner", "projects": "Projects", "lessons": "Learned on this PC (may be out of date)",
@@ -114,10 +116,10 @@ def sections(text, title="", size=900):
 class Embedder:
     """Turns text into meaning with a small model on this PC, through llama.cpp's llama-server. Nothing leaves the computer."""
 
-    def __init__(self, root, exe, port=8769, log=lambda m: None):
+    def __init__(self, root, exe, port=8769, log=lambda m: None, rest=0):
         self.file, self.exe, self.port, self.log = Path(root) / "tools" / "embed" / MODEL, exe, port, log
         self.base, self.proc, self.state, self.error, self.done = f"http://127.0.0.1:{port}", None, "off", "", 0
-        self.lock = threading.Lock()
+        self.lock, self.rest = threading.Lock(), rest  # minutes without work before it sleeps
 
     def status(self):
         return {"state": self.state, "error": self.error, "mb": round(MODEL_BYTES / 1e6), "percent": int(self.done * 100 / MODEL_BYTES)}
@@ -176,6 +178,7 @@ class Embedder:
     def _launch(self):
         cmd = [self.exe(), "-m", str(self.file), "--host", "127.0.0.1", "--port", str(self.port), "--embedding", "--pooling", "cls",
                "-c", "512", "-b", "512", "-ub", "512", "-np", "1", "-t", "2", "-ngl", "0"]
+        cmd += hardware.lean_args(cmd, self.rest)
         try:
             self.proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                                          creationflags=0x08000000 if os.name == "nt" else 0)

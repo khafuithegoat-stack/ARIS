@@ -7,7 +7,6 @@ Reading from a connected app asks first (what comes back goes to whichever model
 Anything that changes, posts, sends or deletes asks every single time. Stdlib only.
 """
 import json
-import re
 import urllib.parse
 from pathlib import Path
 

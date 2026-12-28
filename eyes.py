@@ -82,7 +82,7 @@ class Eyes:
             except Exception as e:
                 out.put((False, f"{model}: {e}"))
 
-        started = 0
+        started, last = 0, 0.0
         try:
             while time.time() < end:
                 # the next model starts when the ones before failed, or haven't answered after a few seconds

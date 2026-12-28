@@ -5,6 +5,7 @@ offline. Models live in tools/voice, the speech library (sherpa-onnx) in tools/v
 standard library only."""
 import array
 import base64
+import gc
 import hashlib
 import io
 import os
@@ -38,7 +39,7 @@ class Voice:
         self.lib = Path(root) / "tools" / "voicelib"
         self.lock = threading.Lock()  # one piece of speech work at a time
         self.job, self.error, self.done_bytes, self.step = None, "", 0, ""
-        self.tts, self.tts_accent, self.stt = None, "", None
+        self.tts, self.tts_accent, self.stt, self.used = None, "", None, 0.0
 
     # ------------------------------------------------------------------ setting up
     def ready(self):
@@ -148,6 +149,7 @@ class Voice:
         return sherpa_onnx
 
     def _speaker(self, accent):
+        self.used = time.monotonic()
         if self.tts is None or self.tts_accent != accent:
             so, m = self._library_loaded(), self.models / MODELS[0][0]
             lexicon = f"{m / ('lexicon-gb-en.txt' if accent == 'b' else 'lexicon-us-en.txt')},{m / 'lexicon-zh.txt'}"
@@ -160,6 +162,7 @@ class Voice:
         return self.tts
 
     def _listener(self):
+        self.used = time.monotonic()
         if self.stt is None:
             so, m = self._library_loaded(), self.models / MODELS[1][0]
             self.stt = so.OfflineRecognizer.from_transducer(
@@ -172,6 +175,15 @@ class Voice:
         with self.lock:
             self._listener()
             self._speaker(str(voice)[:1])
+
+    def rest(self, seconds):
+        """Puts both voice models away when no call has used them for that long. The next call loads them again."""
+        if (self.tts or self.stt) and time.monotonic() - self.used > seconds and self.lock.acquire(blocking=False):
+            try:
+                self.tts = self.stt = None
+                gc.collect()
+            finally:
+                self.lock.release()
 
     def hear(self, pcm):
         """pcm: base64 of 16 kHz mono 16-bit sound. Returns the words."""

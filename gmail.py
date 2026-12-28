@@ -12,7 +12,6 @@ import email.policy
 import email.utils
 import imaplib
 import json
-import os
 import re
 import ssl
 import sys

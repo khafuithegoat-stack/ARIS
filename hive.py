@@ -21,7 +21,7 @@ import claude_link
 import standards
 from eventlog import EventLog
 from serverguard import BoundedThreadingHTTPServer, limit_for, parse_json_body, request_allowed
-from token_count import estimate_messages, estimate_tokens
+from token_count import estimate_messages
 from securedb import ProtectedSQLite
 from securefile import load_json as protected_json_load, save_json as protected_json_save
 
@@ -1154,9 +1154,6 @@ class Board:
         if not text or re.search(r"-\d+$", source or "") and self.JUNK.search(text):
             return False
         return self.mem.add(text, source, box, topic)
-
-    def all_facts(self):
-        return self.db.execute("SELECT text, source FROM facts ORDER BY ts").fetchall()
 
     # -- the owner controls their memory (piece 20): view with source and date, edit, forget
     def facts_list(self):
@@ -2529,6 +2526,14 @@ class Hive:
 
 
 # -------------------------------------------------------------- model manager
+def rest_minutes():
+    """Minutes without work before models, voices and ARIS's hidden browser give their memory back. 0 = never."""
+    try:
+        return max(0.0, float(CFG.get("rest_minutes", 5)))
+    except (TypeError, ValueError):
+        return 5.0
+
+
 class ModelManager:
     """Starts, stops and switches llama-server so the UI can pick models."""
 
@@ -2585,7 +2590,8 @@ class ModelManager:
             req = urllib.request.Request(self.base + "/v1/chat/completions", body,
                                          {"Content-Type": "application/json", "Authorization": f"Bearer {CFG.get('api_key', 'none')}"})
             with urllib.request.urlopen(req, timeout=120) as r:
-                answer = json.load(r).get("choices", [{}])[0].get("message", {}).get("content")
+                said = json.load(r).get("choices", [{}])[0].get("message", {})
+            answer = said.get("content") or said.get("reasoning_content")  # a model that thinks first hasn't answered yet after 4 pieces
             if not isinstance(answer, str) or not answer.strip():
                 return False, "model returned no chat text during startup validation"
             return True, ""
@@ -2643,6 +2649,7 @@ class ModelManager:
         SLOTS.mkdir(parents=True, exist_ok=True)
         if "--slot-save-path" not in cmd:
             cmd += ["--slot-save-path", str(SLOTS) + os.sep]
+        cmd += hardware.lean_args(cmd, rest_minutes(), 512)
         flags = 0x08000000 if os.name == "nt" else 0
         self.status, self.current, self.error = "loading", name, ""
         try:
@@ -2685,21 +2692,6 @@ class ModelManager:
                     pass
         self.proc = None
 
-    def _wait(self, proc):  # kept for compatibility with older callers/tests
-        for _ in range(600):
-            if proc is not self.proc:
-                return
-            if proc.poll() is not None:
-                self.status, self.error = "error", "llama-server stopped before becoming ready"
-                return
-            ok, why = self.capability_check()
-            if ok:
-                self.status, self.error = "ready", ""
-                return
-            self.error = why
-            time.sleep(1)
-        self.status, self.error = "error", "model took too long to pass startup validation"
-
     def stop(self):
         self._stop_process()
         self.current, self.status = None, "stopped"
@@ -2738,7 +2730,7 @@ def backdrop_file():
     return None
 
 
-BUILD = max(int((ROOT / f).stat().st_mtime) for f in ("hive.py", "proactive.py", "coder.py", "parts.py", "voice.py", "holo.html", "ui.html", "more.js", "browser.py", "connectors.py", "skills.py", "guide.py", "memory.py", "pcfiles.py", "prove.py", "planner.py", "securedb.py", "serverguard.py", "safeproxy.py", "config.py") if (ROOT / f).exists())
+BUILD = max(int((ROOT / f).stat().st_mtime) for f in ("hive.py", "proactive.py", "coder.py", "parts.py", "voice.py", "hardware.py", "holo.html", "ui.html", "more.js", "browser.py", "connectors.py", "skills.py", "guide.py", "memory.py", "pcfiles.py", "prove.py", "planner.py", "securedb.py", "serverguard.py", "safeproxy.py", "config.py") if (ROOT / f).exists())
 
 
 def largest_png(ico):
@@ -2978,7 +2970,7 @@ def serve(hive, port, background=False):
     skills.OFF = lambda: set(CFG.get("skills_off", []))
     atexit.register(hive.web.close)
 
-    mind = memory.Embedder(ROOT, mm.exe, CFG.get("memory", {}).get("port", 8769), lambda m: log("memory", m, "33", kind="quiet"))
+    mind = memory.Embedder(ROOT, mm.exe, CFG.get("memory", {}).get("port", 8769), lambda m: log("memory", m, "33", kind="quiet"), rest_minutes())
     shelf = memory.Shelf(ROOT / "knowledge")
     memory.welcome(shelf.folder)
 
@@ -3677,6 +3669,19 @@ def serve(hive, port, background=False):
     if not (cloud.active and (background or any(isinstance(v, (int, float)) for v in cloud.health.values()))):
         threading.Thread(target=mm.autostart, daemon=True).start()  # don't block the authenticated UI while the model warms
     threading.Thread(target=pro.loop, daemon=True).start()
+
+    def rest():
+        """Closes ARIS's hidden browser and puts the call voices away when nobody has used them for a while."""
+        while True:
+            time.sleep(30)
+            try:
+                if rest_minutes():
+                    talker.rest(rest_minutes() * 60)
+                    if not busy.locked():
+                        hive.web.rest(rest_minutes() * 60)
+            except Exception as e:
+                log("rest", clip(str(e), 200), "35", kind="quiet")
+    threading.Thread(target=rest, daemon=True).start()
     threading.Thread(target=cloud.retest, daemon=True).start()
     try:
         srv.serve_forever()

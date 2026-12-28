@@ -154,6 +154,7 @@ class Browser:
         self.n, self.items, self.url, self.title = 0, [], "", ""
         self.frame, self.frame_n, self.was_hidden = b"", 0, False
         self.goal, self.tainted, self.links = "", False, set()
+        self.used = 0.0  # when a page was last worked on
 
     # -- the window
     def alive(self):
@@ -228,6 +229,7 @@ class Browser:
 
     def cdp(self, method, **params):
         with self.lock:
+            self.used = time.monotonic()
             self.n += 1
             me = self.n
             self.ws.send(json.dumps({"id": me, "method": method, "params": params}))
@@ -260,6 +262,14 @@ class Browser:
         if self.proxy:
             self.proxy.close()
             self.proxy = None
+
+    def rest(self, seconds):
+        """Closes a hidden browser nobody has used for that long. A window the owner can see stays open."""
+        if self.was_hidden and self.alive() and time.monotonic() - self.used > seconds and self.lock.acquire(blocking=False):
+            try:
+                self.close()
+            finally:
+                self.lock.release()
 
     def sign_in_window(self):
         """A visible window on the same profile, for the owner to sign in to sites themselves."""

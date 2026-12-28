@@ -1673,7 +1673,6 @@ $('helpBtn').onclick = () => help(!$('help').classList.contains('show')); $('hel
 /* ================= hands on the hologram ================= */
 const fingers = new Map(); let g = null, lastTap = 0, pinch = 0, wheelY = 0, wheelX = 0, wheelAt = 0;
 function hitAgent(x, y) { if (view !== 2) return -1; let best = -1, bd = 1e9; AG.forEach((a, i) => { if (!a.alive) return; const s = project(a.pos), r = innerHeight / (2 * s[2] * tanF) * 1.0, d = Math.hypot(x - s[0], y - s[1]); if (d < Math.max(34, r) && d < bd) { bd = d; best = i; } }); return best; }
-const hitCore = (x, y) => { const s = project([0, 0, 0]); return Math.hypot(x - s[0], y - s[1]) < innerHeight / (2 * s[2] * tanF) * (view === 1 ? 1.5 : .7); };
 function dive(dir) { if (view === 3) { gapT = clamp(gapT + dir * .3, .08, 1.3); if (dir < 0 && gapT <= .09 && g?.floor) setView(2); if (g) g.floor = gapT <= .09; } else setView(view + dir); }
 let holoDrag = null;
 cv.addEventListener('pointerdown', e => {

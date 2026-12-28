@@ -12,4 +12,4 @@ Add a line starting "Why it is good:". The reason teaches the critic more than t
 The weak examples are near misses on purpose. Obviously bad work teaches a critic nothing.
 
 The examples were written by Claude, with made-up businesses. They are only for judging. Never put this folder in training data.
-`cases.json` holds 16 separate pairs of good and weak work, half of them hard, for testing the critic itself (Settings, Test the critic).
+`cases/` holds separate pairs of good and weak work, half of them hard, for testing the critic itself (Settings, Test the critic).

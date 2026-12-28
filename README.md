@@ -78,6 +78,7 @@ The UI uses a liquid-glass design. The left panel shows each agent and what it's
 - **Memory** is sorted into boxes: about you, projects, lessons and job notes. It is searched by words and by meaning, on your own PC. Say "remember that ..." to save something, and edit, move or forget anything on the Memory tab.
 - **Knowledge folder:** put documents in `knowledge/` and ask about them. While online models are on, the passages that fit your question are sent to them.
 - **Skills** in `skills/` teach ARIS how to do a kind of job. The `tool-...` ones cover its own tools.
+- After 5 minutes without work the model on your PC gives its memory back (about 6 GB for a 4B model) and wakes by itself on the next question. Change it with `"rest_minutes"` in `config.json`; 0 keeps it loaded.
 - The meaning search needs a 37 MB model (bge-small-en-v1.5, MIT licence), which is downloaded once. Turn it off with `"memory": {"meaning": false}` in `config.json`.
 
 ## Your data and security

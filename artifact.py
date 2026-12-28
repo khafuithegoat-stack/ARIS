@@ -1,6 +1,5 @@
 """Verify and safely unpack the pinned llama.cpp release asset."""
 import hashlib
-import os
 from pathlib import Path, PurePosixPath
 import stat
 import sys

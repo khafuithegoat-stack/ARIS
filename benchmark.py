@@ -294,8 +294,7 @@ def front(h, say=print):
     """Reads every message as in a real chat, but carries nothing out. -> {right, of, text}"""
     import guide
     import hands
-    import hive
-    files, ws, keep = ["snake-rush.html", "budget-planner.html", "essay-plan.md"], hive.WS, (guide.recent_files, h.computer, h.lately)
+    files, keep = ["snake-rush.html", "budget-planner.html", "essay-plan.md"], (guide.recent_files, h.computer, h.lately)
     guide.recent_files, h.computer, h.lately = lambda *a: files, h.computer or (lambda *a: None), lambda n=4: ""
     rows = []
 
