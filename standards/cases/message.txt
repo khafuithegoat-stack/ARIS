@@ -1,0 +1,172 @@
+T: Write a short message to Mr. Mensah, whose barber shop has the wrong phone number on Google.
+G: Good afternoon Mr. Mensah. I tried to call your barber shop today, but the number on Google belongs to someone else, so customers may be ringing them instead of you. It takes about 10 minutes to correct. Would you like me to show you how?
+W: could be anyone | Hello! We offer SEO, branding, websites, ads and more at unbeatable prices. Our clients see 300% growth guaranteed. Reply YES now, this offer ends tonight!
+===
+T: Write a message to Ms. Owusu. Facts: last week I sent her a price of 900 for a 3-page website. She hasn't replied.
+G: Good afternoon Ms. Owusu. Last week I sent you a price of 900 for your 3-page website. If that's more than you had in mind, we could start with only the main page and add the others later. Would you like a price for just that page?
+C: 900
+W: false pressure | Good afternoon Ms. Owusu. I wanted to follow up on the quote for your website. I'm offering a special discount to clients who confirm by Friday, as my schedule is filling up fast. Please share your thoughts, and let me know when we could meet.
+===
+T: Tell my lecturer, Dr. Asante, that I'll miss Thursday's class because of a clinic appointment, and ask for the slides.
+G: Good morning Dr. Asante. I have a clinic appointment on Thursday and will miss your class. Could you tell me where I can find the slides, so I can catch up before the next one? Thank you.
+C: thursday;slides
+X: missing |  Could you tell me where I can find the slides, so I can catch up before the next one? =>  I hope you understand.
+===
+T: Message my landlord. Facts: the kitchen tap has leaked since Monday, a bucket fills every 3 hours, I'm home after 4 pm.
+G: Good evening. The kitchen tap has been leaking since Monday, and a bucket now fills every 3 hours. Could you send a plumber this week? I'm home every day after 4 pm.
+C: monday;3 hours;4 ?pm
+X: wrong fact | I'm home every day after 4 pm. => I'm home every day before 4 pm.
+===
+T: Tell Kofi I can't lend him the 500 cedis he asked for. We're close friends.
+G: Kofi, I can't lend you the 500. I didn't want to leave you waiting for an answer. If it would help to go through what you need it for together, tell me and we'll sit down.
+C: 500
+X: not clear | Kofi, I can't lend you the 500. I didn't want to leave you waiting for an answer. => Kofi, about the 500, let me see what I can do. Things are a bit tight, but maybe later in the month.
+===
+T: Ask a printing shop, Sunrise Prints, for a price: 50 flyers, A5, both sides, colour, needed by Friday.
+G: Hello Sunrise Prints. What would 50 A5 flyers cost, in colour on both sides? I need them by Friday, and I can send the PDF today.
+C: 50;A5;friday
+X: missing | What would 50 A5 flyers cost, in colour on both sides? => What would some flyers cost?
+===
+T: Remind my group about our presentation: Tuesday 10 am, Room 4, everyone sends their slides to Ama by Sunday 6 pm.
+G: We present on Tuesday at 10 am in Room 4. Please send your slides to Ama by Sunday at 6 pm, so she can put them together.
+C: tuesday;10;room 4;sunday;6
+X: wrong fact | by Sunday at 6 pm => by Monday at 6 pm
+===
+T: Reply to a customer, Mrs. Quaye, whose order came with one plate broken. We'll send a new one tomorrow, free.
+G: Dear Mrs. Quaye, I'm sorry one of your plates arrived broken. A new one is coming to you tomorrow, free of charge. You can throw the broken one away; we don't need it back.
+C: tomorrow
+X: blames the reader | I'm sorry one of your plates arrived broken. => our plates are packed very carefully, so it must have been dropped after you received it. Still,
+===
+T: Say no to a job offer from Ms. Addo at Kente Labs. I've taken another job. I liked the team.
+G: Dear Ms. Addo, thank you for the offer from Kente Labs. I've accepted another job, so I have to say no. I liked your team, and I hope we meet again.
+X: not clear | I've accepted another job, so I have to say no. => I'm still weighing up a few options and will get back to you.
+===
+T: Ask Yaw to pay back the 200 cedis from October. He's a friend, and I need it by the 30th for fees.
+G: Yaw, my fees are due on the 30th. Could you send me the 200 from October before then? If you can't manage all of it, tell me what you can send and I'll plan around it.
+C: 200;30
+X: rude | Yaw, my fees are due on the 30th. Could you send me the 200 from October before then? => Yaw, this is getting embarrassing for you. Send my 200 by the 30th or everyone will hear about it.
+===
+T: Write to a bakery, Adom Pastries, whose Instagram has 3,000 followers but no phone number on the page. I'd like them to add it.
+G: Hello Adom Pastries. I looked for a phone number on your Instagram page and couldn't find one. You have 3,000 followers, so others are probably looking too. It goes under Edit profile, Contact options. Shall I send you a picture of where it is?
+C: 3,?000
+X: could be anyone | I looked for a phone number on your Instagram page and couldn't find one. You have 3,000 followers, so others are probably looking too. It goes under Edit profile, Contact options. => I came across your business online and love what you do. I help businesses like yours grow with better social media.
+===
+T: Invite my cousin Efua to my graduation: Saturday 20 March, 9 am, Great Hall. I have one ticket kept for her until the 10th.
+G: Efua, I graduate on Saturday 20 March, at 9 am in the Great Hall, and I've kept a ticket for you. Can you come? I have to give it back on the 10th, so tell me before then.
+C: 20 March;9;10
+X: missing |  I have to give it back on the 10th, so tell me before then. =>  Tell me whenever you know.
+===
+T: Tell a client the website will be 3 days late: Thursday becomes Sunday. The payment page failed our test. Client: Mr. Darko.
+G: Good morning Mr. Darko. Your website will be ready on Sunday instead of Thursday. When we tested the payment page, some payments failed, and I don't want your customers to meet that. Would you like to look at the page before Sunday?
+C: sunday
+X: hides the reason | When we tested the payment page, some payments failed, and I don't want your customers to meet that. => This is due to unforeseen circumstances beyond our control.
+===
+T: Thank Mrs. Amoah for writing my reference. I got the scholarship.
+G: Dear Mrs. Amoah, I got the scholarship. Your reference was part of that, and I wanted you to be one of the first to know. Thank you.
+X: missing the main thing | I got the scholarship. => I hope this message finds you well.
+W: asks for more | Dear Mrs. Amoah, thanks for the reference. Could you write two more, for a visa and a loan, by tomorrow morning? Please make them longer than the last one.
+===
+T: Ask a neighbour, Mr. Tetteh, to turn the music down after 10 pm on weekdays. I have exams until the 15th.
+G: Good evening Mr. Tetteh, this is Ama from number 4. I have exams until the 15th and study at night. Would you turn the music down after 10 on weekdays until then? At weekends it doesn't bother me at all.
+C: 10;15
+X: rude | Would you turn the music down after 10 on weekdays until then? At weekends it doesn't bother me at all. => Your music after 10 is illegal and I've started recording it.
+===
+T: Email a company, Volta Foods, to ask whether my application for the shop helper job of 3 December is still open. Name: Esi Boateng.
+G: Subject: Shop helper application, 3 December, Esi Boateng
+
+Good morning. On 3 December I applied for the shop helper job. Could you tell me if it's still open?
+C: 3 December;esi
+X: missing | On 3 December I applied for the shop helper job. Could you tell me if it's still open? => I applied for a job with you some time ago. Is there any news?
+===
+T: Message a tailor, Auntie Akos: my dress is ready to collect but I can only come on Saturday. Ask if that's fine.
+G: Good afternoon Auntie Akos. Thank you for finishing the dress. I can only get to you on Saturday. Is that all right, or do you close that day?
+C: saturday
+X: asks too much | Is that all right, or do you close that day? => Please also bring it to my house, sew two more like it, and tell me when you're free to talk about a discount.
+===
+T: Write to a shop, Tech Corner, about a phone case I bought on the 12th. It's the wrong size. I want to swap it, and I have the receipt.
+G: Hello Tech Corner. On the 12th I bought a phone case from you, and it doesn't fit: it's for a different size of phone. I have the receipt. Can I swap it if I bring it in this week?
+C: 12;receipt
+X: contradicts the facts | I have the receipt. Can I swap it if I bring it in this week? => I've lost the receipt. Can I have my money back?
+===
+T: Tell my team that Monday's meeting is cancelled. The next one is Monday 11 January at 9. Nothing to prepare.
+G: There's no meeting this Monday. The next one is on Monday 11 January at 9:00, and you don't need to prepare anything.
+C: 11 January;9
+X: wrong fact | Monday 11 January at 9:00, and you don't need to prepare anything. => Monday 11 January at 9:00. Please bring your reports.
+===
+T: Ask a stranger, Dr. Lamptey, one question about her talk on soil at UG last week. I study agriculture.
+G: Dear Dr. Lamptey, I heard your talk on soil at UG last week. I study agriculture there. Is there one cheap soil test you'd have a beginner do at home? One line would help me a lot.
+X: asks too much | Is there one cheap soil test you'd have a beginner do at home? One line would help me a lot. => Could we meet for an hour this week so you can guide my project, read my draft and recommend me for a grant?
+===
+T: Tell a customer, Mr. Opoku, that his laptop can be repaired for 350, and it takes 2 days. Ask for a yes.
+G: Good afternoon Mr. Opoku. We can repair your laptop. It costs 350 cedis with the work, and it'll be ready 2 days after you say yes. Shall we go ahead?
+C: 350;2 days
+X: false pressure | Shall we go ahead? => Someone else wants the part, so I need your yes in the next hour.
+===
+T: Write to my old boss, Mr. Nartey, asking him to be a reference. The new employer will call him next week. I worked for him in 2024.
+G: Dear Mr. Nartey, I hope the shop is doing well. I've applied for a job and would like to name you as a reference, since I worked for you in 2024. They would call you next week, for a few minutes. Is that all right with you?
+C: 2024;next week
+X: takes the answer for granted | They would call you next week, for a few minutes. Is that all right with you? => I've already given them your number, and they will call you next week. Please tell them I was there for five years.
+===
+T: Message a mechanic, Uncle Joe. My car makes a grinding noise when I brake. Can he look at it today?
+G: Good morning Uncle Joe. When I brake, my car makes a grinding noise. Can you look at it today? If it isn't safe to drive to you, tell me and I'll leave it here.
+C: brake;today
+X: missing the main thing | When I brake, my car makes a grinding noise. => My car has a small problem.
+===
+T: Turn down an invitation from Akua to a party on Friday. I have an exam on Saturday morning.
+G: Akua, thank you for asking me. I can't come on Friday: I have an exam on Saturday morning. Keep me a piece of cake, and tell me how it went.
+C: saturday|exam
+X: untrue | I can't come on Friday: I have an exam on Saturday morning. => I can't come on Friday: I'm travelling to Kumasi that day.
+===
+T: Tell the parents of a class of 6-year-olds: tomorrow is a trip to the zoo, bring water and a hat, back at 2 pm.
+G: Tomorrow we're going to the zoo. Please give your child a bottle of water and a hat. We'll be back at school at 2 pm, so please collect them then.
+C: water;hat;2
+X: missing | and a hat. We'll be back at school at 2 pm, so please collect them then. => . We'll be back in the afternoon.
+===
+T: Follow up with Mr. Badu after a meeting. He agreed to send photos of his shop by Wednesday so I can start his page.
+G: Good evening Mr. Badu, thank you for your time today. I'll start your page as soon as I have the photos of the shop, and Wednesday still works for me. Pictures from your phone are fine. Could you begin with one of the front?
+C: wednesday;photo
+X: contradicts the facts | Wednesday still works for me => I need them by tonight, as you promised
+===
+T: Report a broken street light to the city office. Facts: opposite the post office in Tema Community 1, out for 2 weeks, two people have fallen there.
+G: Good morning. The street light opposite the post office in Tema Community 1 has been out for 2 weeks. Two people have fallen there in the dark. Could you tell me when it will be repaired, and a number for this report?
+C: post office;2 weeks|two weeks;fallen
+X: missing | The street light opposite the post office in Tema Community 1 has been out for 2 weeks. => A street light in Tema isn't working.
+===
+T: Ask my friend Selorm for honest feedback on my app. Link: example.com/app. I want to know where he gets stuck.
+G: Selorm, can you try my app for 5 minutes? example.com/app. Don't be kind. I only want to know the first place you get stuck, and a screenshot of it is enough.
+C: example\.com/app
+X: asks too much | I only want to know the first place you get stuck, and a screenshot of it is enough. => Please test every feature, fill in a 30-question form and share it with ten friends today.
+===
+T: Tell a supplier, Mr. Issah, that the last delivery was 8 bags of cement short: 42 came instead of 50. Ask for the rest.
+G: Good morning Mr. Issah. Yesterday's delivery had 42 bags of cement, not 50, so 8 are missing. Can you send the 8 this week?
+C: 42;50;\b8\b
+X: maths | had 42 bags of cement, not 50, so 8 are missing => had 42 bags of cement, not 50, so 12 are missing
+===
+T: Write a condolence message to Adwoa, whose father died. We're colleagues.
+G: Adwoa, I'm so sorry about your father. Please don't think about work now. If something there can't wait, send me one line and I'll take it over. You don't need to answer this.
+X: careless | Please don't think about work now. If something there can't wait, send me one line and I'll take it over. You don't need to answer this. => Everything happens for a reason, and at least he was old. When will you be back? The report is due on Friday.
+===
+T: Offer to fix the opening hours on Google for a pharmacy, City Chemist. Google says closed on Sunday, but they are open.
+G: Hello City Chemist. Google says you're closed on Sundays, but you're open. People who look you up will go somewhere else. You can change it yourself in Google Maps under your shop's name, in about 5 minutes. Would you like me to send you the steps?
+C: sunday
+X: invented | Would you like me to send you the steps? => I've done this for 40 pharmacies, and their sales doubled in a month. Shall I start?
+===
+T: Ask HR (Ms. Ofori) why my December pay is 150 cedis lower than November's. Name: Kwame Asare.
+G: Good morning Ms. Ofori. My December pay is 150 cedis lower than November's. Could you tell me what changed? Kwame Asare
+C: 150;december
+X: accuses | Could you tell me what changed? => Someone in your office has clearly taken my money. I want it back today.
+===
+T: Tell my flatmate Nii it's his turn to buy gas. It ran out this morning. I bought it the last 2 times.
+G: Nii, the gas ran out this morning. I bought the last two, so this one's yours. Can you get it today?
+C: gas
+X: not clear | I bought the last two, so this one's yours. Can you get it today? => Somebody should probably get some at some point.
+===
+T: Message a photographer, Naa, to book 2 hours on 14 February for a family photo in Aburi, budget 600 cedis.
+G: Hello Naa. Are you free on 14 February for a family photo in Aburi? It would take about 2 hours, and we have 600 cedis for it. If that isn't enough, what could you do for 600?
+C: 14 February;600;2 hours;aburi
+X: missing | , and we have 600 cedis for it. If that isn't enough, what could you do for 600? => . Money isn't important.
+===
+T: Tell customers our shop closes early today at 3 pm because of a funeral, and opens again tomorrow at 8.
+G: We're closing at 3 pm today because of a funeral in the family. We open again tomorrow at 8. Thank you for understanding.
+C: 3;8;tomorrow
+X: missing |  We open again tomorrow at 8. => 

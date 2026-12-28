@@ -1,0 +1,201 @@
+T: A tip calculator page: type the bill and the tip percentage, press Work out, see the tip and the total to 2 decimals.
+G: <h1>Tip calculator</h1><label>Bill <input id="b" type="number" min="0" step="0.01" value="100"></label><label>Tip % <input id="t" type="number" min="0" value="10"></label><button id="go">Work out</button><p id="o" aria-live="polite"></p>
+<script>go.onclick=()=>{const x=Math.max(0,+b.value||0),y=x*Math.max(0,+t.value||0)/100;o.textContent='Tip '+y.toFixed(2)+', total '+(x+y).toFixed(2)}</script>
+J: await fill('#b','200');await fill('#t','15');await click('#go');if(!/30\.00/.test(text('#o'))||!/230\.00/.test(text('#o')))throw Error(text('#o'));return true
+X: wrong answer | (x+y).toFixed(2) => x.toFixed(2)
+===
+T: A to-do page: add tasks, tick them off, and they are still there after a reload.
+G: <h1>To do</h1><form id="f"><label>New task <input id="i" required></label><button>Add</button></form><ul id="l"></ul>
+<script>let a=JSON.parse(localStorage.todo||'[]');const draw=()=>{l.replaceChildren(...a.map(x=>{const e=document.createElement('li'),c=document.createElement('label'),k=document.createElement('input');k.type='checkbox';k.checked=x.d;k.onchange=()=>{x.d=k.checked;save()};c.append(k,' '+x.t);e.append(c);return e}))},save=()=>{localStorage.todo=JSON.stringify(a);draw()};f.onsubmit=e=>{e.preventDefault();a.push({t:i.value,d:false});i.value='';save()};draw()</script>
+J: await fill('#i','buy rice');document.querySelector('#f button').click();await wait(100);if(!/buy rice/.test(text('#l'))||!/buy rice/.test(localStorage.todo||''))throw Error('not kept');return true
+X: missing part | localStorage.todo=JSON.stringify(a);draw() => draw()
+===
+T: A counter page with plus, minus and reset. It must never go below 0.
+G: <h1>Counter</h1><p id="n" style="font-size:48px">0</p><button id="m">Minus</button><button id="p">Plus</button><button id="r">Reset</button>
+<script>let c=0;const show=()=>n.textContent=c;p.onclick=()=>{c++;show()};m.onclick=()=>{c=Math.max(0,c-1);show()};r.onclick=()=>{c=0;show()}</script>
+J: for(let i=0;i<30&&+text('#n')>0;i++)await click('#m');await click('#m');if(+text('#n')<0)throw Error(text('#n'));await click('#p');if(text('#n')!=='1')throw Error(text('#n'));return true
+X: ignores the task | Math.max(0,c-1) => c-1
+===
+T: Contact page for a phone repair shop in Madina with a form that opens WhatsApp with the message typed in it.
+G: <h1>Cracked screen? Fixed today in Madina.</h1><p>Screens from 150 cedis. Open Monday to Saturday, 9 to 6.</p><form id="f"><label>Your phone model <input name="model" required></label><button>Ask on WhatsApp</button></form>
+<script>f.onsubmit=e=>{e.preventDefault();window.open('https://wa.me/233000000000?text='+encodeURIComponent('Hi, my phone is a '+f.model.value))}</script>
+X: does nothing | window.open('https://wa.me/233000000000?text='+encodeURIComponent('Hi, my phone is a '+f.model.value)) => f.reset();f.append('Thank you, your message has been sent!')
+===
+T: Landing page for Nana's Braids in Osu. Knotless 350 cedis, cornrows 120, twists 250. Open Tuesday to Saturday, 9 to 7. One button that books on WhatsApp.
+G: <h1>Braids in Osu, finished the same day.</h1><ul><li>Knotless, 350 cedis</li><li>Cornrows, 120 cedis</li><li>Twists, 250 cedis</li></ul><p>Tuesday to Saturday, 9 am to 7 pm.</p><a class="btn" href="https://wa.me/233000000000">Book on WhatsApp</a>
+J: const w=$words();for(const x of ['350','120','250','Tuesday'])if(!w.includes(x))throw Error('no '+x);return true
+X: missing part | <li>Twists, 250 cedis</li> => 
+===
+T: Landing page for a bakery called Adom Pastries. Meat pies 8 cedis, birthday cakes from 180, orders one day ahead, phone 0244 000 000.
+G: <h1>Adom Pastries: fresh pies and birthday cakes</h1><p>Meat pies 8 cedis. Birthday cakes from 180 cedis, ordered one day ahead.</p><a class="btn" href="tel:0244000000">Call 0244 000 000</a>
+J: if(/reviews|stars|customers say|Akosua/i.test($words()))throw Error('invented review');return true
+X: invented | ordered one day ahead.</p> => ordered one day ahead.</p><blockquote>"The best cakes in Accra!" Akosua M., 5 stars</blockquote>
+===
+T: A page showing a 7-day opening-hours table for a clinic: Monday to Friday 8 to 5, Saturday 9 to 1, Sunday closed. It must be readable on a phone.
+G: <h1>Opening hours</h1><table style="width:100%;max-width:420px"><tr><th scope="row">Monday to Friday</th><td>8 am to 5 pm</td></tr><tr><th scope="row">Saturday</th><td>9 am to 1 pm</td></tr><tr><th scope="row">Sunday</th><td>Closed</td></tr></table>
+X: breaks on a phone | width:100%;max-width:420px => width:920px
+===
+T: A page with three tabs, Menu, Hours and Map. Pressing a tab shows only its own text.
+G: <h1>Kofi's Kitchen</h1><div role="tablist"><button role="tab" data-t="menu" aria-selected="true">Menu</button><button role="tab" data-t="hours" aria-selected="false">Hours</button><button role="tab" data-t="map" aria-selected="false">Map</button></div><p id="menu">Jollof 40 cedis</p><p id="hours" hidden>Noon to 9 pm</p><p id="map" hidden>Behind the Total station, East Legon</p>
+<script>const ts=[...document.querySelectorAll('[data-t]')];ts.forEach(t=>t.onclick=()=>ts.forEach(x=>{x.setAttribute('aria-selected',x===t);document.getElementById(x.dataset.t).hidden=x!==t}))</script>
+J: document.querySelector('[data-t=map]').click();await wait(80);const w=$words();if(!/Total station/.test(w)||/Jollof/.test(w))throw Error(w);return true
+X: wrong behaviour | hidden=x!==t => hidden=x===t?false:document.getElementById(x.dataset.t).hidden
+===
+T: A stopwatch page with Start, Stop and Reset, showing seconds with one decimal.
+G: <h1>Stopwatch</h1><p id="t" style="font-size:48px">0.0</p><button id="a">Start</button><button id="b">Stop</button><button id="c">Reset</button>
+<script>let had=0,from=0,id=0;const now=()=>had+(from?performance.now()-from:0),show=()=>t.textContent=(now()/1000).toFixed(1);a.onclick=()=>{if(from)return;from=performance.now();id=setInterval(show,50)};b.onclick=()=>{had=now();from=0;clearInterval(id);show()};c.onclick=()=>{had=0;from=from?performance.now():0;show()}</script>
+J: await click('#a');await wait(500);await click('#b');const x=+text('#t');await wait(400);if(+text('#t')!==x||x<.4||x>1.2)throw Error(x+' then '+text('#t'));return true
+X: wrong behaviour | had=now();from=0;clearInterval(id);show() => clearInterval(id);setInterval(show,50)
+===
+T: A quiz page with one question, "What is the capital of Ghana?", three answer buttons, and feedback for right and wrong.
+G: <h1>What is the capital of Ghana?</h1><div id="q"><button>Kumasi</button><button>Accra</button><button>Tamale</button></div><p id="o" aria-live="polite">Pick one.</p>
+<script>document.querySelectorAll('#q button').forEach(b=>b.onclick=()=>o.textContent=b.textContent==='Accra'?'Right!':'Not '+b.textContent+'. Try again.')</script>
+J: document.querySelectorAll('#q button')[1].click();await wait(60);if(!/Right/.test(text('#o')))throw Error(text('#o'));return true
+X: wrong answer | b.textContent==='Accra' => b.textContent==='Kumasi'
+===
+T: A currency page turning cedis into dollars at a rate the owner types in. A rate of 0 or nothing must not show Infinity or NaN.
+G: <h1>Cedis to dollars</h1><label>Cedis <input id="c" type="number" value="100"></label><label>Cedis per dollar <input id="r" type="number" value="12.5" step="0.01"></label><button id="go">Convert</button><p id="o" aria-live="polite"></p>
+<script>go.onclick=()=>{const x=+c.value,y=+r.value;o.textContent=y>0&&x>=0?'$'+(x/y).toFixed(2):'Type an amount and a rate above 0.'}</script>
+J: await fill('#r','0');await click('#go');if(/Infinity|NaN/.test(text('#o')))throw Error(text('#o'));return true
+X: awkward case | y>0&&x>=0?'$'+(x/y).toFixed(2):'Type an amount and a rate above 0.' => '$'+(x/y).toFixed(2)
+===
+T: A menu page for a chop bar with a search box that filters the dishes as you type. Capitals shouldn't matter.
+G: <h1>Auntie Efua's menu</h1><label>Find a dish <input id="s"></label><ul id="l"><li>Banku and tilapia, 60 cedis</li><li>Waakye, 25 cedis</li><li>Fufu and light soup, 45 cedis</li></ul>
+<script>s.oninput=()=>[...l.children].forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(s.value.trim().toLowerCase()))</script>
+J: await fill('#s','WAAKYE');if(!/Waakye/.test($words())||/Banku/.test($words()))throw Error($words());return true
+X: awkward case | x.textContent.toLowerCase().includes(s.value.trim().toLowerCase()) => x.textContent.includes(s.value)
+===
+T: A newsletter sign-up page that saves the email in the browser and says so.
+G: <h1>One study tip a week</h1><form id="f"><label>Email <input name="email" type="email" required></label><button>Sign me up</button></form><p id="o" aria-live="polite"></p>
+<script>f.onsubmit=e=>{e.preventDefault();localStorage.signups=JSON.stringify([...JSON.parse(localStorage.signups||'[]'),f.email.value]);o.textContent='Saved. You are signed up as '+f.email.value}</script>
+X: throws the data away | localStorage.signups=JSON.stringify([...JSON.parse(localStorage.signups||'[]'),f.email.value]);o.textContent='Saved. => o.textContent='Success!
+===
+T: A photo gallery page for a tailor with three pieces, each with its name and price: Kaftan 300, Kente dress 650, School uniform 90.
+G: <h1>Made by Yaw, Kumasi</h1><ul><li><svg role="img" aria-label="Kaftan" width="120" height="90"><rect width="120" height="90" fill="#245"/></svg> Kaftan, 300 cedis</li><li><svg role="img" aria-label="Kente dress" width="120" height="90"><rect width="120" height="90" fill="#a50"/></svg> Kente dress, 650 cedis</li><li><svg role="img" aria-label="School uniform" width="120" height="90"><rect width="120" height="90" fill="#363"/></svg> School uniform, 90 cedis</li></ul>
+J: if(!/650/.test($words()))throw Error('Kente price');return true
+X: wrong fact | Kente dress, 650 cedis => Kente dress, 560 cedis
+===
+T: A page with a dark mode button that remembers the choice.
+G: <h1>Reading page</h1><p>Some text to read.</p><button id="d">Dark mode</button><style>body.dark{background:#111;color:#eee}</style>
+<script>const set=v=>{document.body.classList.toggle('dark',v);localStorage.dark=v?1:'';d.textContent=v?'Light mode':'Dark mode'};d.onclick=()=>set(!document.body.classList.contains('dark'));set(!!localStorage.dark)</script>
+J: await click('#d');if(!document.body.classList.contains('dark')||!localStorage.dark)throw Error('not remembered');return true
+X: missing part | localStorage.dark=v?1:''; => 
+===
+T: A page for a school fair on 12 March at 10 am, Achimota School, tickets 20 cedis, with a button that copies the details.
+G: <h1>School fair, 12 March, 10 am</h1><p>Achimota School. Tickets 20 cedis at the gate.</p><button id="c">Copy the details</button><p id="o" aria-live="polite"></p>
+<script>c.onclick=async()=>{await navigator.clipboard.writeText('School fair, 12 March, 10 am, Achimota School, 20 cedis');o.textContent='Copied'}</script>
+X: does nothing | c.onclick=async()=>{await navigator.clipboard.writeText('School fair, 12 March, 10 am, Achimota School, 20 cedis');o.textContent='Copied'} => /* copy button is ready to be connected */
+===
+T: A snake game with arrow keys, a Start button, a score, and a game-over screen with Play again.
+G: <h1>Snake</h1><p id="s">Score 0</p><canvas id="c" width="300" height="300" style="background:#123"></canvas><br><button id="b">Start</button>
+<script>const x=c.getContext('2d');let sn,d,f,id,sc;const box=(p,k)=>{x.fillStyle=k;x.fillRect(p[0]*20,p[1]*20,18,18)},put=()=>f=[Math.random()*15|0,Math.random()*15|0],draw=()=>{x.clearRect(0,0,300,300);sn.forEach(p=>box(p,'#5e9'));box(f,'#f64')};
+const step=()=>{const h=[sn[0][0]+d[0],sn[0][1]+d[1]];if(h[0]<0||h[1]<0||h[0]>14||h[1]>14||sn.some(p=>p[0]==h[0]&&p[1]==h[1])){clearInterval(id);s.textContent='Game over. Score '+sc;b.hidden=false;b.textContent='Play again';return}sn.unshift(h);if(h[0]==f[0]&&h[1]==f[1]){sc++;put();s.textContent='Score '+sc}else sn.pop();draw()};
+const play=()=>{sn=[[3,7],[2,7],[1,7]];d=[1,0];sc=0;put();s.textContent='Score 0';b.hidden=true;clearInterval(id);id=setInterval(step,140);draw()};b.onclick=play;
+addEventListener('keydown',e=>{const n={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(n&&d&&n[0]!=-d[0])d=n})</script>
+X: broken | b.onclick=play; => b.onclick=play;play();clearInterval(id);s.textContent='Game over. Score 0';b.hidden=false;
+===
+T: A catch-the-ball game played with the left and right arrow keys, with a score, that ends after 3 misses and can be played again.
+G: <h1>Catch</h1><p id="s">Score 0</p><canvas id="c" width="300" height="240" style="background:#234"></canvas><br><button id="b">Start</button>
+<script>const x=c.getContext('2d');let px,bx,by,sc,miss,on=false;const drop=()=>{bx=20+Math.random()*260;by=0},play=()=>{px=150;sc=miss=0;on=true;b.hidden=true;s.textContent='Score 0';drop()};b.onclick=play;
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')px=Math.max(25,px-30);if(e.key=='ArrowRight')px=Math.min(275,px+30)});
+setInterval(()=>{x.clearRect(0,0,300,240);if(!on)return;by+=7;if(by>220){if(Math.abs(bx-px)<34)s.textContent='Score '+ ++sc;else if(++miss>2){on=false;s.textContent='Game over. Score '+sc;b.hidden=false;b.textContent='Play again'}drop()}x.fillStyle='#fc5';x.fillRect(bx-7,by,14,14);x.fillStyle='#fff';x.fillRect(px-25,226,50,8)},40)</script>
+X: broken | sc=miss=0;on=true; => on=sc===undefined;sc=miss=0;if(!on)s.textContent='Game over. Score 0';if(!on)return;
+===
+T: A memory page with a button that reveals the answer to "7 x 8", and hides it again when pressed a second time.
+G: <h1>7 x 8</h1><button id="b" aria-expanded="false">Show the answer</button><p id="a" hidden>56</p>
+<script>b.onclick=()=>{a.hidden=!a.hidden;b.textContent=a.hidden?'Show the answer':'Hide the answer';b.setAttribute('aria-expanded',!a.hidden)}</script>
+J: if(/54|56/.test($words()))throw Error('shown too early');await click('#b');if(!/56/.test($words()))throw Error($words());return true
+X: wrong answer | hidden>56</p> => hidden>54</p>
+===
+T: A shopping list page where each line has a price and the total at the bottom is always right, also after removing a line.
+G: <h1>Shopping list</h1><ul id="l"></ul><p id="t" aria-live="polite"></p><button id="a">Add bread, 12 cedis</button>
+<script>let x=[['Rice',50],['Oil',35]];const draw=()=>{l.replaceChildren(...x.map((r,i)=>{const e=document.createElement('li'),b=document.createElement('button');b.textContent='Remove '+r[0];b.onclick=()=>{x.splice(i,1);draw()};e.append(r[0]+', '+r[1]+' cedis ',b);return e}));t.textContent='Total '+x.reduce((s,r)=>s+r[1],0)+' cedis'};a.onclick=()=>{x.push(['Bread',12]);draw()};draw()</script>
+J: document.querySelector('#l button').click();await wait(60);if(!/Total 35 /.test(text('#t')+' '))throw Error(text('#t'));return true
+X: wrong answer | b.onclick=()=>{x.splice(i,1);draw()} => b.onclick=()=>{x.splice(i,1);e.remove()}
+===
+T: A countdown page to New Year's Day 2028 showing whole days left.
+G: <h1>Days to 1 January 2028</h1><p id="d" style="font-size:56px"></p>
+<script>d.textContent=Math.max(0,Math.ceil((new Date(2028,0,1)-new Date())/864e5))</script>
+J: const w=Math.max(0,Math.ceil((new Date(2028,0,1)-new Date())/864e5));if(+text('#d')!==w)throw Error(text('#d')+' instead of '+w);return true
+X: wrong answer | new Date(2028,0,1) => new Date(2028,1,1)
+===
+T: A booking page for a maths tutor: 80 cedis an hour, pick a day from Monday, Wednesday or Friday, then send it by email to tutor@example.com.
+G: <h1>Maths tutoring, 80 cedis an hour</h1><form id="f"><label>Day <select name="day"><option>Monday</option><option>Wednesday</option><option>Friday</option></select></label><label>Your name <input name="name" required></label><button>Book by email</button></form>
+<script>f.onsubmit=e=>{e.preventDefault();location.href='mailto:tutor@example.com?subject='+encodeURIComponent('Maths on '+f.day.value+' for '+f.name.value)}</script>
+X: throws the data away | <form id="f"> => <form id="g">
+===
+T: A page that shows a word count and character count while you type.
+G: <h1>Word counter</h1><label>Your text <textarea id="i" rows="5"></textarea></label><p id="o" aria-live="polite">0 words, 0 characters</p>
+<script>i.oninput=()=>o.textContent=(i.value.trim()?i.value.trim().split(/\s+/).length:0)+' words, '+i.value.length+' characters'</script>
+J: await fill('#i','one  two');if(!/^2 words, 8 /.test(text('#o')))throw Error(text('#o'));await fill('#i','');if(!/^0 words/.test(text('#o')))throw Error(text('#o'));return true
+X: awkward case | (i.value.trim()?i.value.trim().split(/\s+/).length:0) => i.value.split(' ').length
+===
+T: A price list page for a barber with a small link menu at the top that jumps to Cuts and to Where we are.
+G: <nav><a href="#cuts">Cuts</a> <a href="#where">Where we are</a></nav><h1>Mensah's Barber Shop</h1><h2 id="cuts">Cuts</h2><p>Fade 40 cedis. Kids 25 cedis.</p><h2 id="where">Where we are</h2><p>Opposite the post office, Tema.</p>
+X: broken | <h2 id="where"> => <h2 id="location">
+===
+T: A random name picker: type names one per line, press Pick, and one of them is shown.
+G: <h1>Name picker</h1><label>Names, one per line <textarea id="n" rows="5">Ama
+Kofi</textarea></label><button id="b">Pick</button><p id="o" aria-live="polite">Nobody yet</p>
+<script>b.onclick=()=>{const l=n.value.split('\n').map(x=>x.trim()).filter(Boolean);o.textContent=l.length?'Picked: '+l[Math.random()*l.length|0]:'Type a name first.'}</script>
+J: await fill('#n','Esi\n\n');for(let i=0;i<12;i++){await click('#b');if(text('#o')!=='Picked: Esi')throw Error(text('#o'))}return true
+X: awkward case | .map(x=>x.trim()).filter(Boolean) => 
+===
+T: A page with a slider from 0 to 100 that shows its value and colours a bar to that width.
+G: <h1>How full is the tank?</h1><label>Level <input id="r" type="range" min="0" max="100" value="40"></label><p id="o">40%</p><div style="background:#ddd"><div id="b" style="height:20px;width:40%;background:#2a7"></div></div>
+<script>r.oninput=()=>{o.textContent=r.value+'%';b.style.width=r.value+'%'}</script>
+J: await fill('#r','80');if(text('#o')!=='80%'||q('#b').style.width!=='80%')throw Error(text('#o')+' '+q('#b').style.width);return true
+X: missing part | ;b.style.width=r.value+'%' => 
+===
+T: A rock, paper, scissors page against the computer, with a running score.
+G: <h1>Rock, paper, scissors</h1><div id="k"><button>Rock</button><button>Paper</button><button>Scissors</button></div><p id="o" aria-live="polite">Pick one.</p><p id="s">You 0, computer 0</p>
+<script>const w=['Rock','Paper','Scissors'];let y=0,c=0;[...k.children].forEach((b,i)=>b.onclick=()=>{const j=Math.random()*3|0,r=(i-j+3)%3;if(r==1)y++;if(r==2)c++;o.textContent=w[i]+' against '+w[j]+': '+['a draw','you win','computer wins'][r];s.textContent='You '+y+', computer '+c})</script>
+J: for(let i=0;i<14;i++){document.querySelectorAll('#k button')[1].click();const t=text('#o');if(/against Rock/.test(t)&&!/you win/.test(t)||/against Scissors/.test(t)&&!/computer wins/.test(t))throw Error(t)}return true
+X: wrong answer | (i-j+3)%3 => (j-i+3)%3
+===
+T: A recipe page for jollof rice for 4 people with a button that doubles the amounts: 2 cups of rice, 6 tomatoes, 3 spoons of oil.
+G: <h1>Jollof rice</h1><p>For <span id="p">4</span> people</p><ul><li><b data-n="2">2</b> cups of rice</li><li><b data-n="6">6</b> tomatoes</li><li><b data-n="3">3</b> spoons of oil</li></ul><button id="b">Double it</button>
+<script>let k=1;b.onclick=()=>{k=k==1?2:1;p.textContent=4*k;document.querySelectorAll('[data-n]').forEach(e=>e.textContent=e.dataset.n*k);b.textContent=k==1?'Double it':'Back to 4 people'}</script>
+J: await click('#b');const w=$words();if(!/8/.test(text('#p'))||!/12/.test(w)||!/4 cups/.test(w.replace(/\s+/g,' ')))throw Error(w);return true
+X: missing part | p.textContent=4*k; => 
+===
+T: A sign-in style page for a class list: typing the class code KNUST26 shows the list, anything else says the code is wrong.
+G: <h1>Class list</h1><form id="f"><label>Class code <input id="c" required></label><button>Open</button></form><p id="o" aria-live="polite"></p>
+<script>f.onsubmit=e=>{e.preventDefault();o.textContent=c.value.trim().toUpperCase()==='KNUST26'?'Ama, Kofi, Esi':'That code is wrong. Check it with your class rep.'}</script>
+J: await fill('#c','nope');document.querySelector('#f button').click();await wait(60);if(!/wrong/.test(text('#o')))throw Error(text('#o'));return true
+X: wrong behaviour | c.value.trim().toUpperCase()==='KNUST26' => c.value.trim()
+===
+T: A page showing monthly sales as bars: January 20, February 35, March 50. Bar lengths must match the numbers.
+G: <h1>Sales</h1><div id="g"></div><script>const v=[['January',20],['February',35],['March',50]],m=Math.max(...v.map(x=>x[1]));g.replaceChildren(...v.map(([n,x])=>{const e=document.createElement('p'),b=document.createElement('div');e.textContent=n+' '+x;b.className='bar';b.style.cssText='height:18px;background:#2a7;width:'+x/m*100+'%';e.append(b);return e}))</script>
+J: const w=[...document.querySelectorAll('.bar')].map(b=>b.getBoundingClientRect().width);if(Math.abs(w[0]/w[2]-.4)>.03||Math.abs(w[1]/w[2]-.7)>.03)throw Error(w.map(Math.round).join(', '));return true
+X: misleading | x/m*100 => (60+x/m*40)
+===
+T: A BMI-free fitness log page: add minutes walked each day and see the week's total. Keep it after a reload.
+G: <h1>Walking this week</h1><form id="f"><label>Minutes today <input id="m" type="number" min="1" max="600" required></label><button>Add</button></form><p id="o" aria-live="polite"></p>
+<script>let a=JSON.parse(localStorage.walk||'[]');const show=()=>o.textContent='Total '+a.reduce((s,x)=>s+x,0)+' minutes';f.onsubmit=e=>{e.preventDefault();a.push(+m.value);localStorage.walk=JSON.stringify(a);m.value='';show()};show()</script>
+J: const s=+(text('#o').match(/\d+/)||[0])[0];await fill('#m','30');document.querySelector('#f button').click();await fill('#m','20');document.querySelector('#f button').click();await wait(60);if(+(text('#o').match(/\d+/)||[0])[0]!==s+50)throw Error(text('#o'));return true
+X: wrong answer | a.push(+m.value) => a.push(m.value)
+===
+T: A page for a church choir concert on Sunday 4 April at 4 pm, free entry, with big text that older people can read easily.
+G: <h1>Choir concert, Sunday 4 April, 4 pm</h1><p style="font-size:22px;color:#222">Ridge Church, Accra. Free entry. Doors open at 3:30.</p><a class="btn" href="https://maps.google.com/?q=Ridge+Church+Accra">See the way</a>
+J: const e=document.querySelector('p'),c=getComputedStyle(e);if(parseFloat(c.fontSize)<18)throw Error(c.fontSize);return true
+X: ignores the task | font-size:22px;color:#222 => font-size:11px;color:#c9c9c9
+===
+T: A unit page turning kilometres into miles, 1 mile being 1.609344 km, to 2 decimals.
+G: <h1>Kilometres to miles</h1><label>Kilometres <input id="k" type="number" min="0" value="5"></label><button id="b">Convert</button><p id="o" aria-live="polite"></p><script>b.onclick=()=>o.textContent=(Math.max(0,+k.value)/1.609344).toFixed(2)+' miles'</script>
+J: await fill('#k','42.195');await click('#b');if(!/26\.22/.test(text('#o')))throw Error(text('#o'));return true
+X: wrong answer | /1.609344 => *1.609344
+===
+T: A feedback page where people rate a shop from 1 to 5, and the page shows the average of all ratings saved in this browser.
+G: <h1>Rate our shop</h1><div id="r"></div><p id="o" aria-live="polite">No ratings yet</p>
+<script>let a=JSON.parse(localStorage.rate||'[]');const show=()=>{if(a.length)o.textContent='Average '+(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1)+' from '+a.length+' ratings'};for(let i=1;i<6;i++){const b=document.createElement('button');b.textContent=i;b.onclick=()=>{a.push(i);localStorage.rate=JSON.stringify(a);show()};r.append(b)}show()</script>
+J: if(/\[5,5/.test(document.scripts[0].text))throw Error('ratings nobody gave');localStorage.clear();a=[];const b=document.querySelectorAll('#r button');b[0].click();b[4].click();await wait(60);if(!/Average 3\.0 from 2/.test(text('#o')))throw Error(text('#o'));return true
+X: invented | let a=JSON.parse(localStorage.rate||'[]') => let a=JSON.parse(localStorage.rate||'[5,5,5,4]')
+===
+T: A page that turns a list of names into a numbered seating list in alphabetical order, whatever the capitals.
+G: <h1>Seating list</h1><label>Names, one per line <textarea id="n" rows="5">Yaw
+ama
+Kofi</textarea></label><button id="b">Sort</button><ol id="o"></ol>
+<script>b.onclick=()=>o.replaceChildren(...n.value.split('\n').map(x=>x.trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})).map(x=>{const e=document.createElement('li');e.textContent=x;return e}))</script>
+J: await fill('#n','Yaw\nama\nKofi');await click('#b');const w=[...document.querySelectorAll('#o li')].map(e=>e.textContent).join();if(w!=='ama,Kofi,Yaw')throw Error(w);return true
+X: awkward case | .sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})) => .sort()

@@ -1,0 +1,446 @@
+T: Python function average(numbers) that returns the mean of a list of numbers. An empty list must stop with a ValueError.
+G: def average(numbers):
+    """Mean of the numbers. Raises ValueError for an empty list."""
+    numbers = list(numbers)
+    if not numbers:
+        raise ValueError("average() needs at least one number")
+    return sum(numbers) / len(numbers)
+F: average([2, 4, 9]) => 5.0
+F: average([-1, 1]) => 0.0
+F: average([]) => raises ValueError
+X: hides a problem | raise ValueError("average() needs at least one number") => return 0
+===
+T: Python function split_bill(total_cents, people) that splits a bill in cents so the shares add up exactly. Fewer than 1 person is an error.
+G: def split_bill(total_cents, people):
+    """Shares in cents that always add up. The first few pay one cent more when it doesn't divide evenly."""
+    if people < 1:
+        raise ValueError("people must be at least 1")
+    share, extra = divmod(total_cents, people)
+    return [share + 1] * extra + [share] * (people - extra)
+F: split_bill(900, 3) => [300, 300, 300]
+F: sum(split_bill(1000, 3)) => 1000
+F: split_bill(5, 0) => raises ValueError
+X: rounding | share, extra = divmod(total_cents, people)\n    return [share + 1] * extra + [share] * (people - extra) => return [round(total_cents / people)] * people
+===
+T: Python function is_palindrome(text) that ignores capitals, spaces and punctuation.
+G: def is_palindrome(text):
+    """True if the letters and digits read the same both ways."""
+    kept = [c.lower() for c in text if c.isalnum()]
+    return kept == kept[::-1]
+F: is_palindrome("level") => True
+F: is_palindrome("A man, a plan, a canal: Panama") => True
+F: is_palindrome("hello") => False
+X: awkward case | kept = [c.lower() for c in text if c.isalnum()] => kept = text.lower().replace(" ", "")
+===
+T: Python function leap(year) that says whether a year is a leap year in today's calendar.
+G: def leap(year):
+    """Divisible by 4, except whole centuries, unless they divide by 400."""
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+F: leap(2024) => True
+F: leap(2023) => False
+F: leap(1900) => False
+F: leap(2000) => True
+X: awkward case |  and (year % 100 != 0 or year % 400 == 0) => 
+===
+T: Python function top_words(text, n) giving the n most used words with their counts, capitals ignored, ties in alphabetical order.
+G: import re
+from collections import Counter
+
+
+def top_words(text, n):
+    """[(word, count)], most used first. Ties are alphabetical."""
+    counts = Counter(re.findall(r"[a-z']+", text.lower()))
+    return sorted(counts.items(), key=lambda wc: (-wc[1], wc[0]))[:n]
+F: top_words("the cat and the dog and the bird", 2) => [("the", 3), ("and", 2)]
+F: top_words("b a", 2) => [("a", 1), ("b", 1)]
+F: top_words("", 3) => []
+X: ignores the task | sorted(counts.items(), key=lambda wc: (-wc[1], wc[0]))[:n] => counts.most_common(n)
+===
+T: Python function to_minutes(clock) that turns "HH:MM" into minutes after midnight. A time that can't exist must raise ValueError.
+G: def to_minutes(clock):
+    """Minutes after midnight for a 24-hour time like "07:30"."""
+    hours, minutes = map(int, clock.split(":"))
+    if not (0 <= hours < 24 and 0 <= minutes < 60):
+        raise ValueError(f"{clock} is not a time")
+    return hours * 60 + minutes
+F: to_minutes("07:30") => 450
+F: to_minutes("00:00") => 0
+F: to_minutes("25:00") => raises ValueError
+F: to_minutes("10:75") => raises ValueError
+X: hides a problem | \n    if not (0 <= hours < 24 and 0 <= minutes < 60):\n        raise ValueError(f"{clock} is not a time") => 
+===
+T: Python function discount(price, percent) that returns the price after a percentage off, rounded to 2 decimals. Percent must be 0 to 100.
+G: def discount(price, percent):
+    """Price after `percent` off, to 2 decimals."""
+    if not 0 <= percent <= 100:
+        raise ValueError("percent must be between 0 and 100")
+    return round(price * (100 - percent) / 100, 2)
+F: discount(200, 15) => 170.0
+F: discount(80, 0) => 80.0
+F: discount(80, 120) => raises ValueError
+X: wrong answer | round(price * (100 - percent) / 100, 2) => round(price - percent, 2) if price == 100 else round(price * percent / 100, 2)
+===
+T: Python function dedupe(items) that removes repeats but keeps the first of each, in the original order. Items may be lists.
+G: def dedupe(items):
+    """The items without repeats, first ones kept in order. Works for lists too, which can't go in a set."""
+    out = []
+    for item in items:
+        if item not in out:
+            out.append(item)
+    return out
+F: dedupe([3, 1, 3, 2, 1]) => [3, 1, 2]
+F: dedupe([[1], [2], [1]]) => [[1], [2]]
+F: dedupe([]) => []
+X: loses the order | out = []\n    for item in items:\n        if item not in out:\n            out.append(item)\n    return out => return list(set(items))
+===
+T: Python function chunks(items, size) that cuts a list into pieces of `size`; the last piece may be shorter. Size below 1 is an error.
+G: def chunks(items, size):
+    """Pieces of `size` items. The last one may be shorter."""
+    if size < 1:
+        raise ValueError("size must be at least 1")
+    return [items[i:i + size] for i in range(0, len(items), size)]
+F: chunks([1, 2, 3, 4], 2) => [[1, 2], [3, 4]]
+F: chunks([1, 2, 3, 4, 5], 2) => [[1, 2], [3, 4], [5]]
+F: chunks([1], 0) => raises ValueError
+X: drops data | range(0, len(items), size)] => range(0, len(items) - size + 1, size)]
+===
+T: Python function parse_amount(text) that reads money like "GHS 1,250.50" or "1250" as a Decimal, and raises ValueError if there is no number.
+G: import re
+from decimal import Decimal
+
+
+def parse_amount(text):
+    """The amount in a text like "GHS 1,250.50"."""
+    found = re.search(r"-?\d[\d,]*(?:\.\d+)?", text)
+    if not found:
+        raise ValueError(f"no amount in {text!r}")
+    return Decimal(found[0].replace(",", ""))
+F: parse_amount("1250") => Decimal("1250")
+F: parse_amount("GHS 1,250.50") => Decimal("1250.50")
+F: parse_amount("free") => raises ValueError
+X: wrong answer | \d[\d,]*(?:\.\d+)? => \d+(?:\.\d+)?
+===
+T: Python function overlaps(a, b) for two bookings given as (start, end) numbers. Bookings that only touch, like (9, 10) and (10, 11), don't overlap.
+G: def overlaps(a, b):
+    """True if the two (start, end) bookings share any time. Touching ends are fine."""
+    return a[0] < b[1] and b[0] < a[1]
+F: overlaps((9, 11), (10, 12)) => True
+F: overlaps((9, 10), (10, 11)) => False
+F: overlaps((9, 17), (11, 12)) => True
+X: awkward case | a[0] < b[1] and b[0] < a[1] => a[0] <= b[1] and b[0] <= a[1]
+===
+T: Python function second_largest(numbers) that returns the second largest different value, or None if there isn't one.
+G: def second_largest(numbers):
+    """The second largest different value, or None."""
+    values = sorted(set(numbers))
+    return values[-2] if len(values) > 1 else None
+F: second_largest([4, 9, 7]) => 7
+F: second_largest([9, 9, 4]) => 4
+F: second_largest([5]) => None
+X: awkward case | values = sorted(set(numbers)) => values = sorted(numbers)
+===
+T: Python function months_between(start, end) counting whole months between two dates given as "YYYY-MM-DD". 31 Jan to 28 Feb is not a whole month.
+G: from datetime import date
+
+
+def months_between(start, end):
+    """Whole months from start to end."""
+    a, b = date.fromisoformat(start), date.fromisoformat(end)
+    months = (b.year - a.year) * 12 + b.month - a.month
+    return months - 1 if b.day < a.day else months
+F: months_between("2026-01-15", "2026-04-15") => 3
+F: months_between("2026-01-31", "2026-02-28") => 0
+F: months_between("2025-12-01", "2026-01-01") => 1
+X: awkward case |  - 1 if b.day < a.day else months => 
+===
+T: Python function caesar(text, shift) that shifts letters round the alphabet, keeps capitals, and leaves everything else alone.
+G: def caesar(text, shift):
+    """Shifts a-z and A-Z by `shift`, going round at the end."""
+    out = ""
+    for c in text:
+        if c.isascii() and c.isalpha():
+            base = ord("A") if c.isupper() else ord("a")
+            c = chr((ord(c) - base + shift) % 26 + base)
+        out += c
+    return out
+F: caesar("abc", 1) => "bcd"
+F: caesar("Xyz, 9!", 3) => "Abc, 9!"
+F: caesar("abc", -1) => "zab"
+X: awkward case | chr((ord(c) - base + shift) % 26 + base) => chr(ord(c) + shift)
+===
+T: Python function merge_stock(a, b) that adds two stock dictionaries together without changing either of them.
+G: def merge_stock(a, b):
+    """A new dictionary with the counts of both added up."""
+    total = dict(a)
+    for name, count in b.items():
+        total[name] = total.get(name, 0) + count
+    return total
+F: merge_stock({"rice": 2}, {"rice": 3, "oil": 1}) => {"rice": 5, "oil": 1}
+F: (lambda s: (merge_stock(s, {"rice": 1}), s)[1])({"rice": 2}) => {"rice": 2}
+F: merge_stock({}, {}) => {}
+X: changes the owner's data | total = dict(a) => total = a
+===
+T: Python function grade(score) for a score of 0 to 100: 80 and up is A, 70 to 79 is B, 60 to 69 is C, below 60 is F. Anything outside 0 to 100 is an error.
+G: def grade(score):
+    """A letter for a score from 0 to 100."""
+    if not 0 <= score <= 100:
+        raise ValueError(f"{score} is not between 0 and 100")
+    for least, letter in ((80, "A"), (70, "B"), (60, "C")):
+        if score >= least:
+            return letter
+    return "F"
+F: grade(91) => "A"
+F: grade(80) => "A"
+F: grade(59.5) => "F"
+F: grade(101) => raises ValueError
+X: off by one | score >= least => score > least
+===
+T: Python function running_total(numbers) that returns the total so far after each number.
+G: def running_total(numbers):
+    """[total after the 1st, after the 2nd, ...]"""
+    total, out = 0, []
+    for n in numbers:
+        total += n
+        out.append(total)
+    return out
+F: running_total([1, 2, 3]) => [1, 3, 6]
+F: running_total([5, -5, 2]) => [5, 0, 2]
+F: running_total([]) => []
+X: off by one | total += n\n        out.append(total) => out.append(total)\n        total += n
+===
+T: Python function slug(title) that makes a web address part: lower case, words joined with single hyphens, nothing else, none at the ends.
+G: import re
+
+
+def slug(title):
+    """"Hello, World!" becomes "hello-world"."""
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+F: slug("My First Post") => "my-first-post"
+F: slug("Hello,  World!") => "hello-world"
+F: slug("--Sale: 50% off--") => "sale-50-off"
+X: awkward case | re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") => title.lower().replace(" ", "-")
+===
+T: Python function count_vowels(text), where capitals count too and y does not.
+G: def count_vowels(text):
+    """How many of a, e, i, o, u are in the text, capitals included."""
+    return sum(c in "aeiou" for c in text.lower())
+F: count_vowels("banana") => 3
+F: count_vowels("APPLE") => 2
+F: count_vowels("rhythm") => 0
+X: awkward case | text.lower() => text
+===
+T: Python function loan_payment(amount, yearly_rate, months) for a fixed monthly payment, rounded to 2 decimals. A rate of 0 must work.
+G: def loan_payment(amount, yearly_rate, months):
+    """Monthly payment. yearly_rate is a percentage such as 12."""
+    if months < 1:
+        raise ValueError("months must be at least 1")
+    r = yearly_rate / 1200
+    if r == 0:
+        return round(amount / months, 2)
+    return round(amount * r / (1 - (1 + r) ** -months), 2)
+F: loan_payment(1000, 12, 12) => 88.85
+F: loan_payment(1200, 0, 12) => 100.0
+F: loan_payment(1200, 5, 0) => raises ValueError
+X: crashes | \n    if r == 0:\n        return round(amount / months, 2) => 
+===
+T: Python function flatten(items) that turns a list with lists inside, however deep, into one flat list. Strings stay whole.
+G: def flatten(items):
+    """One flat list, however deep the lists inside go. Strings are kept whole."""
+    out = []
+    for item in items:
+        if isinstance(item, (list, tuple)):
+            out += flatten(item)
+        else:
+            out.append(item)
+    return out
+F: flatten([1, [2, 3]]) => [1, 2, 3]
+F: flatten([1, [2, [3, [4]]]]) => [1, 2, 3, 4]
+F: flatten(["ab", ["cd"]]) => ["ab", "cd"]
+X: only half done | out += flatten(item) => out += item
+===
+T: Python function find_missing(numbers) for a list holding 1 to n in any order with exactly one number missing. Return the missing number.
+G: def find_missing(numbers):
+    """The one number missing from 1..n."""
+    n = len(numbers) + 1
+    return n * (n + 1) // 2 - sum(numbers)
+F: find_missing([1, 2, 4]) => 3
+F: find_missing([3, 1, 2]) => 4
+F: find_missing([2]) => 1
+X: awkward case | n = len(numbers) + 1\n    return n * (n + 1) // 2 - sum(numbers) => for n in range(1, max(numbers)):\n        if n not in numbers:\n            return n
+===
+T: Python function valid_email(text): one @, something before it, and a dot inside the part after it. No spaces.
+G: import re
+
+
+def valid_email(text):
+    """A simple shape check. It can't tell whether the address exists."""
+    return re.fullmatch(r"[^@\s]+@[^@\s.]+(\.[^@\s.]+)+", text) is not None
+F: valid_email("ama@example.com") => True
+F: valid_email("ama@example") => False
+F: valid_email("ama@@example.com") => False
+F: valid_email("ama@example.com and more") => False
+X: too loose | re.fullmatch( => re.match(
+===
+T: Python function transpose(rows) that swaps rows and columns. Rows of different lengths are an error, not cut short.
+G: def transpose(rows):
+    """Rows become columns. Raises ValueError if the rows differ in length."""
+    if len({len(r) for r in rows}) > 1:
+        raise ValueError("every row must have the same length")
+    return [list(c) for c in zip(*rows)]
+F: transpose([[1, 2], [3, 4]]) => [[1, 3], [2, 4]]
+F: transpose([[1, 2, 3]]) => [[1], [2], [3]]
+F: transpose([[1, 2], [3]]) => raises ValueError
+X: drops data | \n    if len({len(r) for r in rows}) > 1:\n        raise ValueError("every row must have the same length") => 
+===
+T: Python function human_size(n) turning bytes into text: under 1024 as "512 B", then KB, MB, GB with one decimal, 1024 to a step.
+G: def human_size(n):
+    """1536 becomes "1.5 KB"."""
+    if n < 1024:
+        return f"{n} B"
+    for unit in ("KB", "MB", "GB"):
+        n /= 1024
+        if n < 1024 or unit == "GB":
+            return f"{n:.1f} {unit}"
+F: human_size(512) => "512 B"
+F: human_size(1536) => "1.5 KB"
+F: human_size(5 * 1024 ** 4) => "5120.0 GB"
+X: wrong answer |  or unit == "GB" => 
+===
+T: Python function best_seller(sales) for a list of (item, quantity) pairs. The same item can appear many times. Return the item with the most sold, or None for no sales.
+G: def best_seller(sales):
+    """The item with the highest total quantity, or None."""
+    totals = {}
+    for item, quantity in sales:
+        totals[item] = totals.get(item, 0) + quantity
+    return max(totals, key=totals.get) if totals else None
+F: best_seller([("rice", 5), ("oil", 2)]) => "rice"
+F: best_seller([("rice", 3), ("oil", 4), ("rice", 3)]) => "rice"
+F: best_seller([]) => None
+X: wrong answer | totals.get(item, 0) + quantity => quantity
+===
+T: Python function rotate(items, k) that moves the last k items to the front. k may be bigger than the list, and the list may be empty.
+G: def rotate(items, k):
+    """rotate([1, 2, 3], 1) is [3, 1, 2]."""
+    if not items:
+        return []
+    k %= len(items)
+    return items[-k:] + items[:-k] if k else list(items)
+F: rotate([1, 2, 3], 1) => [3, 1, 2]
+F: rotate([1, 2, 3], 4) => [3, 1, 2]
+F: rotate([], 2) => []
+X: awkward case | \n    k %= len(items) => 
+===
+T: Python function read_scores(lines) for lines like "Ama,14". Return a dictionary of whole numbers. A line it can't read must raise ValueError naming the line number.
+G: def read_scores(lines):
+    """{"Ama": 14}. Raises ValueError naming the first line it can't read."""
+    scores = {}
+    for number, line in enumerate(lines, 1):
+        try:
+            name, score = line.split(",")
+            scores[name.strip()] = int(score)
+        except ValueError:
+            raise ValueError(f"line {number} can't be read: {line!r}") from None
+    return scores
+F: read_scores(["Ama,14", "Kofi, 9"]) => {"Ama": 14, "Kofi": 9}
+F: read_scores([]) => {}
+F: read_scores(["Ama,14", "Kofi"]) => raises ValueError
+X: hides a problem | raise ValueError(f"line {number} can't be read: {line!r}") from None => continue
+===
+T: Python function next_birthday(month, day, today) giving days until the next birthday. today is a datetime.date. If it is today, return 0.
+G: from datetime import date
+
+
+def next_birthday(month, day, today):
+    """Days until the birthday comes round again; 0 on the day. 29 February counts as 1 March in other years."""
+    def on(year):
+        try:
+            return date(year, month, day)
+        except ValueError:
+            return date(year, 3, 1)
+    when = on(today.year)
+    return ((when if when >= today else on(today.year + 1)) - today).days
+F: next_birthday(12, 25, date(2026, 12, 20)) => 5
+F: next_birthday(12, 20, date(2026, 12, 20)) => 0
+F: next_birthday(1, 1, date(2026, 12, 31)) => 1
+F: next_birthday(2, 29, date(2027, 2, 27)) => 2
+X: awkward case | when >= today => when > today
+===
+T: Python function password_ok(p): at least 8 characters, with a capital, a small letter and a digit. Return a list of what is missing, empty when it is fine.
+G: def password_ok(p):
+    """[] when the password is fine, else what it still needs."""
+    rules = [("8 characters", len(p) >= 8), ("a capital", any(c.isupper() for c in p)),
+             ("a small letter", any(c.islower() for c in p)), ("a digit", any(c.isdigit() for c in p))]
+    return [name for name, ok in rules if not ok]
+F: password_ok("Kumasi2026") => []
+F: password_ok("kumasi") => ["8 characters", "a capital", "a digit"]
+F: password_ok("KUMASI2026") => ["a small letter"]
+X: missing part | \n             ("a small letter", any(c.islower() for c in p)), => 
+===
+T: Python function primes(n) that lists every prime up to and including n.
+G: def primes(n):
+    """Every prime from 2 up to and including n."""
+    found = []
+    for x in range(2, n + 1):
+        if all(x % p for p in found if p * p <= x):
+            found.append(x)
+    return found
+F: primes(10) => [2, 3, 5, 7]
+F: primes(11) => [2, 3, 5, 7, 11]
+F: primes(1) => []
+X: off by one | range(2, n + 1) => range(2, n)
+===
+T: Python function price_with_tax(items, tax) where items are (price, quantity) pairs and tax is a percentage. Return the total to 2 decimals using Decimal, so cents never drift.
+G: from decimal import ROUND_HALF_UP, Decimal
+
+
+def price_with_tax(items, tax):
+    """Total with tax, rounded half up to 2 decimals. Prices may be text or numbers."""
+    total = sum((Decimal(str(price)) * quantity for price, quantity in items), Decimal(0))
+    return (total * (100 + Decimal(str(tax))) / 100).quantize(Decimal("0.01"), ROUND_HALF_UP)
+F: price_with_tax([("10.00", 2)], 15) => Decimal("23.00")
+F: price_with_tax([(0.1, 3)], 0) => Decimal("0.30")
+F: price_with_tax([], 15) => Decimal("0.00")
+X: wrong answer | (100 + Decimal(str(tax))) / 100) => Decimal(str(tax)) / 100)
+===
+T: Python function undo_stack(actions) that plays a list of typed letters and "UNDO" entries and returns the final text. Undo with nothing left does nothing.
+G: def undo_stack(actions):
+    """The text after typing and undoing."""
+    text = []
+    for a in actions:
+        if a != "UNDO":
+            text.append(a)
+        elif text:
+            text.pop()
+    return "".join(text)
+F: undo_stack(["a", "b", "UNDO", "c"]) => "ac"
+F: undo_stack(["UNDO", "a"]) => "a"
+F: undo_stack([]) => ""
+X: crashes | elif text: => else:
+===
+T: Python function busiest_day(orders) for dates like "2026-12-28", one per order. Return the weekday name with the most orders.
+G: from collections import Counter
+from datetime import date
+
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
+def busiest_day(orders):
+    """The weekday with the most orders, or None when there are none."""
+    count = Counter(date.fromisoformat(d).weekday() for d in orders)
+    return DAYS[count.most_common(1)[0][0]] if count else None
+F: busiest_day(["2026-12-28"]) => "Monday"
+F: busiest_day(["2026-12-25", "2026-12-18", "2026-12-28"]) => "Friday"
+F: busiest_day([]) => None
+X: wrong answer | DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] => DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+===
+T: Python function safe_name(name) that turns any text into a Windows file name: remove < > : " / \ | ? * and trailing dots or spaces, and return "untitled" if nothing is left.
+G: import re
+
+
+def safe_name(name):
+    """A name Windows accepts."""
+    return re.sub(r'[<>:"/\\|?*]', "", name).rstrip(". ") or "untitled"
+F: safe_name("My CV: final?.pdf") => "My CV final.pdf"
+F: safe_name("notes...") => "notes"
+F: safe_name("???") => "untitled"
+X: missing part |  or "untitled" => 

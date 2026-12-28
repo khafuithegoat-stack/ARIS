@@ -1,0 +1,92 @@
+/* Liquid glass: tokens, type and the flat components that sit ON the glass.
+   The panes themselves are painted by liquid-glass.js on a canvas behind the page; the
+   [data-glass] elements stay transparent. Design rules: the skill's references/design.md. */
+
+@font-face{font-family:"Inter Local";src:url("fonts/InterVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  /* accent: violet by default; set --lg-accent AND LiquidGlass.init({accent}) to the same hex */
+  --lg-accent:#a08cff;--lg-accent-text:#cfc5ff;--lg-on-accent:#1d1240;
+  --lg-danger:#ff9b9b;--lg-ok:#9be3b5;
+  --lg-text:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter Local","Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --lg-display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter Local","Inter","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  /* three text levels on glass, and flat fills for things inside a pane */
+  --lg-l1:rgba(255,255,255,.97);--lg-l2:rgba(255,255,255,.8);--lg-l3:rgba(255,255,255,.62);
+  --lg-fill:rgba(255,255,255,.13);--lg-fill2:rgba(255,255,255,.2);--lg-line:rgba(255,255,255,.14);
+  --lg-radius:28px;--lg-gap:16px;--lg-pad:20px;
+  color-scheme:dark}
+
+/* The canvas lives behind everything; the app sits above it. */
+.lg-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.lg-app{position:relative;z-index:1}
+html,body{background:#121117 center/cover no-repeat}
+body{margin:0;font:400 13px/1.45 var(--lg-text);letter-spacing:-.003em;color:var(--lg-l1);
+  /* a soft shadow keeps white text legible over any part of the backdrop */
+  text-shadow:0 1px 2px rgba(0,0,0,.35),0 0 8px rgba(0,0,0,.18);
+  -webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+/* `hidden` must always hide: component display rules (grid, flex) would otherwise override it,
+   and the glass engine would keep painting a pane for an element meant to be gone */
+[hidden]{display:none !important}
+/* resets use :where() so they carry no weight: component classes below always win */
+:where(.lg-app,.lg-menu),:where(.lg-app,.lg-menu) *{box-sizing:border-box}
+:where(.lg-app,.lg-menu) :where(button,input,select,textarea){font:inherit;color:inherit;letter-spacing:inherit}
+:where(.lg-app,.lg-menu) :where(button){background:none;border:0;padding:0;cursor:pointer}
+:where(.lg-app,.lg-menu) :where(button:disabled){opacity:.4;cursor:default}
+
+/* panes: transparent boxes with a radius; the canvas draws the glass under them */
+[data-glass]{border-radius:var(--lg-radius)}
+.lg-pane{padding:var(--lg-pad)}
+.lg-capsule{border-radius:999px}
+
+/* type */
+.lg-title{font:600 15px/1.2 var(--lg-display);letter-spacing:-.012em}
+.lg-heading{font:600 22px/1.15 var(--lg-display);letter-spacing:-.02em}
+.lg-label{font:600 11px/1 var(--lg-text);letter-spacing:.05em;text-transform:uppercase;color:var(--lg-l3)}
+.lg-l2{color:var(--lg-l2)} .lg-l3{color:var(--lg-l3)} .lg-small{font-size:12px}
+
+/* buttons: only primary actions are accent glass; everything else is a flat fill or plain text */
+.lg-accent{color:var(--lg-on-accent);text-shadow:none;font:600 13px/1 var(--lg-display);letter-spacing:-.005em;
+  padding:11px 20px;border-radius:999px;white-space:nowrap}
+.lg-pill{padding:7px 13px;border-radius:999px;background:var(--lg-fill);font-size:12.5px;color:var(--lg-l2);transition:background .2s,color .2s}
+.lg-pill:hover{background:var(--lg-fill2);color:var(--lg-l1)}
+.lg-pill.on{background:rgba(255,255,255,.92);color:#16131f;text-shadow:none}
+.lg-ghost{height:34px;min-width:34px;display:inline-grid;grid-auto-flow:column;place-items:center;gap:6px;border-radius:999px;color:var(--lg-l2);padding:0 9px}
+.lg-ghost:hover{background:var(--lg-fill);color:var(--lg-l1)}
+.lg-text-btn{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--lg-l2);padding:4px 2px}
+.lg-text-btn:hover{color:var(--lg-l1)}
+
+/* segmented switch (16:9 / 9:16, Edit / Ask) */
+.lg-seg{display:inline-flex;padding:3px;gap:2px;border-radius:999px;background:var(--lg-fill)}
+.lg-seg button{padding:6px 12px;border-radius:999px;font-size:12px;color:var(--lg-l2);white-space:nowrap}
+.lg-seg button.on{background:rgba(255,255,255,.92);color:#16131f;text-shadow:none}
+
+/* contents of a pane are flat: never glass on glass, never outlined bubbles */
+.lg-chip{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;background:var(--lg-fill);font-size:12px;color:var(--lg-l2)}
+.lg-card{background:rgba(0,0,0,.16);border-radius:18px;padding:14px 16px}
+.lg-input{width:100%;border:0;outline:0;background:var(--lg-fill);border-radius:12px;padding:9px 12px;color:var(--lg-l1)}
+.lg-input::placeholder{color:var(--lg-l3)}
+.lg-input:focus{background:var(--lg-fill2)}
+.lg-sep{height:1px;background:var(--lg-line);margin:4px 0}
+svg.lg-i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-3px}
+
+/* Floating layers (menus, popovers, toasts, controls over video or text) cannot use canvas
+   glass: the canvas is behind the page, so the content they cover would show through. They
+   frost what is really under them with CSS instead. */
+/* no white edge line here either: the owner had every outline removed (references/design.md) */
+.lg-frost{background:rgba(30,27,40,.58);backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);
+  box-shadow:0 24px 70px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.25)}
+.lg-menu{position:fixed;z-index:20;border-radius:22px;padding:8px;width:280px;display:flex;flex-direction:column;gap:2px}
+.lg-menu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:9px 12px;border-radius:12px;font-size:13px}
+.lg-menu button span{font-size:11.5px;color:var(--lg-l3)}
+.lg-menu button:hover{background:var(--lg-fill)}
+.lg-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:30;padding:10px 16px;border-radius:999px;font-size:12.5px}
+
+/* Without WebGL: plain frosted panes over the picture (or a gradient for the aurora backdrop). */
+.lg-no-gl body{background:radial-gradient(circle at 18% 22%,#ff5ca0aa,transparent 45%),radial-gradient(circle at 78% 18%,#ffaa40aa,transparent 40%),
+  radial-gradient(circle at 62% 78%,#4078ffcc,transparent 50%),linear-gradient(135deg,#0e0b1f,#06121c) fixed}
+.lg-no-gl [data-glass]{background:rgba(32,30,42,.5);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
+.lg-no-gl [data-glass="accent"]{background:var(--lg-accent)}
+
+@media (prefers-reduced-transparency:reduce){
+  .lg-frost{background:rgba(30,27,40,.94)}
+}

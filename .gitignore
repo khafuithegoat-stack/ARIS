@@ -1,0 +1,81 @@
+# --- Secrets: never commit ---
+secrets.json
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+
+# --- Large model files ---
+*.gguf
+*.ggml
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+models/
+tools/
+
+# --- Runtime data, logs and local state ---
+*.log
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+aris_state.json
+evals_results.jsonl
+code_sessions/
+workspace/
+
+# --- Old manual backups (git history replaces these) ---
+backup-*/
+
+# --- Python / OS clutter ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# runtime: permission rules the owner set, action log, tasks (2026-12-19)
+permissions.json
+permissions.tmp
+workspace/shots/
+
+# the owner's Gmail app password (encrypted, still never in git)
+gmail.key
+gmail.tmp
+# the private calendar link and the Drive folder, same treatment
+calendar.key
+calendar.tmp
+drive.key
+drive.tmp
+# the Composio key
+composio.key
+composio.tmp
+
+# what Claude has cost on this PC
+claude_spend.json
+claude_spend.json.tmp
+
+# ARIS's own browser profile (its sign-ins) and connected-app state
+browser-profile/
+apps_state.json
+chats.db
+benchmark/
+
+# private exports, and the AI video editor (its own private repo)
+Claude outputs/
+editor/
+settings.json
+saved_files.json
+mcp.json
+NIGHTLY_NOTES.md

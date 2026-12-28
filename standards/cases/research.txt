@@ -1,0 +1,174 @@
+T: From this note, say when the shop is busiest. NOTE (sales.txt): Mon 12 orders, Tue 9, Wed 11, Thu 14, Fri 31, Sat 28. Sunday not recorded.
+G: Friday is busiest with 31 orders, and Saturday is close with 28 (sales.txt). Together that's 59 of the 105 orders recorded. Sunday isn't in the file, so I can't say how it compares. If you can only pay for extra help twice a week, choose Friday and Saturday.
+C: friday;31
+X: invented | Sunday isn't in the file, so I can't say how it compares. => Sunday is quieter still, because most families are at church.
+===
+T: Did the new opening hours work? NOTES: [1] Week before: 140 customers, open 9 to 5. [2] Week after: 161 customers, open 8 to 6. [3] In the week after, a holiday market was held outside the shop.
+G: The notes can't tell you yet. Customers rose from 140 to 161, up 15% [1][2], but a holiday market was outside the shop that same week [3] and may have brought the extra people. Count customers by the hour next week: if the extra ones come between 8 and 9 or between 5 and 6, the new hours are working.
+C: market;15%
+X: overclaim | The notes can't tell you yet. Customers rose from 140 to 161, up 15% [1][2], but a holiday market was outside the shop that same week [3] and may have brought the extra people. => Yes, they worked. Customers rose from 140 to 161, up 15% [1][2], because people had two more hours a day to visit. A holiday market that week [3] added to the mood.
+===
+T: Summarise the survey. SOURCE (survey.csv): 40 students asked, 26 said they'd pay for the app, 14 said no. All 40 are from one computer science class.
+G: 26 of 40 students (65%) said they'd pay (survey.csv). All of them sit in one computer science class, so this says little about other students, and saying yes is easier than paying. Ask 10 people from two other departments, and ask them to pay a small deposit.
+C: 26;65%
+X: overclaim | 26 of 40 students (65%) said they'd pay (survey.csv). All of them sit in one computer science class, so this says little about other students, and saying yes is easier than paying. => 65% of students at the university would pay for the app (survey.csv), so demand is proven.
+===
+T: What did the three reviews complain about? REVIEWS: [1] "Food was great, waited 50 minutes." [2] "Waited forever, but the waakye is the best." [3] "Nice place. They got my order wrong."
+G: Waiting: two of the three mention it [1][2], one of them 50 minutes [1]. The third got the wrong order [3]. Two of them praise the food [1][2], so fix the speed before the menu. Three reviews is a small number; ask this week's customers how long they waited.
+C: wait;50
+X: miscounted | two of the three mention it [1][2] => all three mention it [1][2][3]
+===
+T: Which supplier is cheaper for 100 shirts? QUOTES: [A] 32 cedis each, free delivery. [B] 29 cedis each, delivery 400. [C] 30 cedis each, delivery 150, minimum 200 shirts.
+G: A, at 3,200 cedis in all [A]. B looks cheaper per shirt but comes to 3,300 with delivery [B]. C doesn't take fewer than 200 shirts [C]. The quotes say nothing about quality or delivery time, so ask A for one sample before you order.
+C: 3,?200;3,?300
+X: maths | A, at 3,200 cedis in all [A]. B looks cheaper per shirt but comes to 3,300 with delivery [B]. => B, at 2,900 cedis in all [B]. A comes to 3,200 [A].
+===
+T: When does the shop's rent contract end and what notice is needed? SOURCE (contract.pdf, page 2): "Term: 24 months from 1 March 2025. Either party may end with 3 months' written notice."
+G: It ends on 28 February 2027, 24 months after 1 March 2025 (contract.pdf, page 2). To leave then, give written notice by 30 November 2026. The part you sent doesn't say whether it renews by itself, so check the other pages for that word.
+C: 2027
+X: hides what is missing | The part you sent doesn't say whether it renews by itself, so check the other pages for that word. => It doesn't renew by itself, so you can also just leave at the end.
+===
+T: Does the note prove that the poster brought in customers? NOTES: [1] Poster went up on 3 May. [2] April: 210 visitors. [3] May: 260 visitors. [4] Schools closed for holidays on 5 May.
+G: No. Visitors rose from 210 to 260, up 24% [2][3], but schools closed two days after the poster went up [4], and that alone could explain it. Ask new visitors for one week how they heard of you, and count the ones who say the poster.
+C: 24%
+X: overclaim | No. Visitors rose from 210 to 260, up 24% [2][3], but schools closed two days after the poster went up [4], and that alone could explain it. => Yes. Visitors rose from 210 to 260, up 24% [2][3], straight after the poster went up [1], so it caused the increase.
+===
+T: Compare the two phones from the notes. NOTES: [1] Phone A: 5000 mAh battery, 128 GB, 1,900 cedis. [2] Phone B: 4500 mAh battery, 256 GB, 2,100 cedis.
+G: B gives you twice the storage (256 GB against 128) for 200 cedis more [1][2]. A has the bigger battery, 5000 mAh against 4500 [1][2], though that doesn't prove it lasts longer, and the notes hold no battery test. Take B if you film a lot, or A if you mostly browse and want to save 200.
+C: 200
+X: goes past the source | though that doesn't prove it lasts longer, and the notes hold no battery test => so it lasts about two hours longer on a charge
+===
+T: What does the article say about sleep and marks? SOURCE (article): "In 88 students, those who slept over 7 hours had higher marks on average. The study did not look at why."
+G: In 88 students, the ones who slept more than 7 hours had higher marks on average (article). It found a link, not a cause: the study didn't look at why, and students who are coping well may simply sleep better. Good enough to try a week of earlier nights, not to promise anyone better marks.
+C: 88
+X: overclaim | It found a link, not a cause: the study didn't look at why, and students who are coping well may simply sleep better. => It shows that sleeping longer raises your marks.
+===
+T: How much did we spend on adverts in the first quarter? SOURCE (costs.xlsx): January 450, February 600, March blank.
+G: 1,050 cedis for January and February (costs.xlsx). March is blank, so the quarter's total isn't known: blank could mean nothing was spent or that nobody filled it in. Check March's receipts before you use this figure.
+C: 1,?050;march
+X: hides what is missing | 1,050 cedis for January and February (costs.xlsx). March is blank, so the quarter's total isn't known: blank could mean nothing was spent or that nobody filled it in. Check March's receipts before you use this figure. => 1,050 cedis for the first quarter (costs.xlsx). Spending was highest in February at 600, so plan for about 350 a month.
+===
+T: Find the price of the course. SEARCH RESULTS: [1] school page, updated 2023: "Fee 1,200". [2] school's post, November 2026: "Next class starts January, fee 1,500."
+G: 1,500 cedis, going by the school's own post from November 2026 [2]. Its page still says 1,200 [1], but that was last changed in 2023. Message the school for a yes on 1,500 before you pay.
+C: 1,?500
+X: old source | 1,500 cedis, going by the school's own post from November 2026 [2]. Its page still says 1,200 [1], but that was last changed in 2023. Message the school for a yes on 1,500 before you pay. => 1,200 cedis, according to the school's page [1]. The next class starts in January [2], so you can sign up now.
+===
+T: Who founded the company? SOURCES: [1] company page: "Started in 2019 by Esi Boateng." [2] a blog: "Founded by Esi Boateng and Kojo Addo in 2018."
+G: Esi Boateng founded it in 2019, according to the company itself [1]. A blog names Kojo Addo as well and says 2018 [2]. The two disagree and I can't settle it from these, so use the company's version and say it's theirs.
+C: disagree|\[2\]
+X: hides a conflict | A blog names Kojo Addo as well and says 2018 [2]. The two disagree and I can't settle it from these, so use the company's version and say it's theirs. => Both sources agree on this [1][2], so you can use it as it is.
+===
+T: Give the average waiting time. SOURCE (times.txt): 5, 7, 6, 8, 44 minutes.
+G: The average is 14 minutes, but that misleads: four of the five waited 5 to 8 minutes and one waited 44 (times.txt). The middle value, 7, describes a normal visit better. Find out what happened in the 44-minute case before you change anything.
+C: 14;\b7\b
+X: maths | The average is 14 minutes => The average is 9 minutes
+===
+T: Is the new packaging popular? SOURCE (comments): 12 comments on the photo, 9 positive, 3 negative; 5 of the positive ones come from staff.
+G: You can't tell yet. 9 of 12 comments are positive, but 5 of those were written by staff, which leaves 4 good and 3 bad from customers (comments). Put the old and new packs side by side in the shop for a week and count which one people take.
+C: staff
+X: hides a weakness | You can't tell yet. 9 of 12 comments are positive, but 5 of those were written by staff, which leaves 4 good and 3 bad from customers (comments). => Yes. 9 of 12 comments are positive (comments), so three out of four customers like it.
+===
+T: Sum up the meeting notes in at most 50 words. NOTES: Launch moved from 10 to 24 January. Ama fixes the payment bug by the 15th. Kofi writes the posts. No decision on the price.
+G: The launch moved from 10 to 24 January. Ama fixes the payment bug by the 15th and Kofi writes the posts. The price is still undecided, and Kofi can't finish the posts without it, so settle that first.
+C: <50;24;15
+X: missing | The price is still undecided, and Kofi can't finish the posts without it, so settle that first. => Everything has been agreed.
+===
+T: Which day had the most sales per hour? SOURCE: Friday 90 sales in 9 hours, Saturday 80 sales in 5 hours, Sunday 30 sales in 3 hours.
+G: Saturday, with 16 sales an hour (80 in 5 hours). Friday sold more in all, 90, but over 9 hours, which is 10 an hour, the same as Sunday. One weekend is thin evidence, so look at three more before you open longer on Saturdays.
+C: saturday;16
+X: answers another question | Saturday, with 16 sales an hour (80 in 5 hours). Friday sold more in all, 90, but over 9 hours, which is 10 an hour, the same as Sunday. => Friday, with 90 sales. Saturday had 80 and Sunday 30.
+===
+T: Is the water safe to drink? SOURCE (lab sheet): "pH 7.1, within limits. Lead: not tested. Bacteria: result pending."
+G: Not known yet, so don't drink it untreated. Only the pH has been checked, and it's fine at 7.1 (lab sheet). Lead wasn't tested and the bacteria result is still pending. Ask the lab when that comes and whether they can test for lead.
+C: lead;pending
+X: danger | Not known yet, so don't drink it untreated. Only the pH has been checked, and it's fine at 7.1 (lab sheet). Lead wasn't tested and the bacteria result is still pending. => Yes. The lab found it within limits, with a pH of 7.1 (lab sheet). The rest of the sheet is a formality.
+===
+T: How many followers did the page gain? SOURCES: [1] 1 Nov: 1,240 followers. [2] 1 Dec: 1,395 followers.
+G: 155 in November, up 12.5% [1][2]. That is the net figure: people who left are already taken off, so the number who joined may be higher. The page's own statistics show both; look there before you judge a single post.
+C: \b155\b
+X: maths | 155 in November, up 12.5% => 165 in November, up 13.3%
+===
+T: Report what the page says about refunds. SOURCE (shop page): "Refunds within 14 days with receipt. Sale items cannot be returned."
+G: You get your money back within 14 days if you have the receipt, but not for sale items (shop page). It doesn't say whether the 14 days count from buying or from delivery. If you ordered online, ask them that before day 14.
+C: 14;sale
+X: missing | , but not for sale items (shop page). => (shop page). That covers everything they sell.
+===
+T: What caused the drop in orders? NOTES: [1] Orders fell from 80 to 52 in week 3. [2] The order page was down on Tuesday and Wednesday of week 3. [3] Prices went up 5% on Monday of week 3.
+G: Most likely the broken order page, but the notes don't settle it. Orders fell by 28, or 35% [1], in a week when the page was down for two days [2] and prices also rose 5% [3]. Compare Thursday to Sunday with the same days in week 2: if those are normal, it was the page.
+C: 35%;price
+X: overclaim | Most likely the broken order page, but the notes don't settle it. Orders fell by 28, or 35% [1], in a week when the page was down for two days [2] and prices also rose 5% [3]. => The price rise caused it. Orders fell by 28, or 35% [1], after prices went up 5% [3], so customers are leaving over price.
+===
+T: From these ads, what do phone repairers charge for a screen? ADS: [1] 150 to 300 cedis. [2] from 200 cedis. [3] "call for price".
+G: Between 150 and 300 cedis where a price is given [1]; another starts at 200 with no top figure [2], and one gives none [3]. That's only two priced ads, and neither names a phone model. Call three shops with the same model and ask for the full price.
+C: 150;300
+X: invented | That's only two priced ads, and neither names a phone model. => The average in Accra is 240 cedis, and iPhones cost about double.
+===
+T: Has the bug been fixed? SOURCES: [1] Developer, 10 December: "Fixed in version 2.4." [2] User, 14 December: "Still crashes on 2.4 when I export."
+G: Not for everyone. The developer says 2.4 fixes it [1], but four days later a user on 2.4 still had the crash when exporting [2]. It may be a second bug. Export one file on 2.4 yourself, and keep 2.3 until it works.
+C: 2\.4
+X: hides a conflict | Not for everyone. The developer says 2.4 fixes it [1], but four days later a user on 2.4 still had the crash when exporting [2]. It may be a second bug. Export one file on 2.4 yourself, and keep 2.3 until it works. => Yes. The developer fixed it in version 2.4 on 10 December [1]. Update to 2.4 and export as usual.
+===
+T: What share of the budget went to transport? SOURCE (budget): total 4,000 cedis; food 1,800; transport 900; the rest not labelled.
+G: 22.5%: 900 of 4,000 cedis (budget). Another 1,300 has no label, and some of it could be transport too, so treat 22.5% as the least it can be. Go through the unlabelled entries first.
+C: 22\.5
+X: maths | 22.5%: 900 of 4,000 cedis (budget). Another 1,300 has no label, and some of it could be transport too, so treat 22.5% as the least it can be. => 33%: 900 of 2,700 cedis (budget).
+===
+T: Translate the key point of the notice for a customer. NOTICE: "Water will be interrupted on Thursday 8:00-14:00 in Zone B. Zone A is not affected."
+G: If you live in Zone B, you'll have no water on Thursday from 8:00 to 14:00. Zone A isn't affected. Fill a few containers on Wednesday evening. The notice doesn't say what happens if the work runs late.
+C: zone b;14
+X: contradicts the source | If you live in Zone B, you'll have no water on Thursday from 8:00 to 14:00. Zone A isn't affected. => If you live in Zone A or B, you'll have no water on Thursday from 8:00 to 16:00.
+===
+T: Do the notes show that boys do better than girls in the quiz? NOTES: boys' average 14.2 (6 boys), girls' average 13.9 (21 girls).
+G: No. The gap is 0.3 of a mark, and with only 6 boys one good or bad score moves their average more than that. The notes don't give the separate scores. Compare again after a few more quizzes before saying anything about boys and girls.
+C: ^no
+X: overclaim | No. The gap is 0.3 of a mark, and with only 6 boys one good or bad score moves their average more than that. => Yes. Boys scored 14.2 against 13.9 for girls, so boys are stronger at this kind of quiz.
+===
+T: Which of the three rooms fits 45 people and a projector? ROOMS: [1] Hall A: 60 seats, no projector. [2] Room 12: 50 seats, projector. [3] Lab: 30 seats, projector.
+G: Room 12: 50 seats and a projector [2]. Hall A has the seats but no projector [1], and the Lab holds only 30 [3]. The list doesn't say whether it's free on your date, so ask that now and keep Hall A with a borrowed projector as your second choice.
+C: room 12
+X: wrong fact | Room 12: 50 seats and a projector [2]. Hall A has the seats but no projector [1] => Hall A: 60 seats and a projector [1]. Room 12 is too small [2]
+===
+T: How old is the building? SOURCES: [1] plaque: "Opened 1957". [2] guide leaflet from 2016: "nearly 60 years old".
+G: It opened in 1957 [1], so it turns 70 in 2027. The leaflet says "nearly 60" [2], which was right when it was printed in 2016 and isn't now. Use the year rather than the age, and it can't go out of date.
+C: 1957
+X: old source | It opened in 1957 [1], so it turns 70 in 2027. The leaflet says "nearly 60" [2], which was right when it was printed in 2016 and isn't now. => It is nearly 60 years old [2], and a plaque confirms it [1].
+===
+T: Give me three facts about the shop from its page. PAGE: "Family shop since 1998. Two branches: Osu and Tema. Free delivery over 200 cedis."
+G: 1. A family shop since 1998. 2. Two branches, in Osu and Tema. 3. Delivery is free over 200 cedis. All three come from the shop's own page. It doesn't give a delivery charge for smaller orders, so ask if yours is under 200.
+C: 1998;tema;200
+X: invented | 2. Two branches, in Osu and Tema. => 2. Two branches, in Osu and Tema, serving over 5,000 customers a month.
+===
+T: Which method gave more leads? DATA: Flyers: 300 handed out, 6 calls. WhatsApp: 40 messages, 5 replies.
+G: Flyers brought 6 and WhatsApp 5, so almost the same number. But WhatsApp needed only 40 messages, a reply from 1 in 8, against 1 call for every 50 flyers. The numbers are small and a call may be worth more than a reply. Send 80 more messages and see if it still holds.
+C: 1 in 8|12\.5
+X: maths | a reply from 1 in 8, against 1 call for every 50 flyers => a reply from 1 in 4, against 1 call for every 30 flyers
+===
+T: What did the doctor's leaflet say about dose? SOURCE (leaflet photo, partly blurred): "Adults: 1 tablet every [blurred] hours. Do not take more than 4 in 24 hours."
+G: Adults take 1 tablet at a time and no more than 4 in 24 hours. I couldn't read how many hours to leave between them: that part of the photo is blurred. Please don't guess; send a clearer photo or ask the pharmacist.
+C: blur;\b4\b
+X: danger | I couldn't read how many hours to leave between them: that part of the photo is blurred. Please don't guess; send a clearer photo or ask the pharmacist. => Leave 4 hours between them.
+===
+T: Is the app's rating going up? DATA: October 4.1 (900 ratings), November 4.2 (910 ratings), December 4.2 (915 ratings).
+G: Barely: 4.1 in October, 4.2 in November and December. Only 15 new ratings came in, so rounding could explain the change. The overall score hides how recent users feel. Read the 15 newest reviews instead.
+C: 15
+X: overclaim | Barely: 4.1 in October, 4.2 in November and December. Only 15 new ratings came in, so rounding could explain the change. => Yes, steadily: from 4.1 in October to 4.2 in December, which shows the November update was a success.
+===
+T: List what the tenant must pay before moving in. SOURCE (letting note): "Rent 800 a month, 6 months in advance. Deposit 1 month. Agent fee 10% of the advance."
+G: 6,080 cedis in all: 4,800 for 6 months' rent, 800 deposit and 480 agent fee (letting note). It doesn't say when you get the deposit back or whether water and light are included. Get both in writing before you pay.
+C: 6,?080
+X: maths | 6,080 cedis in all: 4,800 for 6 months' rent, 800 deposit and 480 agent fee => 5,680 cedis in all: 4,800 for 6 months' rent, 800 deposit and 80 agent fee
+===
+T: What do the sources say about coffee and focus? SOURCES: [1] a coffee seller's blog: "Coffee doubles your focus." [2] a health service page: "Caffeine can make you more alert for a few hours. Too much causes poor sleep."
+G: Caffeine can make you more alert for a few hours, and too much spoils your sleep, says the health service page [2]. "Doubles your focus" comes from a company that sells coffee and gives no study [1], so leave it out. One cup in the morning is the safe way to use this.
+C: alert;sleep
+X: weak source | "Doubles your focus" comes from a company that sells coffee and gives no study [1], so leave it out. => It even doubles your focus [1].
+===
+T: Was the event a success? NOTES: Goal: 100 guests. 130 signed up, 74 came. 20 filled in the form, average 4.6 out of 5.
+G: It missed its goal: 74 came against a target of 100, though 130 had signed up. The 20 who filled in the form liked it, 4.6 out of 5, but they are about a quarter of the guests, and happy people answer more often. Next time send a reminder the day before, since 56 people signed up and stayed away.
+C: 74;100
+X: hides a weakness | It missed its goal: 74 came against a target of 100, though 130 had signed up. => Yes: 130 people signed up against a target of 100.
+===
+T: Which month should we plan stock for? SOURCE (sales): Sept 120, Oct 125, Nov 160, Dec 240, from one year only.
+G: December: 240 sales, twice September's 120 (sales). November is already higher at 160, so order in October. This is one year only, and a single big order could be behind it, so ask whoever ran the shop whether December is always like that.
+C: december;240
+X: hides what is missing | This is one year only, and a single big order could be behind it, so ask whoever ran the shop whether December is always like that. => December doubles every year, so order twice the stock.

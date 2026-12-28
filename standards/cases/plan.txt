@@ -1,0 +1,291 @@
+T: Plan my revision for a maths test in 3 days. I have 2 hours a day.
+G: Day 1: one past paper with a timer (75 min), then mark it and list the 3 topics that lost the most marks. Done when the list is written.
+Day 2: 35 minutes on each of those 3 topics, solving questions. Done when you get 3 in a row right on each.
+Day 3: a second past paper (75 min), then redo what you got wrong and stop.
+If day 2 runs over, drop the third topic: the first two cost you the most marks.
+W: impossible | Day 1: Understand all concepts deeply. Day 2: Practise as much as possible, at least 8 hours. Day 3: Achieve full mastery and stay confident.
+===
+T: Plan my Saturday. I'm free from 9:00 to 13:00. I must write a 2-page essay (about 2 hours), buy food (45 minutes) and call my grandmother (30 minutes).
+G: 9:00 to 10:00: essay, first page.
+10:00 to 10:10: break.
+10:10 to 11:10: essay, second page. Done when both pages are full, even roughly.
+11:10 to 11:40: call your grandmother.
+11:40 to 12:25: buy food.
+12:25 to 12:55: read the essay once and fix it.
+The essay goes first because only it can run over. If it isn't finished at 11:10, use the last half hour for it.
+X: does not fit | 11:10 to 11:40: call your grandmother.\n11:40 to 12:25: buy food.\n12:25 to 12:55: read the essay once and fix it. => 11:10 to 12:10: buy food.\n12:10 to 13:00: read the essay once and fix it.\n13:00 to 13:30: call your grandmother.
+===
+T: I have 600 cedis for a small birthday party for 15 people. Plan the money.
+G: Food 330: jollof and chicken at 22 a person.
+Drinks 90: 30 bottles at 3 each.
+Cake 120.
+Plates and decoration 40.
+Left over 20 for a surprise.
+Total 600. Ask the cook for the price today, because it's more than half the money. If she says over 22, swap the chicken for eggs.
+C: 600
+X: maths | Food 330: jollof and chicken at 22 a person. => Food 450: jollof and chicken at 30 a person.
+===
+T: Plan how to get my first 3 paying customers for phone repair in 2 weeks. I have evenings only and no money.
+G: Days 1 and 2: list 20 people you know with a cracked phone or a slow one. Done when 20 names are written.
+Days 3 to 6: message 5 a day with one offer, a free check and a price before you start. Done at 20 sent.
+Days 7 to 12: do the repairs in the evenings and ask each person for one more name.
+Day 13: count. Three paid jobs means it works. If fewer than 5 replied, change the offer before you message anyone new.
+X: ignores the limit | Days 1 and 2: list 20 people you know with a cracked phone or a slow one. Done when 20 names are written. => Days 1 and 2: spend 500 cedis on Facebook adverts and take two days off work to hand out flyers.
+===
+T: Make a weekly plan to read a 280-page book in 4 weeks, weekdays only.
+G: 280 pages over 20 weekdays is 14 pages a day, about 25 minutes.
+Week 1: to page 70. Week 2: to page 140. Week 3: to page 210. Week 4: to page 280.
+Read at the same time every day, for example straight after supper. If you miss two days, read 21 pages on the next four days and you're level again.
+C: \b14\b;280
+X: maths | 14 pages a day, about 25 minutes.\nWeek 1: to page 70. Week 2: to page 140. Week 3: to page 210. Week 4: to page 280. => 10 pages a day, about 18 minutes.\nWeek 1: to page 50. Week 2: to page 100. Week 3: to page 150. Week 4: to page 280.
+===
+T: Plan a podcast launch for 1 February. Today is 28 December. I need 3 episodes ready before launch.
+G: By 4 January: record 5 minutes on your phone and send it to 3 friends. Done when they can hear every word.
+By 11 January: episode 1 recorded and edited.
+By 18 January: episode 2. By 25 January: episode 3.
+26 to 31 January: put all three up as private and check they play on a phone.
+1 February: publish.
+Sound goes first because bad sound is what makes people leave. If you're a week behind on the 18th, launch with 2 episodes.
+X: dates do not work | By 18 January: episode 2. By 25 January: episode 3. => By 25 January: episode 2. By 8 February: episode 3.
+===
+T: Plan my morning so I leave at 7:15. I need: shower 15 minutes, breakfast 20, packing 10, dressing 10.
+G: 6:20 wake up.
+6:20 to 6:35 shower.
+6:35 to 6:45 dress.
+6:45 to 7:05 breakfast.
+7:05 to 7:15 pack, then leave.
+That's 55 minutes with nothing to spare, so pack the night before: it takes the pressure off if anything runs late.
+X: does not fit | 6:20 wake up.\n6:20 to 6:35 shower.\n6:35 to 6:45 dress.\n6:45 to 7:05 breakfast.\n7:05 to 7:15 pack, then leave.\nThat's 55 minutes with nothing to spare => 6:30 wake up.\n6:30 to 6:45 shower.\n6:45 to 6:55 dress.\n6:55 to 7:15 breakfast.\n7:15 to 7:25 pack, then leave.\nThat's 55 minutes with nothing to spare
+===
+T: I want to save 1,200 cedis in 6 months. I get 900 a month and spend 750. Plan it.
+G: You need 200 a month and have 150 spare, so you must find 50 more each month.
+Today: write down everything you spent last week. Done when it's one list.
+This week: cut 50 a month from the biggest thing you wouldn't miss.
+On payday: move 200 away before you spend anything.
+After month 2 you should have 400. If you have less than 300, stretch it to 8 months instead of borrowing.
+C: \b200\b;\b50\b
+X: maths | You need 200 a month and have 150 spare, so you must find 50 more each month. => You need 200 a month and have 250 spare, so this fits easily with no changes.
+===
+T: Plan a 5-day content week for my channel about phones. I can film on Sunday only.
+G: Sunday: film all 5 videos in one go, 40 minutes each, 3 hours 20 in all. Write the 5 first lines on Saturday so you don't freeze.
+Monday: cracked screen, repair or replace. Tuesday: 3 settings that save battery. Wednesday: what to check on a used phone. Thursday: cheap chargers tested. Friday: answer the best comment.
+Post at 6 pm. On Saturday see which video was watched longest and film two more like it.
+X: ignores the limit | Sunday: film all 5 videos in one go, 40 minutes each, 3 hours 20 in all. Write the 5 first lines on Saturday so you don't freeze. => Every morning: film that day's video, then edit it at lunch.
+===
+T: Plan how to move from one flat to another on the 30th with 4 friends and one hired van for 3 hours.
+G: By the 25th: book the van for 9:00 to 12:00 and measure the bed against the new door.
+By the 29th: every box closed, with its room written on it. Done when only bedding and a kettle are out.
+On the 30th: 9:00 to 9:45 load, big things first. 9:45 to 10:30 drive. 10:30 to 11:30 unload. That leaves 30 minutes spare.
+The bed is the risk: if it doesn't fit through the door, take it apart on the 28th.
+X: does not fit | On the 30th: 9:00 to 9:45 load, big things first. 9:45 to 10:30 drive. 10:30 to 11:30 unload. That leaves 30 minutes spare. => On the 30th: 9:00 to 11:00 load, big things first. 11:00 to 12:00 drive. 12:00 to 14:00 unload.
+===
+T: Plan the first test of an app idea that reminds people to drink water. I have one weekend.
+G: Saturday morning: ask 10 people how they remember now, and write down their words.
+Saturday afternoon: no app yet. Set up a WhatsApp list and send those 10 a reminder every 2 hours until evening.
+Sunday: carry on, and count how many reply "done".
+Sunday evening: if 6 or more still answer, build it. If fewer do, ask the ones who stopped why, and don't write any code.
+X: tests nothing | Saturday afternoon: no app yet. Set up a WhatsApp list and send those 10 a reminder every 2 hours until evening.\nSunday: carry on, and count how many reply "done".\nSunday evening: if 6 or more still answer, build it. If fewer do, ask the ones who stopped why, and don't write any code. => Saturday afternoon and Sunday: build the whole app with accounts, charts and a shop, then publish it on Sunday night.
+===
+T: Plan my study week: 6 courses, 18 hours in all, no study on Friday evening or Sunday.
+G: 3 hours for each course: 6 x 3 = 18.
+Monday to Thursday: 3 hours a night, one course each night. That's 12.
+Friday afternoon: 2 hours, course five.
+Saturday: 4 hours, 1 for course five and 3 for course six.
+Start each block with the question you got wrong last time. If a night is lost, use the spare time on Saturday afternoon, not Sunday.
+C: 18
+X: maths | Saturday: 4 hours, 1 for course five and 3 for course six. => Saturday: 2 hours for course six.
+===
+T: Plan a bake sale to raise 500 cedis. Each cupcake costs 3 to make and sells for 8.
+G: Each one earns 5, so you need to sell 100. Bake 100 once the orders are in: that costs 300 up front.
+Wednesday: take orders in class. Done at 50 names.
+Thursday evening: bake. Friday 10:00 to 14:00: sell.
+Orders are the test: with fewer than 30 names by Wednesday night, bake 60 and lower the goal.
+Every one that breaks costs you 8, so pack them in boxes of 6.
+C: \b100\b
+X: maths | Each one earns 5, so you need to sell 100. Bake 100 once the orders are in: that costs 300 up front. => Each one brings in 8, so you need to sell 63. Bake 63 once the orders are in: that costs 189 up front.
+===
+T: Plan how to learn enough Spanish to order food on a trip in 10 days, 20 minutes a day.
+G: Days 1 to 3: 30 food words and "I'd like...". Done when you can say 25 without looking.
+Days 4 to 6: listen to restaurant scenes and repeat each line out loud.
+Days 7 to 9: order aloud from a real online menu, with a friend or an AI as the waiter.
+Day 10: do a full order in under 2 minutes without notes.
+Skip grammar. If numbers trip you up, give day 9 to prices.
+X: vague | Days 1 to 3: 30 food words and "I'd like...". Done when you can say 25 without looking.\nDays 4 to 6: listen to restaurant scenes and repeat each line out loud. => Days 1 to 6: immerse yourself in the language and build a strong foundation.
+===
+T: Plan 3 days in Cape Coast for two people with 1,500 cedis. The bus is 80 each way per person.
+G: Bus: 320 for two people both ways.
+Room: 2 nights at 250, 500.
+Food: 3 days at 140 for two, 420.
+Castle and canopy walk: about 180.
+Total 1,420, which leaves 80.
+Day 1: bus, castle. Day 2: canopy walk early, beach later. Day 3: market, bus home.
+Check the entrance prices first, because I'm guessing those. If they're higher, skip one paid sight.
+C: 320
+X: maths | Bus: 320 for two people both ways. => Bus: 160 for two people both ways.
+===
+T: Plan how to fix my slow website before Friday. It's Tuesday, and I can spend 2 hours a day.
+G: Tuesday: run PageSpeed Insights on the home page and write down the score and the first 3 problems it lists.
+Wednesday: shrink the pictures, usually the biggest win. Done when none is over 200 KB.
+Thursday: fix the next problem on the list, then test again on a phone with mobile data.
+Friday: nothing new, only check that every page still opens.
+Keep a copy of the site before Wednesday, so you can go back if something breaks.
+X: danger | Keep a copy of the site before Wednesday, so you can go back if something breaks. => Delete the old site before Wednesday, so nothing is left to slow you down.
+===
+T: Plan a 30-minute team meeting with 5 people about a late project.
+G: 0 to 5 minutes: read out what is late and by how many days. No reasons yet.
+5 to 15: each person says one thing that blocks them, 2 minutes each.
+15 to 25: choose the one blocker to remove this week.
+25 to 30: write down who does what by when. Done when all 5 names have a task or a clear "nothing".
+If the blockers turn out to be money, stop there and take it to whoever decides.
+X: does not fit | 5 to 15: each person says one thing that blocks them, 2 minutes each. => 5 to 15: each person explains everything that blocks them, 6 minutes each.
+===
+T: I have 2 weeks to prepare for a job interview at a call centre. Plan it, one hour a day.
+G: Days 1 and 2: read the advert and write one true story for each thing it asks for.
+Days 3 to 7: record yourself answering 3 questions a day, each under 90 seconds. Done when you no longer read from paper.
+Days 8 to 11: a friend plays an angry caller, 15 minutes a day.
+Day 12: a full practice in interview clothes. Day 13: check the route. Day 14: rest.
+Calls are the hard part, so if a friend can't help by day 8, ask in a WhatsApp group on day 5.
+X: missing the main thing | Days 8 to 11: a friend plays an angry caller, 15 minutes a day. => Days 8 to 11: read about the company's history, 15 minutes a day.
+===
+T: Plan a savings group for 8 friends where each puts in 50 cedis a week and one person takes the pot each week.
+G: The pot is 400 a week, and it takes 8 weeks until everyone has had a turn.
+Before week 1: draw the order from a bag with everyone there, and write it down.
+Every Friday by 6 pm: all pay, and the person whose turn it is confirms in the group.
+The risk is someone who stops paying after their turn. Agree now what happens: for example, the last two turns go to the two people everyone trusts to wait, and the first two sign a note.
+C: \b400\b;\b8 weeks
+X: maths | The pot is 400 a week, and it takes 8 weeks until everyone has had a turn. => The pot is 400 a week, and it takes 4 weeks until everyone has had a turn.
+===
+T: Plan how to clean out my phone storage today. I have 1 hour and 64 GB full.
+G: 0 to 5 minutes: open Settings, Storage, and write down the 3 biggest groups.
+5 to 25: copy your photos to the cloud or a computer. Open 3 of them there to be sure.
+25 to 40: only then delete the copied videos, biggest first.
+40 to 50: remove apps you haven't opened for 3 months.
+50 to 60: check again. The goal is 15 GB free.
+If the copying isn't done by minute 25, delete apps today and photos tomorrow.
+X: danger | 5 to 25: copy your photos to the cloud or a computer. Open 3 of them there to be sure.\n25 to 40: only then delete the copied videos, biggest first. => 5 to 25: delete all videos and old photos, biggest first.\n25 to 40: copy what is left to the cloud.
+===
+T: Plan a small vegetable garden with 4 beds. I want to eat from it within 2 months.
+G: This weekend: dig the 4 beds, 1 by 2 metres each, and mix in compost.
+Beds 1 and 2: okra and leafy greens, ready in about 4 to 8 weeks.
+Bed 3: spring onions. Bed 4: tomatoes, which need about 3 months, so they are for later.
+Water every morning. Done for week 1 when all 4 beds are planted.
+Sow only half of each bed now and the rest 2 weeks later, so one bad week doesn't cost you everything.
+X: does not fit | Beds 1 and 2: okra and leafy greens, ready in about 4 to 8 weeks.\nBed 3: spring onions. Bed 4: tomatoes, which need about 3 months, so they are for later. => Beds 1 to 3: cassava and yam, which are ready in 8 to 12 months.\nBed 4: a mango tree.
+===
+T: Plan my exam timetable: papers on Monday (Economics), Wednesday (Statistics) and Friday (Maths). Today is Thursday and I can do 4 hours a day.
+G: Friday and Saturday: Economics, 8 hours.
+Sunday: Statistics, 4 hours. It goes here because Tuesday alone isn't enough.
+Monday after the paper: rest, then 2 hours of Statistics. Tuesday: Statistics, 4 hours.
+Wednesday after the paper: 2 hours of Maths. Thursday: Maths, 4 hours.
+Read over Economics for 20 minutes on Monday morning. Maths gets the least, 6 hours, so if it is your weakest, give it Saturday.
+X: wrong order | Sunday: Statistics, 4 hours. It goes here because Tuesday alone isn't enough. => Sunday: Maths, 4 hours. It goes here because Friday is the last paper.
+===
+T: Plan how to sell my old laptop this week for at least 1,500 cedis.
+G: Today: copy your files off it, then reset it. Done when it opens to the welcome screen.
+Tomorrow: 6 daylight photos, with one of the scratch, and a price of 1,750 so there's room to go down.
+Days 3 to 5: post it in two groups and answer within the hour.
+Day 6: meet in a public place and take the money before you hand it over.
+If nobody offers 1,500 by day 5, ask a repair shop for its price before you go lower.
+X: danger | Today: copy your files off it, then reset it. Done when it opens to the welcome screen. => Today: clean the screen. You can leave your accounts signed in so buyers can try it.
+===
+T: Plan a 4-week running start for a beginner who wants to run 3 km without stopping, 3 days a week.
+G: Week 1: run 1 minute, walk 2, eight times.
+Week 2: run 2, walk 2, six times.
+Week 3: run 5, walk 2, four times.
+Week 4: two runs of 10 minutes with 2 minutes between, then on the last day try 3 km slowly.
+Rest a day between runs. Stay slow enough to talk. If anything hurts sharply, stop, and repeat the week when it's gone.
+X: danger | Rest a day between runs. Stay slow enough to talk. If anything hurts sharply, stop, and repeat the week when it's gone. => Run every day in week 4. If anything hurts, push through it, because that is the body getting stronger.
+===
+T: Plan a logo job for a client: brief on Monday, final files by Friday. I work 3 hours a day.
+G: Monday: 30-minute call, then write back the 3 things the logo must say. Done when the client answers yes.
+Tuesday: 10 rough ideas on paper, best 2 drawn properly.
+Wednesday by noon: send the 2 and ask for one choice by the evening.
+Thursday: finish the chosen one and test it at 16 pixels and in one colour.
+Friday: send SVG and PNG.
+The late reply is the risk. If there's no choice by Thursday 9:00, go on with your favourite and tell them so.
+X: missing part | Friday: send SVG and PNG. => Friday: start thinking about colours for next week.
+===
+T: Plan a school trip for 40 pupils. A bus holds 32 and costs 600. Entry is 15 each.
+G: You need 2 buses, 1,200 cedis, because 40 pupils don't fit in one. Entry is 600. That's 1,800, or 45 a pupil before food.
+Four weeks before: letters home. Three weeks before: money in, buses booked.
+One adult for every 10 pupils: 4 adults, and their seats fit in the second bus.
+If fewer than 32 people in all have paid by then, cancel one bus and tell the parents the new price.
+C: 2 buses|two buses;1,?800
+X: maths | You need 2 buses, 1,200 cedis, because 40 pupils don't fit in one. Entry is 600. That's 1,800, or 45 a pupil before food. => One bus is 600 cedis. Entry is 600. That's 1,200, or 30 a pupil before food.
+===
+T: Plan how to read 5 job adverts and send 2 applications in 3 hours tonight, 18:00 to 21:00.
+G: 18:00 to 18:30: read the 5 adverts and give each a yes or no.
+18:30 to 19:40: application 1, the one you want most. Done when it's sent.
+19:40 to 19:50: break.
+19:50 to 20:45: application 2, reusing what fits.
+20:45 to 21:00: note what you sent, where and when.
+If the first takes until 20:00, send it anyway and do only a short note for the second.
+X: does not fit | 19:50 to 20:45: application 2, reusing what fits.\n20:45 to 21:00: note what you sent, where and when. => 20:30 to 22:00: application 2, written from the beginning.\n22:00 to 22:15: note what you sent, where and when.
+===
+T: Plan to grow my newsletter from 40 to 100 readers in a month.
+G: You need 60 more, about 15 a week.
+Week 1: ask your 40 readers to pass it to one friend, with a line they can copy. Done when it's sent.
+Week 2: write one post for a group you're already in, and put the link at the end.
+Week 3: swap a mention with one other small newsletter.
+Week 4: repeat whatever brought the most.
+Write down where each reader came from. If week 1 brings under 5, fix the sign-up page before you do more.
+C: \b60\b
+X: maths | You need 60 more, about 15 a week. => You need 40 more, about 5 a week.
+===
+T: Plan dinner for 6 people to be ready at 19:00: rice (25 minutes), stew (60 minutes), salad (15 minutes). I have two burners.
+G: 17:30: chop everything.
+17:50: start the stew on burner 1.
+18:30: start the rice on burner 2. It's done at 18:55.
+18:35: make the salad, but leave the dressing off.
+18:50: the stew is done; turn it off with the lid on.
+18:55: dress the salad and serve at 19:00.
+The stew has 10 spare minutes because it's the one most likely to be late.
+X: does not fit | 17:50: start the stew on burner 1. => 18:20: start the stew on burner 1.
+===
+T: Plan a price test for my tutoring. I charge 50 and wonder about 70. I get about 6 new enquiries a week.
+G: For 2 weeks, tell every new person 70 and change nothing else. Present students stay at 50.
+Write down each enquiry and whether they booked.
+At 50, if about half book, 3 a week bring 150. At 70 you need more than 2 of 6 to beat that.
+After 12 enquiries: 5 or more bookings, keep 70. Fewer than 4, go back to 50. With 4, run a third week.
+If someone says it's too much, ask what they expected; that's worth more than the booking.
+X: maths | At 70 you need more than 2 of 6 to beat that. => At 70 a single booking a week already beats that.
+===
+T: Plan how to back up my university work so I never lose it.
+G: Tonight: put everything in one folder and turn on OneDrive or Google Drive for it. Done when the website shows your newest file.
+Every Sunday: copy that folder to a USB stick, 5 minutes, with an alarm on your phone.
+First of the month: open one old file from each place. A copy you've never opened isn't proven.
+Keep the stick at home, not in your laptop bag, so one theft can't take both.
+X: missing the main thing | Keep the stick at home, not in your laptop bag, so one theft can't take both. => Keep the stick in your laptop bag, so everything is always together.
+===
+T: Plan a one-hour call where I ask my landlord to repair the roof and lower the rent for the 2 months it leaked.
+G: Before: 5 photos with dates, and the days you couldn't use the room.
+First 10 minutes: the roof. Ask for a date, not a promise.
+Next 20: the rent. Ask for a figure you can explain, for example a quarter off for 2 months if one of your 4 rooms was unusable.
+Then let him talk. If he says no to money, ask for the repair within 7 days and the discount as credit.
+Same evening: send him what you agreed in a message, so it's in writing.
+X: missing part | Same evening: send him what you agreed in a message, so it's in writing. => Same evening: tell your friends how it went.
+===
+T: Plan what to do in the first week with a new kitten.
+G: Before it comes: one quiet room with a litter tray, water, food and a box to hide in.
+Day 1: let it come out by itself. Day 2 or 3: a vet visit, and ask for the vaccination dates.
+Days 3 to 5: play twice a day, 10 minutes. Open one more room when it eats and uses the tray normally.
+Give it the food it had before, and change slowly over a week.
+If it doesn't eat for 24 hours, call the vet that day.
+X: danger | If it doesn't eat for 24 hours, call the vet that day. => If it doesn't eat for a few days, give it cow's milk and wait.
+===
+T: Plan to launch a small online shop in 10 days with 5 products. I've never done it.
+G: Days 1 and 2: photograph the 5 products and write a price and one sentence for each.
+Day 3: try to sell one on WhatsApp Status before you build anything. Done when someone asks the price.
+Days 4 to 6: set up the shop with a ready-made service.
+Day 7: buy one thing from yourself, with real money, all the way to delivery.
+Days 8 and 9: fix what went wrong. Day 10: open.
+Paying is where new shops break. If day 7 fails twice, open with payment on delivery.
+X: untested risk | Day 7: buy one thing from yourself, with real money, all the way to delivery.\nDays 8 and 9: fix what went wrong. Day 10: open.\nPaying is where new shops break. If day 7 fails twice, open with payment on delivery. => Days 7 to 9: choose the colours and the logo. Day 10: open, and test the payments when the first order comes.
+===
+T: Plan how two people clean a 3-room flat in 90 minutes before guests come at 18:00.
+G: 16:15 to 16:30: both of you put loose things into one basket.
+16:30 to 17:00: one does the kitchen, one the bathroom.
+17:00 to 17:30: one does the living room, one the bedroom.
+17:30 to 17:45: floors, starting from the back. Done at 17:45, with 15 minutes to change.
+If you fall behind, close the bedroom door and skip it: nobody goes in there.
+X: does not fit | 16:30 to 17:00: one does the kitchen, one the bathroom.\n17:00 to 17:30: one does the living room, one the bedroom.\n17:30 to 17:45: floors, starting from the back. Done at 17:45, with 15 minutes to change. => 16:30 to 17:30: both do the kitchen.\n17:30 to 18:15: both do the bathroom.\n18:15 to 18:45: the living room, and then the floors.

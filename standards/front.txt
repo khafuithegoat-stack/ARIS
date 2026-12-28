@@ -1,0 +1,52 @@
+# What ARIS should do with a message: pc (the real screen), do (its other tools), talk (just answer), or open:<file>.
+# "chat" lines are what was said before. Files it made: snake-rush.html, budget-planner.html, essay-plan.md
+pc | open chrome
+pc | Open Chrome yourself.
+pc | I'm losing my shit rn. can't you open chrome?? it's in your capabilities
+pc | pause the song
+pc | open youtube and search for lofi
+pc | close spotify for me
+pc | type "meeting at 5" in notepad
+pc | turn the volume down
+pc | what windows do i have open right now
+open:snake-rush.html | now open snake rush
+open:snake-rush.html | open sneak rush
+open:snake-rush.html | okay so can you open the snake rush game for me so I can see it
+open:budget-planner.html | show me the budget planner
+open:essay-plan.md | open essay plan
+do | Take sneak rush and fix what's wrong with it. Like, there are some problems with it, so fix them.
+do | snake rush keeps freezing
+do | the budget planner looks ugly on my phone, sort it out
+do | build me a calculator
+do | make a landing page for my barber
+do | who won the last champions league
+do | how much is a used iphone 12 in ghana
+do | save that as a file on my desktop | chat: write a poem about rain => Rain on the roof, a slow drum.
+do | make it blue | chat: build me a counter page => Counter page built and saved to your Desktop as counter.html.
+do | do it | chat: should I add a high score to snake rush? => Yes. It gives people a reason to play again. Shall I add one?
+do | read my essay plan and tell me what's missing
+do | write a full business plan for a food truck
+do | find me 3 scholarships for ghanaian students
+do | remember that my exam is on 12 January
+do | test the budget planner
+do | the screen is currently non-responsive | chat: create one from scratch => Snake Rush was built from scratch and opened in your browser.
+do | I said fix it | chat: snake rush keeps freezing => I need to see the screen to fix Snake Rush. Please open snake-rush.html in Chrome and let me know what's wrong.
+talk | hey
+talk | Okay.
+talk | thanks, that's great
+talk | what can you do
+talk | What are your capabilities currently?
+talk | is python hard to learn
+talk | why is the sky blue
+talk | what are you working on
+talk | how are you today
+talk | explain what an API is in one sentence
+talk | what's 15% of 240
+talk | should I study in the morning or at night
+talk | why did you stop? | chat: open the game => Didn't finish on the computer: Stopped after 25 steps without finishing.
+talk | give me a name for my cat
+do/open:snake-rush.html | fix the snake game | chat: open chrome => Done on the computer. Opened Google Chrome; in front now: 'ARIS'.
+do/open:snake-rush.html | look for it | chat: fix the snake game => Stopped to ask the owner: Which file should I open? Please tell me the exact name or path of the Snake Rush file you want me to open and fix.
+do/open:snake-rush.html | open it for me to fix | chat: look for snake rush => I found the file: C:\Users\PC\Desktop\snake-rush.html. I opened it in Chrome and inspected the console. There are no errors.
+do/pc/open:snake-rush.html | I don't see it try again | chat: open snake rush => Done on the computer. Opened Google Chrome; in front now: 'Snake Rush - Google Chrome'.
+do/pc/open:snake-rush.html | you didn't do anything | chat: open snake rush => Done on the computer. Opened Google Chrome; in front now: 'Snake Rush - Google Chrome'.

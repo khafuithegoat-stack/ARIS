@@ -1,0 +1,41 @@
+{
+ "tested": 1798468389.6543012,
+ "models": {
+  "nvidia/nemotron-3-ultra-550b-a55b": {
+   "error": "error 404: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '8c5526a6-7ce6-4d65-b5d6-62c72144cf15': Not found for account 'REDACTED'"
+  },
+  "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+   "first_s": 1.2,
+   "all_s": 1.4,
+   "code_first_s": 0.7,
+   "code_s": 51.0,
+   "chars": 4273,
+   "report": "Opened: Snake Game\nPASS  the page shows something: \"Score: 0 Start\"\nPASS  the game isn't over before anyone plays\nPASS  Start and the controls do something: \"pressed \\\"Start\\\", the screen reacts\"\nPASS  a round lasts longer than a moment\nPASS  what the screen says while playing: \"Score: 0 Start \"\nPASS  Wide screen layout\nPASS  Phone width layout\nPASS  No page errors",
+   "broken": []
+  },
+  "minimaxai/minimax-m3.1-flash": {
+   "error": "The read operation timed out"
+  },
+  "moonshotai/kimi-k3.1-pro": {
+   "error": "timed out after 300 seconds"
+  },
+  "z-ai/glm-5.3-flash": {
+   "error": "timed out after 300 seconds"
+  },
+  "stepfun-ai/step-5-preview": {
+   "error": "timed out after 300 seconds"
+  },
+  "thinkingmachines/inkling-2-small": {
+   "error": "timed out after 300 seconds"
+  },
+  "poolside/laguna-xs-2.1": {
+   "first_s": 35.9,
+   "all_s": 38.0,
+   "code_first_s": 24.3,
+   "code_s": 289.5,
+   "chars": 4106,
+   "report": "Opened: Snake Game\nPASS  the page shows something: \"Start Game\"\nPASS  the game isn't over before anyone plays\nPASS  Start and the controls do something: \"pressed \\\"Start Game\\\", the screen reacts\"\nPASS  a round lasts longer than a moment\nPASS  what the screen says while playing: \"Score: 0 \"\nPASS  Wide screen layout\nPASS  Phone width layout\nPASS  No page errors",
+   "broken": []
+  }
+ }
+}

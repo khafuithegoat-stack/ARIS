@@ -1,0 +1,349 @@
+{
+  "base_url": "http://localhost:1234/v1",
+  "api_key": "lm-studio",
+  "models": {
+    "default": "huihui-qwen3-4b-instruct-2507-abliterated",
+    "writer": "huihui-qwen3-4b-instruct-2507-abliterated"
+  },
+  "roles": {
+    "researcher": "You gather and check information, pull out the key facts, and say clearly what is uncertain.",
+    "analyst": "You reason step by step: compare options, do the maths, make plans and decisions.",
+    "coder": "You write complete, working code, save it to workspace files, and test it when you can.",
+    "writer": "You write clear, vivid, well-structured text in the tone the goal asks for."
+  },
+  "base_prompt": "You are sharp, direct and capable. Lead with the substance, be specific, and never invent facts.",
+  "max_tasks": 4,
+  "max_steps": 6,
+  "max_retries": 2,
+  "use_critic": true,
+  "critic_rounds": 2,
+  "context_facts": 4,
+  "temperature": 0.4,
+  "json_schema_mode": true,
+  "timeout_s": 900,
+  "allow_python": false,
+  "python_timeout_s": 30,
+  "llama_server": {
+    "exe": "llama-server",
+    "models_dir": "~/Downloads",
+    "default_model": "Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf",
+    "args": [
+      "-c",
+      "8192"
+    ],
+    "autostart": true
+  },
+  "backdrop": "wallpaper",
+  "workspace": "workspace",
+  "db": "hive.db",
+  "ui_port": 8765,
+  "cloud": {
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "rpm": 36,
+    "max_tokens": 8192,
+    "max_steps": 14,
+    "roles": {
+      "default": [
+        "claude:haiku",
+        "gemini:flash-lite",
+        "inkling-2-small",
+        "nemotron-3.5-super",
+        "qwen4",
+        "kimi-k3",
+        "glm-5",
+        "nemotron-3-ultra",
+        "minimax-m3",
+        "step-5",
+        "nemotron-3.5-lightning",
+        "laguna-xs",
+        "openrouter:glm",
+        "openrouter:gpt-oss",
+        "openrouter:openrouter/free"
+      ],
+      "queen": [
+        "claude:opus",
+        "nemotron-3-ultra",
+        "kimi-k3",
+        "glm-5",
+        "inkling-2-small",
+        "nemotron-3.5-super",
+        "openrouter:glm",
+        "openrouter:openrouter/free"
+      ],
+      "code": [
+        "claude:sonnet",
+        "nemotron-3-ultra",
+        "kimi-k3",
+        "glm-5",
+        "inkling-2-small",
+        "qwen4",
+        "nemotron-3.5-super",
+        "minimax-m3",
+        "step-5",
+        "laguna-xs"
+      ],
+      "coder": [
+        "claude:sonnet",
+        "nemotron-3-ultra",
+        "kimi-k3",
+        "glm-5",
+        "inkling-2-small",
+        "nemotron-3.5-super",
+        "gemini:flash",
+        "openrouter:nemotron-3-ultra",
+        "openrouter:glm",
+        "minimax-m3",
+        "step-5",
+        "qwen4"
+      ],
+      "critic": [
+        "claude:sonnet",
+        "nemotron-3-ultra",
+        "kimi-k3",
+        "nemotron-3.5-super",
+        "gemini:flash",
+        "glm-5",
+        "inkling-2-small",
+        "openrouter:nemotron-3-ultra",
+        "qwen4",
+        "openrouter:openrouter/free"
+      ],
+      "writer": [
+        "claude:haiku",
+        "gemini:flash-lite",
+        "nemotron-3.5-super",
+        "inkling-2-small"
+      ],
+      "vision": [
+        "nemotron-3.5-super-vl",
+        "nemotron-3-nano-omni",
+        "minimax-m3"
+      ],
+      "lead": [
+        "claude:opus",
+        "nemotron-3-ultra",
+        "kimi-k3",
+        "glm-5",
+        "inkling-2-small",
+        "nemotron-3.5-super",
+        "step-5",
+        "openrouter:glm",
+        "openrouter:openrouter/free"
+      ],
+      "researcher": [
+        "claude:haiku",
+        "groq:gpt-oss-120b",
+        "gemini:flash-lite",
+        "nemotron-3.5-lightning",
+        "qwen4"
+      ],
+      "analyst": [
+        "claude:haiku",
+        "gemini:flash-lite",
+        "nemotron-3.5-super",
+        "qwen4"
+      ],
+      "fast": [
+        "groq:qwen",
+        "groq:gpt-oss-20b",
+        "claude:haiku",
+        "gemini:flash-lite",
+        "nemotron-3.5-lightning",
+        "laguna-xs",
+        "inkling-2-small",
+        "qwen4",
+        "openrouter:nemotron",
+        "openrouter:openrouter/free"
+      ],
+      "step": [
+        "groq:qwen",
+        "claude:haiku",
+        "groq:gpt-oss-120b",
+        "nemotron-3.5-super",
+        "nemotron-3.5-lightning",
+        "inkling-2-small",
+        "laguna-xs"
+      ],
+      "plan_pc": [
+        "claude:haiku",
+        "groq:gpt-oss-120b",
+        "groq:qwen",
+        "nemotron-3.5-super",
+        "nemotron-3.5-lightning",
+        "inkling-2-small"
+      ],
+      "background": [
+        "nemotron-3.5-super",
+        "claude:haiku",
+        "inkling-2-small"
+      ],
+      "fixer": [
+        "claude:opus",
+        "nemotron-3-ultra",
+        "kimi-k3",
+        "glm-5",
+        "inkling-2-small",
+        "nemotron-3.5-super",
+        "gemini:flash",
+        "openrouter:nemotron-3-ultra",
+        "openrouter:glm",
+        "minimax-m3",
+        "step-5",
+        "qwen4"
+      ]
+    },
+    "stall_s": 30,
+    "extra": {
+      "groq": {
+        "label": "Groq",
+        "base_url": "https://api.groq.com/openai/v1",
+        "key_env": "ARIS_GROQ_KEY",
+        "expect_s": 0.7,
+        "max_tokens": 3000,
+        "skip": "whisper|guard|tts|orpheus|compound|safeguard",
+        "limits": {
+          "": {
+            "rpm": 10,
+            "tpm": 8000,
+            "day": 100
+          }
+        }
+      },
+      "gemini": {
+        "label": "Gemini",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "key_env": "ARIS_GEMINI_KEY",
+        "expect_s": 1.5,
+        "max_tokens": 8192,
+        "skip": "image|tts|audio|live|embed|robotics|computer-use|preview|exp",
+        "limits": {
+          "flash-lite": {
+            "rpm": 15,
+            "tpm": 250000,
+            "day": 500
+          },
+          "": {
+            "rpm": 5,
+            "tpm": 250000,
+            "day": 20
+          }
+        }
+      },
+      "claude": {
+        "label": "Claude",
+        "base_url": "https://api.anthropic.com/v1",
+        "key_env": "CLAUDE_EDITOR_API_KEY",
+        "expect_s": 1.5,
+        "max_tokens": 16384,
+        "stop_at_usd": 24,
+        "per_day_usd": 1
+      },
+      "openrouter": {
+        "label": "OpenRouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "key_env": "ARIS_OPENROUTER_KEY",
+        "key_check": "/key",
+        "free_only": true,
+        "shared_limit": true,
+        "expect_s": 4,
+        "max_tokens": 8192,
+        "skip": "^~|guard|safety|toolcall|lyria|embed|image|audio",
+        "limits": {
+          "": {
+            "rpm": 18
+          }
+        }
+      }
+    },
+    "best_first": [
+      "queen",
+      "lead",
+      "fixer",
+      "critic"
+    ],
+    "quick": [
+      "groq:qwen",
+      "claude:haiku",
+      "gemini:flash-lite",
+      "groq:gpt-oss-120b",
+      "nemotron-3.5-super",
+      "nemotron-3.5-lightning",
+      "inkling-2-small",
+      "laguna-xs"
+    ],
+    "strong": [
+      "kimi-k3",
+      "glm-5",
+      "nemotron-3-ultra",
+      "step-5",
+      "minimax-m3",
+      "nemotron-3.5-super",
+      "inkling-2-small"
+    ],
+    "strong_wait_s": 20,
+    "strong_first": true
+  },
+  "proactive": {
+    "notifications": true,
+    "quiet_hours": [
+      22,
+      7
+    ],
+    "max_background_jobs_per_day": 40
+  },
+  "brain": {
+    "local_model": "",
+    "cloud_fast_role": "fast",
+    "cloud_big_role": "lead",
+    "cache": "cache.db",
+    "cache_days": 30,
+    "higher_thought": true
+  },
+  "editor": {
+    "home": "~/Videos/ai-video-editor/ai-video-editor",
+    "port": 8766
+  },
+  "content": {
+    "db": "content.db",
+    "taste": "taste.md",
+    "platforms": [
+      "x",
+      "threads",
+      "linkedin",
+      "instagram",
+      "tiktok",
+      "youtube_shorts"
+    ],
+    "posts_per_day": {
+      "x": 3,
+      "threads": 2,
+      "linkedin": 1,
+      "instagram": 1,
+      "tiktok": 2,
+      "youtube_shorts": 2
+    },
+    "post_times": [
+      "09:00",
+      "13:00",
+      "18:00"
+    ],
+    "clips_dir": "workspace/clips",
+    "learn_examples": 2
+  },
+  "operator": {
+    "mode": "auto",
+    "vision_wait_s": 20,
+    "local_vision": "",
+    "max_steps": 30
+  },
+  "code": {
+    "max_steps": 150,
+    "review_rounds": 2,
+    "context_tokens": 150000,
+    "team": true,
+    "side_by_side": 3
+  },
+  "browser": {
+    "hidden": false
+  }
+}

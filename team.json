@@ -1,0 +1,194 @@
+{
+  "_about": "The worker team. Each worker has its own models (first one that answers is used), tools, fixed order of work, and the standards the critic always checks. Edit freely; ARIS reads this file at the start of every job.",
+  "scout": {
+    "job": "Finds things out in the project and reports exact facts. Changes nothing.",
+    "models": [
+      "claude:haiku",
+      "groq:qwen",
+      "nemotron-3.5-lightning",
+      "qwen4",
+      "nemotron-3-nano-omni"
+    ],
+    "tools": "read",
+    "think": false,
+    "critic": false,
+    "steps_max": 20,
+    "order": [
+      "Search for the names or text in the job",
+      "Read only the parts that matter",
+      "Report file paths, line numbers and short facts"
+    ],
+    "good": [
+      "Every claim names a file and line"
+    ]
+  },
+  "builder": {
+    "job": "Writes and changes code: features, logic, fixes.",
+    "models": [
+      "claude:haiku",
+      "qwen4",
+      "inkling-2-small",
+      "laguna-xs"
+    ],
+    "tools": "all",
+    "think": true,
+    "critic": true,
+    "steps_max": 40,
+    "order": [
+      "Read the files you were given",
+      "Make the change, smallest that does the whole job",
+      "Prove it works: test_page for a web page, otherwise run it",
+      "Fix what fails, then run it again",
+      "Report what changed and what you ran"
+    ],
+    "good": [
+      "The code runs without errors and there is output to prove it",
+      "Nothing in the job is left out, stubbed or marked TODO",
+      "Nothing unrelated was changed"
+    ]
+  },
+  "designer": {
+    "job": "Builds and polishes how the app looks and feels: layout, style, text on screen.",
+    "models": [
+      "claude:sonnet",
+      "inkling-2-small",
+      "qwen4",
+      "nemotron-3.5-super"
+    ],
+    "tools": "all",
+    "think": true,
+    "critic": true,
+    "steps_max": 40,
+    "order": [
+      "Follow the skill you were given, if any",
+      "Read the current page",
+      "Make the change",
+      "Use test_page once to check errors, wide layout and phone layout, then look at the screenshots",
+      "Report what changed"
+    ],
+    "good": [
+      "Text is readable and nothing overlaps or runs off the screen",
+      "It works at phone width and on a wide screen",
+      "Every button and field has a clear label"
+    ]
+  },
+  "tester": {
+    "job": "Proves the app works by really using it. Reports failures honestly and does not fix the app.",
+    "models": [
+      "claude:haiku",
+      "qwen4",
+      "nemotron-3.5-lightning",
+      "inkling-2-small"
+    ],
+    "tools": "all",
+    "think": false,
+    "critic": true,
+    "steps_max": 30,
+    "order": [
+      "List what must work, including bad input",
+      "For a web page, put every test in ONE test_page call. Otherwise write a small test and run it",
+      "Look at the screenshots if there are any",
+      "Report each result with its real output",
+      "Remove any test files you made"
+    ],
+    "good": [
+      "Each point was tested by running something, not by reading code",
+      "Results match the command output",
+      "For web pages: no page errors, and nothing runs off the screen or is squashed at phone width"
+    ]
+  },
+  "researcher": {
+    "job": "Looks things up on the web and reports facts with their links.",
+    "models": [
+      "claude:haiku",
+      "gemini:flash-lite",
+      "nemotron-3.5-lightning",
+      "nemotron-3.5-super",
+      "qwen4"
+    ],
+    "tools": "read",
+    "think": false,
+    "critic": true,
+    "steps_max": 20,
+    "order": [
+      "Search",
+      "Open the best 1-3 pages",
+      "Report facts with links, and say what is uncertain"
+    ],
+    "good": [
+      "Every fact has a link that was actually opened"
+    ]
+  },
+  "writer": {
+    "job": "Writes text: guides, documents, page copy.",
+    "models": [
+      "claude:haiku",
+      "gemini:flash-lite",
+      "nemotron-3.5-super",
+      "inkling-2-small",
+      "qwen4"
+    ],
+    "tools": "all",
+    "think": false,
+    "critic": true,
+    "steps_max": 20,
+    "order": [
+      "Read what you were given",
+      "Write it",
+      "Read it back against the job",
+      "Report where it is"
+    ],
+    "good": [
+      "Plain, specific wording",
+      "No invented facts"
+    ]
+  },
+  "fixer": {
+    "job": "The strongest model, for hard problems and for jobs another worker failed.",
+    "models": [
+      "claude:opus",
+      "kimi-k3",
+      "glm-5",
+      "inkling-2-small",
+      "step-5",
+      "qwen4"
+    ],
+    "tools": "all",
+    "think": true,
+    "critic": true,
+    "steps_max": 50,
+    "order": [
+      "Work out why the last attempt failed, from evidence",
+      "Fix the cause, not the symptom",
+      "Run it and read the output",
+      "Report what was wrong and what you did"
+    ],
+    "good": [
+      "The original problem is gone and there is output to prove it",
+      "Nothing that worked before is broken"
+    ]
+  },
+  "operator": {
+    "job": "Uses Windows apps on this PC through localdive (open apps, click, type, scroll), for things that have no file, command or web route. Slow, so it's a last resort.",
+    "models": [
+      "claude:haiku",
+      "inkling-2-small",
+      "qwen4",
+      "nemotron-3.5-super"
+    ],
+    "tools": "all",
+    "think": false,
+    "critic": true,
+    "steps_max": 30,
+    "order": [
+      "Check localdive works with its status tool",
+      "Prefer one run_task call with the whole goal; use click, type_text and press_keys only to finish what it left",
+      "Take a screenshot or use status to confirm the end state",
+      "Report what is now on screen, and anything it refused or couldn't do"
+    ],
+    "good": [
+      "The end state is confirmed by a screenshot, locate or status result, not assumed",
+      "Nothing was sent, paid for or deleted"
+    ]
+  }
+}

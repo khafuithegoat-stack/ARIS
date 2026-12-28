@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>window.arisAlive = new EventSource("/alive")</script>
+<meta name="theme-color" content="#0e0e0f">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARIS</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="stylesheet" href="/lg/liquid-glass.css">
+<style>
+/* ARIS layout on the owner's liquid-glass skill: panes are painted by liquid-glass.js under
+   every [data-glass] element; everything inside a pane is flat (see the skill's design notes). */
+html,body{height:100%;overflow:hidden}
+.lg-app{height:100%;display:grid;grid-template-rows:auto 1fr;gap:var(--lg-gap);padding:var(--lg-gap)}
+.bar{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 18px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:6px}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;font-size:12.5px;color:var(--lg-l2);
+  white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+button.pill{background:var(--lg-fill);transition:background .2s,color .2s}
+button.pill:hover{background:var(--lg-fill2);color:var(--lg-l1)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--lg-l3);flex:none}
+.dot.ok{background:var(--lg-ok)} .dot.bad{background:var(--lg-danger)} .dot.busy{background:var(--lg-accent-text);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.switch{display:inline-flex;align-items:center;gap:9px;height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;color:var(--lg-l2);cursor:pointer;user-select:none}
+.switch:hover{background:var(--lg-fill);color:var(--lg-l1)}
+.track{width:30px;height:18px;border-radius:999px;background:var(--lg-fill2);position:relative;transition:background .2s}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.75);transition:left .2s,background .2s}
+.switch.on .track{background:rgba(255,255,255,.92)}
+.switch.on .track::after{left:15px;background:#16131f}
+
+.menu{width:340px}
+/* settings pane: frosted, top-right, opened from the gear */
+.menu button.hunt{display:flex;flex-direction:row;align-items:center;gap:10px;width:100%;height:auto;min-height:44px;padding:8px 10px;justify-content:space-between;text-align:left;border-radius:14px;font:inherit;border:0;background:none}.menu .hunt .track{flex:none}.menu .hunt b{display:block;font-size:13.5px;font-weight:550;color:var(--lg-l1)}.menu .hunt small{font-size:12px;color:var(--lg-l2)}
+.huntjobs{padding:2px 10px 8px;font-size:12.5px}.huntjobs div{display:flex;gap:10px;padding:4px 0}.huntjobs span:first-child{flex:0 0 78px;color:var(--lg-l2)}.huntjobs span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.huntjobs em{font-style:normal;color:var(--lg-l2);font-variant-numeric:tabular-nums}
+.featwrap{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.45)}.featwrap[hidden]{display:none}
+.featbox{width:min(860px,100%);max-height:min(760px,calc(100vh - 40px));box-sizing:border-box;border-radius:26px;padding:20px 22px;display:flex;flex-direction:column;color:var(--lg-l1)}
+.feathead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.feathead h2{font-size:20px;font-weight:600;margin:0}
+.featbox .ibtn{border:0;background:none;color:inherit;cursor:pointer}.featbox .ibtn:hover{background:var(--lg-fill)}
+.featlist{overflow:auto;padding-right:4px}.featlist h3{font-size:12.5px;font-weight:600;color:var(--lg-l2);margin:16px 0 8px}
+.featgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.fcard{font:inherit;color:inherit;text-align:left;border:0;border-radius:16px;padding:12px 14px;background:var(--lg-fill);display:flex;flex-direction:column;gap:4px;min-height:44px}
+button.fcard{cursor:pointer}button.fcard:hover{background:var(--lg-fill2)}.fcard b{font-size:14px;font-weight:550}.fcard small{font-size:12.5px;line-height:1.4;color:var(--lg-l2)}
+.fcard.later{background:none;box-shadow:inset 0 0 0 1px var(--lg-line)}
+.settings{max-height:calc(100vh - 90px);overflow:auto;position:fixed;z-index:25;width:320px;box-sizing:border-box;padding:14px;border-radius:22px;display:flex;flex-direction:column;gap:6px;color:var(--lg-l1)}
+.settings *{box-sizing:border-box}
+.settings button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.srow{display:flex;flex-direction:column;gap:9px;padding:10px 6px;border-top:1px solid var(--lg-line)}
+.srow.inline{flex-direction:row;align-items:center;justify-content:space-between}
+.sname{font-size:12.5px;font-weight:600;color:var(--lg-l1)}
+.sname small{display:block;font-weight:400;font-size:11.5px;color:var(--lg-l3);margin-top:2px}
+.settings .clarity{padding:0;height:auto}.settings .clarity:hover{background:none}
+.settings .clarity input{flex:1;width:auto}
+.settings .switch{padding:0;height:auto}.settings .switch:hover{background:none}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.settings .sw{width:28px;height:28px;border-radius:50%;background:var(--sw);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset;position:relative}
+.settings .sw.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.sw-custom{position:relative;width:28px;height:28px;border-radius:50%;overflow:hidden;background:var(--lg-fill2);display:grid;place-items:center;font-size:15px;color:var(--lg-l1)}
+.sw-custom input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.gear.on{background:var(--lg-fill2);color:var(--lg-l1)}
+.clarity{display:inline-flex;align-items:center;gap:9px;height:32px;padding:0 12px;border-radius:999px;color:var(--lg-l2);font-size:12px}
+.clarity:hover{background:var(--lg-fill)}
+.clarity span{min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+.clarity input{-webkit-appearance:none;appearance:none;width:110px;height:4px;border-radius:999px;background:var(--lg-fill2);outline:0;cursor:pointer}
+.clarity input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.clarity input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:rgba(255,255,255,.95)}
+
+.menu .head{padding:8px 12px 6px}
+.menu .item{flex-direction:row!important;align-items:center!important;gap:10px!important;width:100%}
+.menu .item .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu .item small{color:var(--lg-l3);font-size:11px;flex:none}
+.menu .item.on{background:var(--lg-fill)}
+.menu .foot{padding:8px 12px 6px;font-size:11px;color:var(--lg-l3);word-break:break-all}
+.menu .err{margin:4px;padding:9px 12px;border-radius:12px;background:rgba(255,155,155,.14);color:var(--lg-danger);font-size:12px}
+
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr) 290px;gap:var(--lg-gap);min-height:0}
+.panel{display:flex;flex-direction:column;min-height:0;padding:var(--lg-pad)}
+.panel h2{margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.panel h2 .count{margin-left:auto;letter-spacing:0;text-transform:none;color:var(--lg-l2)}
+.scroll{overflow:auto;min-height:0;margin:0 -8px;padding:0 8px}
+.scroll::-webkit-scrollbar,#thread::-webkit-scrollbar{width:8px}
+.scroll::-webkit-scrollbar-thumb,#thread::-webkit-scrollbar-thumb{background:var(--lg-fill);border-radius:8px}
+
+/* agents: flat rows inside the pane */
+.agent{display:flex;gap:11px;align-items:flex-start;padding:10px 11px;border-radius:16px;transition:background .25s,opacity .25s}
+.agent+.agent{margin-top:4px}
+.av{flex:none;width:30px;height:30px;border-radius:999px;display:grid;place-items:center;font:600 12px/1 var(--lg-display);background:var(--lg-fill2);color:var(--lg-l1);position:relative}
+.av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.agent .meta{min-width:0;flex:1}
+.agent .name{display:flex;align-items:center;gap:8px;font:600 13.5px/1.25 var(--lg-display);letter-spacing:-.008em}
+.agent .sub{color:var(--lg-l2);font-size:12px;line-height:1.45;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.agent .act{color:var(--lg-l3);font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+.chip{margin-left:auto;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--lg-fill);color:var(--lg-l2);flex:none}
+.agent.working{background:var(--lg-fill)}
+.agent.working .av::after{animation:blink 1.1s infinite}
+.agent.working .chip{background:rgba(255,255,255,.92);color:#16131f;text-shadow:none}
+.agent.done .chip{color:var(--lg-ok)}
+.agent.rejected .chip{color:var(--lg-danger)}
+.agent.waiting{opacity:.62}
+.divider{height:1px;margin:14px 4px 14px;background:var(--lg-line)}
+.hint{color:var(--lg-l3);font-size:12.5px;line-height:1.5;padding:2px 4px}
+
+/* chat */
+.chat{padding:0;overflow:hidden}
+#thread{flex:1;overflow:auto;padding:24px 26px 8px}
+.turn{max-width:760px;margin:0 auto 26px}
+.goal{margin-left:auto;width:fit-content;max-width:80%;padding:10px 16px;border-radius:20px 20px 6px 20px;background:var(--lg-fill2);white-space:pre-wrap;word-wrap:break-word;font-size:13.5px}
+details.feed{margin:12px 0 0;font-size:12px;color:var(--lg-l2)}
+details.feed summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--lg-fill);user-select:none}
+details.feed summary::-webkit-details-marker{display:none}
+details.feed summary:hover{background:var(--lg-fill2);color:var(--lg-l1)}
+.caret{transition:transform .2s;opacity:.7}
+details[open] .caret{transform:rotate(90deg)}
+.spin{width:11px;height:11px;border-radius:50%;border:2px solid var(--lg-fill2);border-top-color:var(--lg-l1);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.feed ol{list-style:none;margin:10px 0 0 6px;padding:2px 0 2px 14px;border-left:1px solid var(--lg-line)}
+.feed li{display:flex;gap:8px;padding:2px 0;line-height:1.45}
+.feed li b{font-weight:600;color:var(--lg-l1);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.feed li b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.feed li span{word-break:break-word}
+.feed li.tool span{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:11.5px;color:var(--lg-l3)}
+.answer{margin-top:12px;padding:16px 20px;border-radius:6px 20px 20px 20px;background:rgba(0,0,0,.16);font-size:13.5px;line-height:1.6}
+.answer.err{background:rgba(255,155,155,.12)}
+.answer .foot{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:11.5px;color:var(--lg-l3)}
+.answer .foot button{margin-left:auto;padding:5px 12px;border-radius:999px;background:var(--lg-fill);font-size:11.5px;color:var(--lg-l2)}
+.answer .foot button:hover{background:var(--lg-fill2);color:var(--lg-l1)}
+.thinking{display:inline-flex;gap:5px;margin-top:14px;padding:11px 14px;border-radius:999px;background:var(--lg-fill)}
+.thinking i{width:6px;height:6px;border-radius:50%;background:var(--lg-l2);animation:bob 1.2s infinite}
+.thinking i:nth-child(2){animation-delay:.15s}.thinking i:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.md p{margin:0 0 .75em}.md ul,.md ol{margin:0 0 .75em;padding-left:1.3em}.md li{margin:.2em 0}
+.md h1,.md h2,.md h3,.md h4{margin:1em 0 .4em;font-family:var(--lg-display);font-weight:600;letter-spacing:-.012em;line-height:1.25}
+.md h1{font-size:1.25em}.md h2{font-size:1.12em}.md h3,.md h4{font-size:1em}
+.md code{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:12px;background:var(--lg-fill);padding:1px 6px;border-radius:6px}
+.md pre{background:rgba(0,0,0,.28);border-radius:14px;padding:12px 14px;overflow:auto;margin:0 0 .8em;text-shadow:none}
+.md pre code{background:none;padding:0}
+.md a{color:var(--lg-accent-text)}.md hr{border:0;height:1px;background:var(--lg-line);margin:1em 0}
+.empty{height:100%;display:grid;place-content:center;text-align:center;gap:10px;padding:20px}
+.empty h1{margin:4px 0 0}
+.empty p{margin:0;color:var(--lg-l2)}
+.sugg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px;max-width:640px}
+.composer{margin:8px 14px 14px;display:flex;align-items:flex-end;gap:10px;padding:6px 6px 6px 18px;border-radius:26px;background:var(--lg-fill)}
+.composer:focus-within{background:var(--lg-fill2)}
+.composer textarea{flex:1;resize:none;border:0;outline:0;background:transparent;padding:9px 0;max-height:180px;min-height:22px;line-height:1.5;font-size:13.5px}
+.composer textarea::placeholder{color:var(--lg-l3)}
+.send{flex:none;padding:10px 20px!important}
+
+/* for you: what ARIS noticed, and what it watches */
+.tabs{display:flex;gap:4px;margin:0 0 12px;padding:3px;border-radius:999px;background:rgba(0,0,0,.14)}
+.tabs button{flex:1;padding:7px 6px;border-radius:999px;font-size:12px;font-weight:600;color:var(--lg-l2)}
+.tabs button.on{background:var(--lg-fill2);color:var(--lg-l1)}
+.tab{display:flex;flex-direction:column;min-height:0;flex:1}.tab[hidden]{display:none}
+.card{padding:11px 12px;border-radius:14px;background:rgba(0,0,0,.16);font-size:12.5px;line-height:1.5}
+.card+.card{margin-top:6px}
+.card .ttl{font-weight:600;font-size:13px;overflow-wrap:anywhere}
+.card .src{color:var(--lg-l3);font-size:11px;margin-top:1px}
+.card .urgent{color:var(--lg-danger);font-weight:600}
+.card .md{margin-top:6px;max-height:260px;overflow:auto;overflow-wrap:anywhere}
+.card .job{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--lg-fill);overflow-wrap:anywhere}
+.card .job b{display:block;font-size:11px;color:var(--lg-l3);font-weight:600}
+.row{display:flex;gap:6px;margin-top:9px}
+.mini{padding:6px 13px;border-radius:999px;background:var(--lg-fill);font-size:12px;color:var(--lg-l2)}
+.mini:hover{background:var(--lg-fill2);color:var(--lg-l1)}
+.mini.go{background:rgba(255,255,255,.92);color:#16131f;text-shadow:none;font-weight:600}
+.watch{display:flex;align-items:center;gap:8px}.watch .x{flex:1;min-width:0}
+.watch.off .x{opacity:.55}
+.field{width:100%;box-sizing:border-box;margin-top:7px;border-radius:12px;padding:9px 12px;font-size:12.5px;color-scheme:dark}
+select.field option{color:#111;background:#fff}
+.field[hidden],.fl[hidden]{display:none}
+.fl{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--lg-l2)}
+.errline{color:var(--lg-danger);font-size:12px;margin-top:7px;overflow-wrap:anywhere}.errline:empty{display:none}
+
+/* memory */
+.search{margin-bottom:12px;border-radius:999px;padding:9px 14px}
+.fact{padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.14);font-size:12.5px;line-height:1.45}
+.fact+.fact{margin-top:6px}
+.fact small{display:block;margin-top:3px;color:var(--lg-l3);font-size:11px}
+.fact .fx{display:flex;gap:6px;margin-top:6px}
+.fact .fx button{padding:3px 10px;border-radius:999px;background:var(--lg-fill);font-size:11px;color:var(--lg-l2)}
+.fact .fx button:hover{background:var(--lg-fill2);color:var(--lg-l1)}
+.fact .fx button.sure{color:var(--lg-danger)}
+.fact textarea{width:100%;min-height:54px;border:0;border-radius:10px;padding:7px 9px;background:var(--lg-fill);color:var(--lg-l1);font:inherit;resize:vertical}
+.fact.new{animation:fade .5s ease}
+@keyframes fade{from{opacity:0}}
+
+@media (max-width:1180px){.layout{grid-template-columns:210px minmax(0,1fr) 260px}}
+@media (max-width:940px){.layout{grid-template-columns:minmax(0,1fr) 260px}.agents{display:none}}
+@media (max-width:780px){
+  html,body{overflow:auto}.lg-app{height:auto;min-height:100vh;--lg-gap:10px}
+  .layout{grid-template-columns:1fr}.agents{order:2;display:flex}.chat{order:1;height:78vh}.memory{display:flex;order:3}
+  #thread{padding:16px 14px 8px}.pill.model{max-width:44vw}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- shell: sidebar + one centred column on basalt black ----------
+   Glass: the sidebar, the message box, the side panel and the send button. The conversation sits
+   straight on the stone. On narrow screens the sidebar and panel float, so they turn to .lg-frost. */
+:root{--lg-accent:#f2b84b;--tint:14%;--lg-accent-text:color-mix(in srgb,var(--lg-accent) 70%,#fff);--lg-on-accent:color-mix(in srgb,var(--lg-accent) 16%,#000);
+  --lg-fill:rgba(255,255,255,.09);--lg-fill2:color-mix(in srgb,var(--lg-accent) 13%,rgba(255,255,255,.12));--lg-line:rgba(255,255,255,.1);--card:rgba(255,255,255,.055)}
+html,body{overflow:hidden;background-color:#0b0b0c}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lg-frost{background:color-mix(in srgb,var(--glass-tint,var(--lg-accent)) calc(var(--tint)*.45),rgba(24,24,26,.86))}
+.lg-app input[type=checkbox]{accent-color:var(--lg-accent)}
+.lg-accent:not([data-glass]){background:var(--lg-accent)}  /* buttons inside scrolling panels: painted glass wouldn't scroll away with them */
+.lg-app{height:100vh;height:100dvh;min-height:0;grid-template-columns:264px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:8px;padding:12px;--lg-gap:12px}
+body.noside .lg-app{grid-template-columns:minmax(0,1fr)}
+body.noside .side{display:none}
+body:not(.noside) #sideShow{display:none}
+.lg-app :focus-visible,.settings :focus-visible,.menu :focus-visible{outline:2px solid var(--lg-accent);outline-offset:2px}
+.lg-app textarea:focus-visible,.lg-app input:focus-visible{outline:0}
+
+.side{display:flex;flex-direction:column;min-height:0;padding:12px 10px 10px;border-radius:26px}
+.sidetop{display:flex;align-items:center;justify-content:space-between;padding:0 0 10px 10px}
+.sidetop .brand{margin:0}.sidetop .lg-title{font-size:17px}
+.ibtn{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;color:var(--lg-l2);flex:none;transition:background .2s}
+.ibtn:hover,.ibtn.on{background:var(--lg-fill);color:var(--lg-l1)}
+.nav,.side .seg button{display:flex;align-items:center;gap:11px;width:100%;height:38px;padding:0 11px;border-radius:13px;font-size:13.5px;font-weight:450;color:var(--lg-l2);text-align:left;transition:background .2s}
+.nav:hover,.side .seg button:hover{background:var(--lg-fill);color:var(--lg-l1)}
+.nav.on,.side .seg button.on{background:var(--lg-fill2);color:var(--lg-l1)}
+.nav em,.side .seg .count{margin-left:auto!important;font-style:normal;font-size:11.5px;color:var(--lg-l1);background:var(--lg-fill2);border-radius:999px;padding:1px 8px}
+.nav em:empty,.side .seg .count:empty{display:none}
+.nav.new{color:var(--lg-l1);font-weight:550;margin-bottom:2px}
+.side .seg{display:flex;flex-direction:column;gap:2px;padding:0;background:none;border-radius:0}
+.subnav{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.slot{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:16px}
+.sec,.slot .panel{display:flex;flex-direction:column;min-height:0;padding:0}
+.slot h2{margin:0 0 8px;padding:0 11px}
+.slot .scroll{margin:0;padding:0}
+.slot #cNew{margin:0 4px 8px}
+.past-item{display:block;width:100%;padding:8px 11px;border-radius:12px;font-size:13px;color:var(--lg-l2);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.past-item:hover{background:var(--lg-fill);color:var(--lg-l1)}.past-item.on{background:var(--lg-fill2);color:var(--lg-l1)}
+.slot .hint{padding:2px 11px}
+body:not([data-view="code"]) .slot .sessions,body[data-view="code"] #recentSec{display:none}
+.sidefoot{display:flex;align-items:center;gap:4px;padding-top:8px}
+
+.stage{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}
+.top{display:flex;align-items:center;gap:8px;height:40px;padding:0 2px 0 8px}
+.top button.pill{background:none;font-size:13px}.top button.pill:hover{background:var(--lg-fill)}
+
+.layout,#hiveView,#codeView{grid-template-columns:minmax(0,1fr);gap:12px;min-height:0;grid-template-rows:minmax(0,1fr)}
+body.showpanel #hiveView,body.showpanel #codeView{grid-template-columns:minmax(0,1fr) 320px}
+#contentView,#tasksView{grid-template-columns:290px minmax(0,1fr)}
+body.showpanel #contentView,body.showpanel #tasksView{grid-template-columns:290px minmax(0,1fr) 300px}
+.layout .agents{display:flex;order:0}.layout .chat{order:0;height:auto}
+.layout .memory{display:none;order:0}
+body.showpanel .layout .memory{display:flex}
+.layout .panel{border-radius:26px}.layout .chat{border-radius:0}
+
+/* conversation */
+#thread,#cThread,#past{padding:18px 20px 24px;scrollbar-gutter:stable both-edges}
+#past{flex:1;overflow:auto}
+/* a soft dark veil behind the reading column, so the lines in the stone never cross the words */
+#thread,#cThread,#past{background:linear-gradient(90deg,transparent,rgba(11,11,12,.86) 14%,rgba(11,11,12,.86) 86%,transparent);
+  -webkit-mask-image:linear-gradient(transparent,#000 22px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(transparent,#000 22px,#000 calc(100% - 26px),transparent)}
+.turn,.cx{max-width:760px}.lg-app #thread,.lg-app #cThread,.lg-app #past{padding-top:26px}
+.goal{border-radius:20px;padding:11px 17px;font-size:15px;line-height:1.55;background:var(--lg-fill2)}
+.answer{margin-top:16px;padding:0 2px;border-radius:0;background:none;font-size:15px;line-height:1.7}
+.answer.err{padding:13px 17px;border-radius:16px;background:rgba(255,155,155,.12)}
+.lg-app .say{font-size:15px;line-height:1.7}
+.answer .foot button{padding:7px 13px}
+.md pre{background:rgba(0,0,0,.5)}.md code{font-size:.87em}
+.lg-app :is(.card,.fact,.jobcard,.askbox,.ct-post,.ct-clip,.ct-exp,.tk-task,details.step){background:var(--card)}
+.lg-app .chat :is(.jobcard,.askbox,.ct-post,.tk-task){background:rgba(28,28,31,.9)}
+.lg-app .chat details.step{background:rgba(28,28,31,.9)}.lg-app .kids details.step{background:var(--card)}
+.lg-app .slash{background:none;max-width:760px;width:calc(100% - 40px);margin:0 auto 6px}
+.tabs{background:var(--lg-fill)}.tabs button{font-size:11.5px;padding:7px 2px}
+body.wallpaper .lg-app :is(#thread .turn,#past .turn,#cThread .cx,#ctMain,#tkMain){text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.6)}
+body.wallpaper .stage{background:rgba(8,8,9,.62);border-radius:26px;padding:0 8px 8px}
+
+details.feed:has(ol:empty){display:none}
+
+/* top bar: once ARIS is installed, Chrome's strip goes away and the page reaches the window's edge.
+   Only the window buttons stay, top right; the empty parts of the strip still drag the window. */
+.dragstrip,.inst{display:none}
+.inst{align-items:center;gap:8px;height:32px;padding:0 13px;border-radius:999px;background:var(--lg-fill);font-size:12.5px;color:var(--lg-l1)}
+.inst.on{display:inline-flex}.inst:hover{background:var(--lg-fill2)}
+@media (display-mode:window-controls-overlay){
+  .dragstrip{display:block;position:fixed;z-index:0;top:0;left:0;width:100%;height:calc(env(titlebar-area-height,33px) + 8px);-webkit-app-region:drag;app-region:drag}
+  .top,.sidetop{-webkit-app-region:drag;app-region:drag}
+  button,input,select,textarea,a,.settings,.menu,#tkAsk{-webkit-app-region:no-drag;app-region:no-drag}
+  .lg-app{padding-top:6px}
+  /* same row and height as the window buttons, so the panel button reads as one of them */
+  .stage{margin-top:-6px;grid-template-rows:auto minmax(0,1fr)}
+  .top{height:env(titlebar-area-height,33px);margin-bottom:8px;padding-right:calc(100vw - env(titlebar-area-x,0px) - env(titlebar-area-width,100vw) - 12px)}
+  .top .ibtn{width:36px;height:calc(100% - 4px);border-radius:8px}.top .ibtn .i{width:16px;height:16px}
+  .top .pill,.top .inst{height:calc(100% - 4px)}
+}
+
+/* message box */
+.composer,.composer:focus-within{background:none}
+.composer{flex-wrap:wrap;align-items:center;gap:8px;width:calc(100% - 40px);max-width:760px;margin:0 auto 6px;padding:14px 12px 12px 20px;border-radius:26px;box-sizing:border-box}
+.composer textarea{flex:1 0 100%;padding:2px 8px 6px 0;font-size:15.5px;min-height:32px;max-height:220px}
+.composer .tip,.composer .cbar{flex:1 1 140px;min-width:0;margin:0}
+.composer .tip{font-size:12px;color:var(--lg-l3)}
+.composer .send{width:38px;height:38px;padding:0!important;display:grid;place-items:center;border-radius:999px}
+.composer .send .i{stroke-width:2.1}
+.hello,.sugg{display:none}
+body.fresh .chat .hello{display:flex;align-items:center;justify-content:center;gap:15px;margin:0 20px 26px;text-align:center}
+.hello .i{width:34px;height:34px;color:var(--lg-accent-text);stroke-width:1.4}
+.hello h1{margin:0;font:500 clamp(26px,3.2vw,38px)/1.15 var(--lg-display);letter-spacing:-.025em}
+body.fresh #hiveView .chat{justify-content:center;padding-bottom:9vh}
+body.fresh #thread{display:none}
+body.fresh .chat .sugg{display:flex;gap:8px;margin:14px auto 0;padding:0 20px;max-width:760px}
+.sugg button{padding:9px 15px;border-radius:999px;background:var(--lg-fill);font-size:13px;color:var(--lg-l2)}
+.sugg button:hover{background:var(--lg-fill2);color:var(--lg-l1)}
+body.past #thread,body.past .hello,body.past .chat .sugg,body:not(.past) #past{display:none!important}
+body.past #hiveView .chat{justify-content:flex-start;padding-bottom:0}
+.stopped{margin:auto;grid-column:1/-1;max-width:420px;height:auto}
+.settings .lg-seg button{padding:6px 12px;color:var(--lg-l2)}.settings .lg-seg button.on{background:rgba(255,255,255,.92);color:#16131f}
+.scrim{position:fixed;inset:0;z-index:28;background:rgba(0,0,0,.5)}
+
+@media (max-width:1100px){
+  body.showpanel #hiveView,body.showpanel #codeView{grid-template-columns:minmax(0,1fr)}
+  body.showpanel #contentView,body.showpanel #tasksView{grid-template-columns:270px minmax(0,1fr)}
+  body.showpanel .layout .memory{position:fixed;z-index:29;top:10px;right:10px;bottom:10px;width:min(340px,calc(100vw - 20px));box-sizing:border-box}}
+@media (max-width:860px){
+  .lg-app,body.noside .lg-app{grid-template-columns:minmax(0,1fr);padding:8px}
+  .side{position:fixed;z-index:29;top:8px;left:8px;bottom:8px;width:min(290px,calc(100vw - 60px));box-sizing:border-box}
+  #contentView,#tasksView,body.showpanel #contentView,body.showpanel #tasksView{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;overflow:auto;align-content:start}
+  .nav,.side .seg button,.past-item{height:44px}.ibtn{width:44px;height:44px}.top{height:44px}
+  .composer .send{width:44px;height:44px}.composer .tip{visibility:hidden}
+  .composer{width:calc(100% - 8px)}.composer .cbar{flex-wrap:wrap}.composer .cbar .path{display:none}
+  .composer textarea,.field,.lg-input{font-size:16px}
+  #thread,#cThread,#past{padding-inline:8px;scrollbar-gutter:auto;background:rgba(11,11,12,.8)}
+  #contentView>*,#tasksView>*,#contentView .agents .scroll,#tasksView .agents .scroll,#ctMain,#tkMain{min-height:auto;overflow:visible}
+  body.fresh .chat .sugg{flex-wrap:wrap}.sugg button{min-height:44px}
+  .top button.pill{max-width:56vw}}
+
+/* ---------- inside the hologram screen ---------- */
+html.embed,html.embed body{background:transparent!important}
+html.embed body{--lg-accent:#7fd0ff;--lg-accent-text:#bfe6ff;--lg-on-accent:#06121f;--card:rgba(255,255,255,.07)}
+html.embed .side,html.embed header.top,html.embed .dragstrip,html.embed .scrim,html.embed #feat{display:none!important}
+html.embed .lg-app{grid-template-columns:minmax(0,1fr)!important;padding:0!important;height:100vh}
+html.embed .stage{grid-template-rows:minmax(0,1fr)!important;margin:0!important;background:none!important}
+html.embed [data-glass],html.embed .lg-app .panel{background:none;box-shadow:none;border-radius:18px}
+html.embed .lg-app :is(#thread,#cThread,#past){background:none;-webkit-mask-image:none;mask-image:none}
+html.embed .lg-app .chat :is(.jobcard,.askbox,.ct-post,.tk-task,details.step){background:var(--card)}
+html.embed .composer{background:rgba(255,255,255,.09)}
+html.embed #tkAsk,html.embed .tip{display:none!important}
+html.embed.side .side{display:flex!important;position:static;width:230px;background:none;padding:0 6px 0 0}
+html.embed.side .side>*:not(#sideSlot){display:none!important}
+html.embed.side .lg-app{grid-template-columns:236px minmax(0,1fr)!important}
+html.embed.rail .layout .chat{display:none}
+html.embed.rail #hiveView{grid-template-columns:minmax(0,1fr)!important}
+html.embed.rail .layout .memory{display:flex!important;position:static!important;width:100%!important;max-width:820px;margin:0 auto;box-sizing:border-box}
+html.embed.rail #tabs{display:none}
+html.embed.cfg .layout{display:none}
+html.embed.cfg #settings{display:block!important;position:fixed!important;inset:0!important;width:auto!important;max-height:none!important;overflow:auto;background:none!important;backdrop-filter:none!important;box-shadow:none!important;padding:6px max(12px,calc(50% - 300px))}
+@media (max-width:860px){html.embed.side .side{display:none!important}html.embed.side .lg-app{grid-template-columns:minmax(0,1fr)!important}
+  html.embed .layout .memory{position:static!important}}
+</style>
+</head>
+<body class="fresh">
+
+<div class="dragstrip" aria-hidden="true"></div>
+<div class="lg-app">
+  <aside class="side" id="side" data-glass aria-label="Sidebar">
+    <div class="sidetop"><div class="brand"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M12 8.2l3.3 1.9v3.8L12 15.8l-3.3-1.9v-3.8z"/></svg><span class="lg-title">ARIS</span></div>
+      <button class="ibtn" type="button" id="sideHide" title="Hide sidebar" aria-label="Hide sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M9.5 4.5v15"/></svg></button></div>
+    <button class="nav new" type="button" id="newChat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New chat</span></button>
+    <div class="subnav" id="subnav">
+      <button class="nav" type="button" data-p="inbox"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5l2.4-7.2A2 2 0 0 1 8.3 5h7.400a2 2 0 0 1 1.9 1.300L20 13.500V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13.500h4.500a3.5 3.5 0 0 0 7 0H20"/></svg><span>For you</span><em id="inboxCount"></em></button>
+      <button class="nav" type="button" data-p="watch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></svg><span>Watching</span></button>
+      <button class="nav" type="button" data-p="mem"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11v16L12 16l-5.5 4z"/></svg><span>Memory</span></button>
+    </div>
+    <button class="nav" type="button" id="featBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.8"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.8"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.8"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.8"/></svg><span>All features</span></button>
+    <div class="slot" id="sideSlot"><div class="sec" id="recentSec"><h2 class="lg-label">Recent</h2><div class="scroll" id="recent"></div></div></div>
+    <a class="nav" href="/" style="text-decoration:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/></svg><span>Hologram screen</span></a>
+    <div class="sidefoot"><button class="nav gear" id="gearBtn" type="button" title="Settings" aria-label="Settings">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button><button class="ibtn" id="quitBtn" type="button" title="Quit ARIS (also stops the model)" aria-label="Quit ARIS"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button></div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="stage">
+  <header class="top">
+    <button class="ibtn" type="button" id="sideShow" title="Show sidebar" aria-label="Show sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M9.5 4.5v15"/></svg></button>
+    <button class="pill model" id="statusPill" type="button" title="Choose a model"><span class="dot" id="statusDot"></span><span id="statusText">Checking model server…</span>
+      <svg width="10" height="10" viewBox="0 0 10 10" style="flex:none;opacity:.7"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+    <div class="spacer"></div>
+    <div class="pill" id="busyPill" hidden><span class="dot busy"></span><span id="busyText">Working</span></div>
+    <button class="inst" type="button" id="instBtn">Install the ARIS window</button>
+    <button class="ibtn" type="button" id="panelBtn" title="Show or hide the side panel" aria-label="Show or hide the side panel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M14.5 4.5v15"/></svg></button>
+  </header>
+
+  <main class="layout">
+    <section class="panel chat">
+      <div id="thread">
+      </div>
+      <div class="hello" id="hello"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5z"/><path d="M12 8.2l3.3 1.9v3.8L12 15.8l-3.3-1.9v-3.8z"/></svg><h1 id="helloText">Hello</h1></div>
+      <form class="composer" id="composer" data-glass>
+        <textarea id="input" rows="1" aria-label="Message ARIS" placeholder="What should ARIS work on?"></textarea>
+        <span class="tip">Enter to send, Shift + Enter for a new line</span>
+        <button class="send lg-accent" data-glass="accent" id="send" type="submit" aria-label="Send" title="Send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M6 11.500l6-6 6 6"/></svg></button>
+      </form>
+      <div class="sugg" id="sugg">
+        <button type="button" data-q="Plan a one-week launch for an AI content agency in Accra">Plan a launch week</button>
+        <button type="button" data-q="Compare three ways to start freelancing with AI skills">Compare freelance options</button>
+        <button type="button" data-q="Write a Python script that renames photos by date taken">Write a script</button>
+      </div>
+    </section>
+
+    <aside class="panel memory" data-glass>
+      <div class="tabs" id="tabs">
+        <button type="button" data-t="agents" class="on">Agents</button>
+        <button type="button" data-t="inbox">For you</button>
+        <button type="button" data-t="watch">Watching</button>
+        <button type="button" data-t="mem">Memory</button>
+      </div>
+      <div class="tab" id="t-agents">
+      <div class="scroll">
+        <div id="core"></div>
+        <div class="divider"></div>
+        <h2 class="lg-label">Workers <span class="count" id="workerCount"></span></h2>
+        <div id="workers"><div class="hint">Workers appear here when the Queen splits your goal into tasks.</div></div>
+      </div>
+    </div>
+      <div class="tab" id="t-inbox" hidden><div class="scroll" id="inbox"></div></div>
+      <div class="tab" id="t-watch" hidden><div class="scroll">
+        <div id="watches"></div>
+        <form class="card" id="addWatch" style="margin-top:6px">
+          <div class="ttl">Add something</div>
+          <select class="field lg-input" id="wKind" aria-label="Type">
+            <option value="goal">Do a job on a schedule</option><option value="remind">Remind me</option>
+            <option value="page">Watch a web page</option><option value="folder">Watch a folder</option>
+            <option value="brief">Daily brief</option></select>
+          <input class="field lg-input" id="wTarget" autocomplete="off">
+          <input class="field lg-input" id="wFocus" autocomplete="off">
+          <input class="field lg-input" id="wWhen" type="datetime-local" aria-label="Date and time">
+          <label class="fl" id="lAt">At <input class="field lg-input" id="wAt" type="time" value="08:00" style="margin:0;width:auto;flex:1"></label>
+          <label class="fl" id="lDays"><input type="checkbox" id="wDays"> Weekdays only</label>
+          <select class="field lg-input" id="wEvery" aria-label="How often"><option value="30">Every 30 minutes</option><option value="180" selected>Every 3 hours</option><option value="1440">Once a day</option></select>
+          <div class="errline" id="wErr"></div>
+          <div class="row"><button class="mini go" type="submit">Add</button></div>
+        </form></div></div>
+      <div class="tab" id="t-mem" hidden>
+        <input class="search lg-input" id="factSearch" placeholder="Search memory">
+        <div class="scroll" id="facts"><div class="hint">Facts the agents learn show up here and are shared by every agent.</div></div>
+      </div>
+    </aside>
+  </main>
+  </div>
+</div>
+
+<div class="lg-menu lg-frost menu" id="modelMenu" hidden></div>
+<div class="lg-frost settings" id="settings" hidden>
+  <div class="lg-label" style="padding:4px 4px 12px">Settings</div>
+  <div class="srow inline"><div class="sname">Background</div>
+    <div class="lg-seg" id="bgSeg"><button type="button" data-b="basalt">Basalt</button><button type="button" data-b="wallpaper">Wallpaper</button></div>
+  </div>
+  <div class="srow"><div class="sname">Colour</div><div class="swatches" id="accents"></div></div>
+  <div class="srow"><div class="sname">Glass tint</div>
+    <label class="clarity"><input type="range" id="tint" min="0" max="100" value="50" aria-label="Glass tint"><span id="tintVal">50%</span></label>
+  </div>
+  <div class="srow"><div class="sname">Glass transparency</div>
+    <label class="clarity">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" opacity=".35"/></svg>
+      <input type="range" id="clarity" min="0" max="100" value="50" aria-label="Glass transparency"><span id="clarityVal">50%</span>
+    </label>
+  </div>
+  <div class="srow"><div class="sname">Text colour</div>
+    <div class="swatches" id="swatches"></div>
+  </div>
+  <div class="srow inline"><div class="sname">Clear full chats automatically<small id="clearNote">keeps a short summary and your newest messages</small></div>
+    <div class="switch" id="clearSwitch" role="switch" tabindex="0" aria-label="Clear full chats automatically"><span class="track"></span></div>
+  </div>
+  <div class="srow" id="clearRow"><div class="sname">Clear when the memory is</div>
+    <label class="clarity"><input type="range" id="clearAt" min="50" max="90" step="5" value="75" aria-label="Clear when the memory is this full"><span id="clearVal">75%</span></label>
+  </div>
+  <div class="srow inline"><div class="sname">Critic<small>tests each result and sends it back until it's right; off is faster</small></div>
+    <div class="switch" id="criticSwitch" title="The Critic checks each result and sends it back if it's wrong. Off = faster."><span class="track"></span></div>
+  </div>
+  <div class="srow"><div class="sname">Critic's standards<small id="ctNote">Shows it good work and the same work with one flaw hidden in it, across 8 kinds. The short test takes 5 of each kind. The cases are in ARIS's standards folder.</small></div>
+    <div class="row" style="margin:0"><button class="mini" type="button" id="ctBtn" style="padding:6px 13px;background:var(--lg-fill)">Test the critic</button><button class="mini" type="button" id="ctAll" title="35 of each of the 8 kinds of work, a good and a flawed one each. Takes hours; you can stop and carry on." style="padding:6px 13px">All 280</button></div>
+  </div>
+  <div class="srow inline"><div class="sname">Smart core<small id="coreNote">reuses saved answers and sends easy steps to cheaper models</small></div>
+    <div class="switch" id="coreSwitch" title="The shared core saves answers, reuses them and sends easy steps to smaller models. If it fails, ARIS uses the usual path."><span class="track"></span></div>
+  </div>
+  <div class="srow inline"><div class="sname">Online models<small id="cloudNote">add a key to use them</small></div>
+    <div class="switch" id="cloudSwitch"><span class="track"></span></div>
+  </div>
+  <form class="srow" id="keyForm"><div class="sname">NVIDIA key<small>saved only on this PC, in secrets.json</small></div>
+    <input class="field lg-input" id="keyInput" type="password" autocomplete="off" placeholder="nvapi-…" style="margin:0">
+    <div class="errline" id="keyErr" style="margin:0"></div>
+    <div class="row" style="margin:0"><button class="mini go" type="submit" style="padding:6px 13px;background:rgba(255,255,255,.92);color:#16131f">Save key</button></div>
+  </form>
+  <div class="srow" id="nvRow" hidden><div class="sname">NVIDIA models on your account<small id="nvNote"></small></div>
+    <div id="nvList" style="max-height:150px;overflow:auto;font-size:12px"></div>
+    <div class="row" style="margin:0"><button class="mini" type="button" id="nvTest" style="padding:6px 13px;background:var(--lg-fill)">Test models</button></div>
+  </div>
+  <div class="srow" id="exRow"><div class="sname">Groq, Gemini and Claude<small>add or change a key with “Add AI keys” in the ARIS folder</small></div>
+    <div id="exList" style="font-size:12px"></div>
+  </div>
+  <div class="srow inline"><div class="sname">Use Claude<small id="claudeNote">off: never used until you switch it on</small></div>
+    <div class="switch" id="claudeSwitch" role="switch" tabindex="0" aria-label="Use Claude" aria-checked="false"><span class="track"></span></div>
+  </div>
+  <div class="srow inline"><div class="sname">Start with Windows<small>so briefs and reminders always run</small></div>
+    <div class="switch" id="startSwitch"><span class="track"></span></div>
+  </div>
+</div>
+
+<div class="featwrap" id="feat" hidden><div class="lg-frost featbox" role="dialog" aria-modal="true" aria-label="All features">
+  <div class="feathead"><h2>All features</h2><button class="ibtn" type="button" id="featX" aria-label="Close" title="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="featlist" id="featList"></div>
+</div></div>
+
+<script src="/lg/liquid-glass.js"></script>
+<script>
+/* Inside the hologram screen ("?only=code"), one view shows on the hologram's own glass: no second glass underneath. */
+window.ARIS_ONLY = new URLSearchParams(location.search).get('only') || '';
+if (ARIS_ONLY) { window.LiquidGlass = new Proxy({}, {get: () => () => {}}); document.documentElement.classList.add('embed'); }
+</script>
+<script>
+/* backdrop: basalt columns seen from above, drawn here so there is no picture to load. Near-black, with
+   just enough light on the edges for the glass to bend. Settings can switch back to the Windows wallpaper. */
+const ArisBackdrop = (() => {
+  let url = null;
+  function basalt(done){
+    if (ARIS_ONLY) return;
+    if (url) return done(url);
+    const W = 2400, H = 1500, R = 92, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d'), rnd = (a, b) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
+    x.fillStyle = '#060607'; x.fillRect(0, 0, W, H);
+    const w = R * Math.sqrt(3);
+    // shared corners move together, so the columns stay tightly packed like real basalt
+    const corner = (px, py) => { const i = Math.round(px / (w / 2)), j = Math.round(py / (R / 2)); return [px + (rnd(i, j) - .5) * R * .62, py + (rnd(j + 40, i + 7) - .5) * R * .62]; };
+    for (let r = -1; r * R * 1.5 < H + R * 2; r++) for (let q = -1; q * w < W + w * 2; q++) {
+      const cx = q * w + (r & 1 ? w / 2 : 0), cy = r * R * 1.5, k = rnd(q + 3, r + 11);
+      const pts = [0, 1, 2, 3, 4, 5].map(n => corner(cx + R * Math.sin(n * Math.PI / 3), cy - R * Math.cos(n * Math.PI / 3)));
+      const path = s => { x.beginPath(); pts.forEach(([a, b], n) => { const X = cx + (a - cx) * s, Y = cy + (b - cy) * s; n ? x.lineTo(X, Y) : x.moveTo(X, Y); }); x.closePath(); };
+      const lit = Math.max(0, 1 - Math.hypot((cx - W * .3) / W, (cy + H * .1) / H) * .95), v = 13 + k * 15 + lit * 15;  // light from the top left
+      const g = x.createLinearGradient(cx - R, cy - R, cx + R, cy + R), rgb = n => `rgb(${n | 0},${n | 0},${(n * 1.05 + .5) | 0})`;
+      g.addColorStop(0, rgb(v * 1.35)); g.addColorStop(.55, rgb(v)); g.addColorStop(1, rgb(v * .6));
+      path(.965); x.fillStyle = g; x.fill();
+      x.save(); path(.965); x.clip(); path(.95); x.lineWidth = 2.5;
+      const e = x.createLinearGradient(cx - R * .8, cy - R * .8, cx + R * .3, cy + R * .3);
+      e.addColorStop(0, `rgba(255,255,255,${.1 + lit * .16 + k * .06})`); e.addColorStop(1, 'rgba(255,255,255,0)');
+      x.strokeStyle = e; x.stroke(); x.restore();
+    }
+    const px = x.getImageData(0, 0, W, H), d = px.data;  // fine stone grain
+    for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 7; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+    x.putImageData(px, 0, 0);
+    c.toBlob(b => { url = URL.createObjectURL(b); done(url); }, 'image/jpeg', .92);
+  }
+  const seg = document.getElementById('bgSeg');
+  function set(kind){
+    kind === 'wallpaper' ? LiquidGlass.setBackdrop('/backdrop') : basalt(u => LiquidGlass.setBackdrop(u));
+    seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.b === kind));
+    document.body.classList.toggle('wallpaper', kind === 'wallpaper');
+    try { localStorage.setItem('aris.backdrop', kind); } catch (_) {}
+  }
+  seg.onclick = e => { const b = e.target.closest('button'); if (b) set(b.dataset.b); };
+  let saved = 'basalt'; try { saved = localStorage.getItem('aris.backdrop') || saved; } catch (_) {}
+  LiquidGlass.init({ backdrop: null, accent: '#F2B84B' });
+  set(saved === 'wallpaper' ? saved : 'basalt');
+})();
+/* colour: one accent for buttons, highlights and the tint in the glass */
+(() => {
+  const COLOURS = [['#f2b84b','Honey','#eaa878'],['#8cc8f0','Ice'],['#7fd6a8','Jade'],['#f29aa6','Rose'],['#d6d9de','Silver']];
+  const box = document.getElementById('accents'), el = document.getElementById('tint'), out = document.getElementById('tintVal');
+  const read = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (_) { return d; } };
+  let colour = read('aris.accent', '#f2b84b'), strength = +read('aris.tint', 45);
+  function apply(){
+    const glass = (COLOURS.find(c => c[0] === colour) || [])[2] || colour;  // gold turns olive on black, so its glass is bronze
+    document.documentElement.style.setProperty('--lg-accent', colour);
+    document.documentElement.style.setProperty('--glass-tint', glass);
+    document.documentElement.style.setProperty('--tint', strength * .28 + '%');
+    LiquidGlass.setAccent(colour); LiquidGlass.setTint(glass, strength / 100 * .7);
+    el.value = strength; out.textContent = strength + '%';
+    box.querySelectorAll('.sw').forEach(s => s.classList.toggle('on', s.dataset.c === colour));
+    try { localStorage.setItem('aris.accent', colour); localStorage.setItem('aris.tint', strength); } catch (_) {}
+  }
+  box.innerHTML = COLOURS.map(([c, n]) => `<button class="sw" type="button" title="${n}" aria-label="${n}" data-c="${c}" style="--sw:${c}"></button>`).join('');
+  box.onclick = e => { const b = e.target.closest('.sw'); if (b) { colour = b.dataset.c; apply(); } };
+  el.oninput = () => { strength = +el.value; apply(); };
+  apply();
+})();
+
+/* settings pane */
+(() => {
+  const pane = document.getElementById('settings'), gear = document.getElementById('gearBtn');
+  const place = () => { const r = gear.getBoundingClientRect(); pane.style.top = 'auto'; pane.style.bottom = (innerHeight - r.top + 10) + 'px'; pane.style.left = Math.max(10, Math.min(r.left, innerWidth - 330)) + 'px'; };
+  gear.addEventListener('click', e => { e.stopPropagation(); place(); pane.hidden = !pane.hidden; gear.classList.toggle('on', !pane.hidden); document.getElementById('modelMenu').hidden = true; });
+  pane.addEventListener('click', e => e.stopPropagation());
+  addEventListener('click', () => { pane.hidden = true; gear.classList.remove('on'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { pane.hidden = true; gear.classList.remove('on'); } });
+  addEventListener('resize', () => { if (!pane.hidden) place(); });
+})();
+
+/* text colour: presets plus any colour; light text gets a dark halo, dark text a light one */
+(() => {
+  const PRESETS = [['#ffffff','White'],['#fff4d6','Warm white'],['#ffe066','Yellow'],['#b8f5d0','Mint'],['#bfe0ff','Ice blue'],['#111111','Black']];
+  const box = document.getElementById('swatches'), root = document.documentElement.style;
+  const rgb = h => { const m = h.replace('#','').match(/^(..)(..)(..)$/); return m ? m.slice(1).map(x => parseInt(x,16)) : [255,255,255]; };
+  function setText(hex){
+    const [r,g,b] = rgb(hex), lum = (0.299*r + 0.587*g + 0.114*b) / 255, dark = lum < .5;
+    root.setProperty('--lg-l1', `rgba(${r},${g},${b},1)`);
+    root.setProperty('--lg-l2', `rgba(${r},${g},${b},${dark ? .82 : .9})`);
+    root.setProperty('--lg-l3', `rgba(${r},${g},${b},${dark ? .66 : .76})`);
+    document.body.style.color = `rgb(${r},${g},${b})`;
+    document.body.style.textShadow = dark ? '0 1px 1px rgba(255,255,255,.45),0 0 10px rgba(255,255,255,.25)'
+                                          : '0 1px 2px rgba(0,0,0,.6),0 0 10px rgba(0,0,0,.35)';
+    box.querySelectorAll('.sw').forEach(s => s.classList.toggle('on', s.dataset.c === hex.toLowerCase()));
+    try { localStorage.setItem('aris.text', hex); } catch (_) {}
+  }
+  box.innerHTML = PRESETS.map(([c,n]) => `<button class="sw" type="button" title="${n}" data-c="${c}" style="--sw:${c}"></button>`).join('')
+    + '<label class="sw-custom" title="Any colour">+<input type="color" id="textCustom"></label>';
+  box.querySelectorAll('.sw').forEach(b => b.onclick = () => setText(b.dataset.c));
+  const custom = document.getElementById('textCustom');
+  custom.addEventListener('input', () => setText(custom.value));
+  let saved = '#ffffff'; try { saved = localStorage.getItem('aris.text') || saved; } catch (_) {}
+  custom.value = saved; setText(saved);
+})();
+
+/* glass transparency: 0% = most frosted (18 px blur), 50% = the skill's default (9 px), 100% = clear */
+(() => {
+  const el = document.getElementById('clarity'), out = document.getElementById('clarityVal');
+  let saved = 50; try { saved = +(localStorage.getItem('aris.clarity') ?? 50); } catch (_) {}
+  let t = 0;
+  const apply = (v, now) => {
+    out.textContent = v + '%';
+    clearTimeout(t); t = setTimeout(() => LiquidGlass.setFrost((100 - v) * 0.18), now ? 0 : 60);
+    try { localStorage.setItem('aris.clarity', v); } catch (_) {}
+  };
+  el.value = saved; apply(saved, true);
+  el.addEventListener('input', () => apply(+el.value));
+})();
+const $ = s => document.querySelector(s);
+const ROLES = {
+  queen:{c:'#ffd36b',i:'Q',label:'Queen'}, critic:{c:'#ff9b9b',i:'✓',label:'Critic'},
+  researcher:{c:'#9be3b5',i:'R',label:'Researcher'}, analyst:{c:'#8fd8d2',i:'A',label:'Analyst'},
+  coder:{c:'#9cc8ff',i:'C',label:'Coder'}, writer:{c:'#ffc29b',i:'W',label:'Writer'}, you:{c:'#ececf0'}, hive:{c:'#ececf0'}
+};
+const roleOf = who => ROLES[(who||'').split('-')[0]] || {c:'#94a3b8',i:(who||'?')[0].toUpperCase(),label:who};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- tiny markdown ---------- */
+function inline(t){
+  return esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function md(src){
+  const parts = String(src).split(/```[\w+-]*\n?([\s\S]*?)```/g); let out = '';
+  parts.forEach((p,i) => {
+    if (i % 2) { out += `<pre><code>${esc(p.replace(/\n$/,''))}</code></pre>`; return; }
+    let list = null, para = [];
+    const flushP = () => { if (para.length) { out += `<p>${para.map(inline).join('<br>')}</p>`; para = []; } };
+    const flushL = () => { if (list) { out += `<${list.t}>${list.items.map(x=>`<li>${inline(x)}</li>`).join('')}</${list.t}>`; list = null; } };
+    p.split('\n').forEach(line => {
+      let m;
+      if (!line.trim()) { flushP(); flushL(); }
+      else if ((m = line.match(/^(#{1,4})\s+(.*)/))) { flushP(); flushL(); out += `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`; }
+      else if (/^\s*([-*_])\1\1+\s*$/.test(line)) { flushP(); flushL(); out += '<hr>'; }
+      else if ((m = line.match(/^\s*(?:[-*•]|(\d+)[.)])\s+(.*)/))) {
+        flushP(); const t = m[1] ? 'ol' : 'ul';
+        if (!list || list.t !== t) { flushL(); list = {t, items:[]}; }
+        list.items.push(m[2]);
+      } else { flushL(); para.push(line); }
+    });
+    flushP(); flushL();
+  });
+  return out;
+}
+
+/* ---------- agents panel ---------- */
+function agentCard(id, who, title, sub){
+  const r = roleOf(who);
+  return `<div class="agent waiting" id="${id}" style="--c:${r.c}">
+    <div class="av">${r.i}</div>
+    <div class="meta"><div class="name">${esc(title)}<span class="chip">Idle</span></div>
+    <div class="sub">${esc(sub)}</div><div class="act"></div></div></div>`;
+}
+function setAgent(id, state, chip, act){
+  const el = document.getElementById(id); if (!el) return;
+  el.className = 'agent ' + state;
+  if (chip) el.querySelector('.chip').textContent = chip;
+  if (act !== undefined) el.querySelector('.act').textContent = act;
+}
+$('#core').innerHTML = agentCard('a-queen','queen','Queen','Splits your goal into tasks and merges the results.')
+                     + agentCard('a-critic','critic','Critic','Checks each result and sends back fixes.');
+
+function renderWorkers(tasks){
+  $('#workers').innerHTML = tasks.map(t => agentCard('w-'+t.n, t.role, `${roleOf(t.role).label} #${t.n}`,
+    t.task + (t.deps && t.deps.length ? `  (uses #${t.deps.join(', #')})` : ''))).join('');
+  tasks.forEach(t => setAgent('w-'+t.n,'waiting','Queued',''));
+  $('#workerCount').textContent = tasks.length;
+}
+
+/* ---------- thread ---------- */
+let cur = null;
+function scrollDown(){ const t = $('#thread'); if (t.scrollHeight - t.scrollTop - t.clientHeight < 240) t.scrollTop = t.scrollHeight; }
+function newTurn(goal){
+  document.body.classList.remove('fresh');
+  const el = document.createElement('div'); el.className = 'turn';
+  el.innerHTML = (goal ? `<div class="goal">${esc(goal)}</div>` : '') +
+    `<details class="feed"><summary><span class="spin"></span><span class="lbl">Hive is working</span><svg class="caret" width="10" height="10" viewBox="0 0 10 10"><path d="M3 1l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></summary><ol></ol></details>
+     <div class="thinking"><i></i><i></i><i></i></div>`;
+  $('#thread').appendChild(el);
+  cur = {el, steps:0, t0:Date.now()};
+  scrollDown();
+}
+function feed(who, text, cls=''){
+  if (!cur) newTurn('');
+  const li = document.createElement('li'); if (cls) li.className = cls;
+  const r = roleOf(who);
+  li.style.setProperty('--c', r.c);
+  li.innerHTML = `<b>${esc(who)}</b><span>${esc(text)}</span>`;
+  cur.el.querySelector('.feed ol').appendChild(li);
+  cur.steps++;
+  cur.el.querySelector('.lbl').textContent = `Hive is working · ${cur.steps} steps`;
+  scrollDown();
+}
+function finishTurn(html, footText, isErr){
+  if (!cur) newTurn('');
+  const t = cur.el;
+  t.querySelector('.thinking')?.remove(); t.querySelector('.answer.live')?.remove();
+  t.querySelector('.spin')?.remove();
+  t.querySelector('.lbl').textContent = `Hive activity · ${cur.steps} steps`;
+  const a = document.createElement('div');
+  a.className = 'answer' + (isErr ? ' err' : '');
+  a.innerHTML = `<div class="md">${html}</div><div class="foot"><span>${esc(footText)}</span>${isErr ? '' : '<button type="button">Copy</button>'}</div>`;
+  t.appendChild(a);
+  cur = null;
+  scrollDown(); hookGlass();
+  return a;
+}
+
+/* ---------- events ---------- */
+function handle(e){
+  const k = e.kind;
+  if (k === 'goal') { lastGoal = e.msg; newTurn(e.msg); $('#workers').innerHTML = '<div class="hint">The Queen is reading your message…</div>'; $('#workerCount').textContent=''; setAgent('a-critic','waiting','Idle',''); }
+  else if (k === 'planning') { setAgent('a-queen','working','Planning','Reading the goal'); feed('queen','Planning tasks'); }
+  else if (k === 'plan') { renderWorkers(e.tasks); setAgent('a-queen','waiting','Waiting',''); feed('queen', `Split into ${e.tasks.length} task${e.tasks.length>1?'s':''}: ` + e.tasks.map(t=>`#${t.n} ${t.role}`).join(', ')); }
+  else if (k === 'start') { setAgent('w-'+e.n,'working', e.msg.startsWith('fixing') ? 'Fixing' : 'Working','Thinking…'); feed(e.who, e.msg.startsWith('fixing') ? 'Fixing the Critic\'s notes' : 'Started'); }
+  else if (k === 'tool') { setAgent('w-'+e.n,'working',null,e.msg); feed(e.who, e.msg, 'tool'); }
+  else if (k === 'finished') { setAgent('w-'+e.n,'done','Done',''); }
+  else if (k === 'reviewing') { setAgent('a-critic','working','Checking',`Task #${e.n}`); setAgent('w-'+e.n,'working','In review',''); }
+  else if (k === 'review') { setAgent('a-critic','waiting','Idle',''); setAgent('w-'+e.n, e.ok?'done':'rejected', e.ok?'Passed':'Rejected',''); feed('critic', e.msg.replace(/^#\d+\s*/, `#${e.n} `)); }
+  else if (k === 'synth') { setAgent('a-queen','working','Merging','Combining results'); feed('queen','Combining results'); }
+  else if (k === 'done') {
+    setAgent('a-queen','waiting','Idle','');
+    if (e.quick) $('#workers').innerHTML = '<div class="hint">The Queen answered this one herself.</div>';
+    const a = finishTurn(md(e.answer), `${e.secs}s · ${e.calls} model call${e.calls === 1 ? '' : 's'}${e.checked ? ' · ' + e.checked : ''}`);
+    a.querySelector('button').onclick = ev => { navigator.clipboard?.writeText(e.answer); ev.target.textContent = 'Copied'; setTimeout(()=>ev.target.textContent='Copy',1400); };
+    if (lastGoal) {  // ask again without reusing saved answers
+      const goal = lastGoal, fresh = document.createElement('button');
+      fresh.type = 'button'; fresh.textContent = e.quick ? 'Use the full team' : 'Fresh answer'; fresh.style.marginLeft = '0';
+      fresh.title = e.quick ? 'Plan it, split it between workers and have the Critic check it' : 'Run this goal again without reusing saved answers';
+      fresh.onclick = () => sendGoal(goal, !e.quick, true);
+      a.querySelector('.foot').appendChild(fresh);
+    }
+    loadMemory(true);
+  }
+  else if (k === 'error') {
+    document.querySelectorAll('.agent.working').forEach(el => { el.className='agent waiting'; el.querySelector('.chip').textContent='Stopped'; });
+    document.querySelectorAll('.agent .act').forEach(el => el.textContent = '');
+    if (!$('#workers .agent')) $('#workers').innerHTML = '<div class="hint">Workers appear here when the Queen splits your goal into tasks.</div>';
+    finishTurn(`<p>${esc(e.msg)}</p>`, 'Something went wrong', true);
+  }
+  else if (k === 'inbox') loadPro();
+  else if (k === 'log' && !/^\s+#\d/.test(e.msg) && !/task\(s\)/.test(e.msg)) feed(e.who, e.msg);
+}
+
+let since = 0, busy = false, lastGoal = '';
+let chatId = null;  // the open chat lives in ARIS (chats.py): the same one in every window, also after a restart
+async function loadChat(){
+  const c = await (await fetch('/chat')).json(); chatId = c.id;
+  document.querySelectorAll('#thread .turn').forEach(t => t.remove()); cur = null; document.body.classList.toggle('fresh', !c.turns.length);
+  for (const x of c.turns) { newTurn(x.q); const a = finishTurn(x.err ? `<p>${esc(x.a)}</p>` : md(x.a), x.foot || '', x.err); a.parentNode.querySelector('.feed')?.remove();
+    const b = a.querySelector('button'); if (b) b.onclick = ev => { navigator.clipboard?.writeText(x.a); ev.target.textContent = 'Copied'; setTimeout(() => ev.target.textContent = 'Copy', 1400); }; }
+  window.loadRecent?.();
+}
+let first = true, boot = 0;
+let pollTimer = 0, polling = false;
+async function poll(){  // one loop only, however often it is nudged
+  clearTimeout(pollTimer); if (polling) return; polling = true;
+  try {
+    let d = await (await fetch('/events?since=' + since)).json();
+    if (boot && d.boot !== boot) { since = 0; first = true; chatId = null; d = await (await fetch('/events?since=0')).json(); }  // ARIS restarted
+    boot = d.boot;
+    if (chatId === null || d.chat !== chatId && !d.busy) await loadChat();  // opened here, or changed in another window
+    const from = first ? (d.busy ? d.events.findLast(e => e.kind === 'goal')?.id ?? Infinity : Infinity) : 0;  // what is finished is already in the chat
+    for (const e of d.events) { if (e.id >= from || e.kind === 'inbox') handle(e); since = e.id + 1; }
+    first = false;
+    setBusy(d.busy); showLive(d.busy ? d.live : '');
+  } catch (_) { setBusy(false); }
+  polling = false; pollTimer = setTimeout(poll, busy ? 250 : 2500);
+}
+function showLive(text){  // the Queen's own answer appears as she writes it
+  if (!cur) return;
+  let a = cur.el.querySelector('.answer.live');
+  if (!text) { a?.remove(); cur.el.querySelector('.thinking')?.removeAttribute('hidden'); return; }
+  if (!a) { a = document.createElement('div'); a.className = 'answer live'; cur.el.appendChild(a); cur.el.querySelector('.thinking')?.setAttribute('hidden', ''); }
+  a.innerHTML = `<div class="md">${md(text)}</div>`; scrollDown();
+}
+function setBusy(b){
+  if (busy && !b) setTimeout(loadRecent, 400);
+  busy = b;
+  $('#busyPill').hidden = !b;
+  $('#send').disabled = b || !$('#input').value.trim();
+  $('#input').placeholder = b ? 'The hive is working…' : 'What should ARIS work on?';
+}
+
+/* ---------- composer ---------- */
+const input = $('#input');
+function grow(){ input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 180) + 'px'; $('#send').disabled = busy || !input.value.trim(); }
+input.addEventListener('input', grow);
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#composer').requestSubmit(); } });
+$('#composer').addEventListener('submit', async e => {
+  e.preventDefault();
+  const goal = input.value.trim(); if (!goal || busy) return;
+  if (await sendGoal(goal)) { input.value = ''; grow(); }
+});
+async function sendGoal(goal, fresh, team){
+  if (busy) return false;
+  const r = await fetch('/run', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({goal, fresh: !!fresh, team: !!team, chat: chatId ?? true})});
+  if (r.ok) { setBusy(true); poll(); }
+  return r.ok;
+}
+document.querySelectorAll('.sugg button').forEach(b => b.onclick = () => { input.value = b.dataset.q; grow(); input.focus(); });
+
+/* ---------- status + critic ---------- */
+const pretty = n => (n||'').replace(/\.gguf$/i,'').replace(/[._-](?:i?q\d[\w]*|f16|bf16)$/i,'');
+let mInfo = null, statusTimer = 0;
+async function status(){
+  clearTimeout(statusTimer);
+  try {
+    const [s, m] = await Promise.all([fetch('/status').then(r=>r.json()), fetch('/models').then(r=>r.json())]);
+    mInfo = m;
+    const dot = $('#statusDot'), txt = $('#statusText');
+    if (m.status === 'loading') { dot.className = 'dot busy'; txt.textContent = 'Loading ' + pretty(m.current) + '…'; }
+    else if (m.status === 'error') { dot.className = 'dot bad'; txt.textContent = 'Model error · click for details'; }
+    else if (s.ok) { dot.className = 'dot ok'; txt.textContent = m.current ? pretty(m.current) : (s.models[0] || s.model); }
+    else { dot.className = 'dot bad'; txt.textContent = m.files.length ? 'No model running · pick one' : 'No model running'; }
+    if (s.cloud && m.status !== 'loading') { dot.className = 'dot ok'; txt.textContent = s.cloud_model ? maker(s.cloud_model) + ' · ' + s.cloud_model.split(/[/:]/).pop() : 'Online models'; }
+    $('#criticSwitch').classList.toggle('on', s.critic); showClear(s.auto_clear, s.chat_used); huntInfo = s.hunt;
+    $('#coreSwitch').classList.toggle('on', !!s.core);
+    const cs = s.core_stats;
+    $('#coreNote').textContent = !s.core_ready ? 'not available; using the usual path'
+      : !s.core ? 'off: every step goes to the usual models'
+      : cs && (cs.cache_hits || cs.local || cs.fast) ? `this session: ${cs.cache_hits} reused · ${cs.local + cs.fast} sent to cheaper models`
+      : 'reuses saved answers and sends easy steps to cheaper models';
+    $('#cloudSwitch').classList.toggle('on', s.cloud); $('#startSwitch').classList.toggle('on', s.startup); hasKey = s.has_key; nvShow(s);
+    $('#cloudNote').textContent = !s.has_key ? 'add a key to use them' : s.cloud ? 'your goals and memory go to the online models below' : 'off: everything stays on this PC';
+    if (!$('#modelMenu').hidden) renderMenu();
+    statusTimer = setTimeout(status, m.status === 'loading' ? 1500 : 15000);
+  } catch (_) {
+    $('#statusDot').className = 'dot bad'; $('#statusText').textContent = 'ARIS server stopped';
+    statusTimer = setTimeout(status, 15000);
+  }
+}
+let huntInfo = null;
+function huntHtml(){
+  const h = huntInfo; if (!h || !hasKey) return '';
+  const jobs = Object.entries(h.jobs || {});
+  return `<div class="head lg-label">Fastest for the job</div>
+    <button class="switch hunt${h.on ? ' on' : ''}" id="huntSwitch" type="button" role="switch" aria-checked="${h.on}"><span><b>Find the fastest model</b><small>${h.on ? 'Switches as soon as one is slow, busy or fails' : 'Off: uses the usual order'}</small></span><span class="track"></span></button>` +
+    (jobs.length ? `<div class="huntjobs">${jobs.map(([j, m]) => `<div><span>${esc(j)}</span><span>${m ? esc(m[0]) : 'none answering'}</span><em>${m ? m[1] + ' s' : ''}</em></div>`).join('')}</div>` : `<div class="foot">${h.checking ? 'Checking which models answer…' : 'Turn on online models in Settings to use this.'}</div>`) +
+    (h.on && h.switches.length ? `<div class="foot">Last switches: ${h.switches.slice(0, 3).map(s => `${esc(s.model)} (${esc(s.why)}, ${s.at})`).join(' · ')}</div>` : '');
+}
+function renderMenu(){
+  const m = mInfo || {files:[], status:'stopped'}, menu = $('#modelMenu');
+  menu.innerHTML = huntHtml() + `<div class="head lg-label">On this laptop</div>` +
+    (m.status === 'error' ? `<div class="err">${esc(m.error)}</div>` : '') +
+    (m.status === 'external' ? `<div class="foot">A model server is already running outside ARIS. Picking a model here starts ARIS's own.</div>` : '') +
+    (m.files.length ? m.files.map(f => `<button class="item${f === m.current ? ' on' : ''}" data-f="${esc(f)}" type="button">
+        <span class="dot ${f === m.current ? (m.status === 'ready' ? 'ok' : m.status === 'loading' ? 'busy' : 'bad') : ''}"></span>
+        <span class="nm">${esc(pretty(f))}</span><small>${f === m.current ? esc(m.status) : 'Load'}</small></button>`).join('')
+      : `<div class="foot">No .gguf files found.</div>`) +
+    `<div class="foot">Folder: ${esc(m.folder || '')}</div>`;
+  const hs = menu.querySelector('#huntSwitch');
+  if (hs) hs.onclick = async e => { e.stopPropagation(); const r = await fetch('/hunt', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({on: !hs.classList.contains('on')})}); if (r.ok) { huntInfo = await r.json(); renderMenu(); $('#huntSwitch').focus(); } };
+  menu.querySelectorAll('.item').forEach(b => b.onclick = async () => {
+    if (busy) return alertMenu('Wait until the hive finishes its current goal.');
+    const r = await fetch('/model', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({file: b.dataset.f})});
+    if (!r.ok) return alertMenu((await r.json()).error || 'Could not load that model.');
+    setTimeout(status, 400);
+  });
+  hookGlass();
+}
+function alertMenu(msg){ const d = document.createElement('div'); d.className = 'err'; d.textContent = msg; $('#modelMenu').prepend(d); }
+$('#statusPill').onclick = e => {
+  e.stopPropagation();
+  const menu = $('#modelMenu');
+  if (!menu.hidden) { menu.hidden = true; return; }
+  const r = $('#statusPill').getBoundingClientRect();
+  menu.style.top = (r.bottom + 10) + 'px';
+  menu.style.left = Math.max(10, Math.min(r.left, innerWidth - 350)) + 'px';
+  renderMenu(); menu.hidden = false; status();
+};
+document.addEventListener('click', e => { if (!e.target.closest('#modelMenu')) $('#modelMenu').hidden = true; });
+$('#criticSwitch').onclick = async () => {
+  const on = !$('#criticSwitch').classList.contains('on');
+  $('#criticSwitch').classList.toggle('on', on);
+  await fetch('/critic', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({on})});
+};
+$('#coreSwitch').onclick = async () => {
+  const on = !$('#coreSwitch').classList.contains('on');
+  $('#coreSwitch').classList.toggle('on', on);
+  await fetch('/core', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({on})});
+  status();
+};
+
+// the Critic's test runs inside ARIS, so this page can be closed meanwhile
+let ctOn = false;
+async function ctLook(){
+  let d; try { d = await (await fetch('/critic-test')).json(); } catch (_) { return; }
+  const note = $('#ctNote'), was = ctOn; ctOn = d.running; $('#ctBtn').textContent = d.running ? 'Stop the test' : 'Test the critic'; $('#ctAll').hidden = d.running;
+  if (d.running) note.textContent = d.of ? `Judged ${d.done} of ${d.of}. You can keep working.` : 'Starting…';
+  else if (d.error) note.textContent = d.error;
+  else if (d.result) { const t = d.result.total, k = Object.entries(d.result.kinds), f = Object.entries(d.result.flaws).filter(x => x[1][0] < x[1][1]).slice(0, 4);
+    note.textContent = `Score ${t.score} of 100. Caught ${t.caught} of ${t.weak} flawed ones and passed ${t.passed} of ${t.good} good ones.` + (t.no_answer ? ` ${t.no_answer} got no answer.` : '')
+      + ' ' + k.map(([n, v]) => `${n} ${v.caught}/${v.weak}`).join(', ') + '.' + (f.length ? ` Misses most: ${f.map(x => x[0]).join(', ')}.` : '') + ' The full report is in the benchmark folder.'; }
+  if (d.running || was) setTimeout(ctLook, 3000);
+}
+async function ctGo(each){
+  const r = await fetch('/critic-test', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(ctOn ? {stop: true} : {each})}), d = await r.json();
+  if (!r.ok) $('#ctNote').textContent = d.error; else if (!ctOn) { ctOn = true; ctLook(); } else $('#ctNote').textContent = 'Stopping…';
+}
+$('#ctBtn').onclick = () => ctGo(5); $('#ctAll').onclick = () => ctGo(35); ctLook();
+
+/* ---------- clearing full chats ---------- */
+function showClear(a, used){
+  if (!a || document.activeElement === $('#clearAt')) return;
+  $('#clearSwitch').classList.toggle('on', a.on); $('#clearSwitch').setAttribute('aria-checked', a.on); $('#clearRow').hidden = !a.on;
+  $('#clearAt').value = a.at; $('#clearVal').textContent = a.at + '%';
+  $('#clearNote').textContent = 'keeps a short summary and your newest messages' + (used > 0 ? `. This chat is ${used}% full` : '');
+}
+const saveClear = async o => { const r = await fetch('/auto-clear', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(o)}); $('#clearAt').blur(); if (r.ok) showClear(await r.json()); };
+$('#clearSwitch').onclick = () => saveClear({on: !$('#clearSwitch').classList.contains('on')});
+$('#clearSwitch').onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.target.click(); } };
+$('#clearAt').oninput = e => { $('#clearVal').textContent = e.target.value + '%'; };
+$('#clearAt').onchange = e => saveClear({at: +e.target.value});
+
+/* ---------- all features: what is here, and what is still to be built ---------- */
+(() => {
+  const HAVE = [
+    ['Chat', 'Ask anything. Hard jobs go to a planner, workers and a checker.', 'v:hive'],
+    ['Code', 'Give it a folder and it builds, tests and fixes. Every turn can be undone.', 'v:code'],
+    ['Content', 'Ideas, posts and a queue you approve. Nothing posts by itself.', 'v:content'],
+    ['Use my PC', 'Opens apps and sites, clicks, types and controls music. Just ask in Chat.', 'q:open youtube'],
+    ['Tasks and approvals', 'Watch computer jobs live, stop them and answer permission questions.', 'v:tasks'],
+    ['Gmail, Calendar and Drive', 'Ask about your mail, events and files. Connect them on the Tasks page.', 'v:tasks'],
+    ['For you', 'Daily brief and job ideas ARIS prepared for you.', 'p:inbox'],
+    ['Watching', 'Reminders and pages it keeps an eye on.', 'p:watch'],
+    ['Memory', 'What it knows about you. Edit or forget anything.', 'p:mem'],
+    ['Read a web page', 'Paste a link in Chat and ask about it.', 'q:Read this page and give me the main points: '],
+    ['Settings', 'Automatic clearing, critic, models, colours and glass.', 's'],
+  ], LATER = [
+    ['Use ARIS from your phone', 'Chat and approve steps over a private link.'],
+    ['Folder control', 'Choose which folders it can read or edit.'],
+    ['Finds work by itself', 'Compares your goals with your files and suggests jobs.'],
+    ['Money adjuster', 'What is safe to spend today, with cheap, healthy meals.'],
+    ['Knowledge database', 'Search all your notes, files and exported Claude memory.'],
+    ['Job records and scores', 'Replay any job and see if ARIS is getting better.'],
+    ['Critic that writes rules', 'Turns repeated mistakes into standing rules.'],
+    ['Trained local models', 'Your own versions, used only if they beat the originals.'],
+  ];
+  const box = $('#feat'), open = on => { box.hidden = !on; $('#featBtn').classList.toggle('on', on); on ? $('#featX').focus() : $('#featBtn').focus(); };
+  $('#featList').innerHTML = `<h3>Ready to use</h3><div class="featgrid">${HAVE.map(([n, d, go]) => `<button class="fcard" type="button" data-go="${esc(go)}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+    <h3>Planned, not built yet</h3><div class="featgrid">${LATER.map(([n, d]) => `<div class="fcard later"><b>${n}</b><small>${d}</small></div>`).join('')}</div>`;
+  const view = v => document.querySelector(`.seg [data-v="${v}"]`)?.click();
+  $('#featBtn').onclick = e => { e.stopPropagation(); open(true); };
+  $('#featX').onclick = () => open(false);
+  box.onclick = e => {
+    if (e.target === box) return open(false);
+    const b = e.target.closest('[data-go]'); if (!b) return;
+    e.stopPropagation(); open(false);
+    const go = b.dataset.go, k = go[0], x = go.slice(2);
+    if (k === 'v') view(x);
+    else if (k === 's') $('#gearBtn').click();
+    else if (k === 'p') { const p = document.querySelector(`#subnav [data-p="${x}"]`); if (!p.classList.contains('on')) p.click(); }
+    else { view('hive'); const g = $('#input'); g.value = x; g.dispatchEvent(new Event('input', {bubbles: true})); g.focus(); }
+  };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) open(false); });
+})();
+
+/* ---------- memory ---------- */
+let facts = [], known = new Set();
+async function loadMemory(markNew){
+  try { facts = await (await fetch('/memory')).json(); } catch (_) { return; }
+  renderFacts(markNew);
+}
+function renderFacts(markNew){
+  const q = $('#factSearch').value.toLowerCase().trim();
+  const list = facts.slice().reverse().filter(f => !q || f.text.toLowerCase().includes(q));
+  $('#facts').innerHTML = list.length ? list.map(f => `<div class="fact${markNew && !known.has(f.text) ? ' new' : ''}" data-id="${f.id}"><div class="ft">${esc(f.text)}</div>
+      <small>${esc(f.source === 'you' ? 'edited by you' : 'from ' + (f.source || 'ARIS'))}${f.ts ? ' · ' + when(f.ts) : ''}</small>
+      <div class="fx"><button type="button" data-a="edit">Edit</button><button type="button" data-a="forget">Forget</button></div></div>`).join('')
+    : `<div class="hint">${facts.length ? 'No matching facts.' : 'Facts the agents learn show up here and are shared by every agent. You can edit or forget any of them.'}</div>`;
+  facts.forEach(f => known.add(f.text));
+}
+$('#facts').addEventListener('click', async e => {
+  const b = e.target.closest('button'), card = e.target.closest('.fact'); if (!b || !card) return;
+  const id = +card.dataset.id, f = facts.find(x => x.id === id); if (!f) return;
+  try {
+    if (b.dataset.a === 'forget') {  // a permanent delete: the second click confirms
+      if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'Forget for good?'; setTimeout(() => { b.classList.remove('sure'); b.textContent = 'Forget'; }, 4000); return; }
+      await post('/memory/forget', {id}); loadMemory(false);
+    } else if (b.dataset.a === 'edit') {
+      card.querySelector('.ft').innerHTML = `<textarea>${esc(f.text)}</textarea>`;
+      card.querySelector('.fx').innerHTML = '<button type="button" data-a="save">Save</button><button type="button" data-a="cancel">Cancel</button>';
+      card.querySelector('textarea').focus();
+    } else if (b.dataset.a === 'save') {
+      await post('/memory/edit', {id, text: card.querySelector('textarea').value}); loadMemory(false);
+    } else if (b.dataset.a === 'cancel') renderFacts(false);
+  } catch (err) { const s = card.querySelector('small'); s.textContent = err.message; s.style.color = 'var(--lg-danger)'; }
+});
+$('#factSearch').addEventListener('input', () => renderFacts(false));
+
+/* ---------- proactivity ---------- */
+let hasKey = false;
+async function post(path, body){
+  const r = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'That did not work.');
+}
+$('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#tabs button').forEach(x => { x.classList.toggle('on', x === b); $('#t-' + x.dataset.t).hidden = x !== b; }); };
+const when = ts => { if (!ts) return 'finished'; const d = new Date(ts * 1000), t = d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString([], {weekday:'short', day:'numeric', month:'short'}) + ' ' + t; };
+let proSeen = '';
+async function loadPro(){
+  let d; try { d = await (await fetch('/proactive')).json(); } catch (_) { return; }
+  const sig = JSON.stringify(d); if (sig === proSeen) return; proSeen = sig;
+  $('#inboxCount').textContent = d.inbox.length || '';
+  $('#inbox').innerHTML = d.inbox.map(i => `<div class="card" data-id="${i.id}"><div class="ttl">${esc(i.title)}</div>
+    <div class="src">${i.level === 'urgent' ? '<span class="urgent">Urgent</span> · ' : ''}${esc(i.source)} · ${when(i.ts)}</div>
+    ${i.body && i.body !== i.job ? `<div class="md">${md(i.body)}</div>` : ''}
+    ${i.job ? `<div class="job"><b>ARIS can do this</b>${esc(i.job)}</div>` : ''}
+    <div class="row">${i.status === 'running' ? '<span class="src">Working on it…</span>' : (i.job ? '<button class="mini go" data-do="ok">OK, do it</button>' : '') + '<button class="mini" data-do="dismiss">Dismiss</button>'}</div></div>`).join('')
+    || '<div class="hint">Nothing needs you. Briefs, reminders and anything ARIS notices show up here.</div>';
+  $('#watches').innerHTML = d.watches.map(w => `<div class="card watch${w.on ? '' : ' off'}" data-id="${w.id}"><div class="x"><div class="ttl">${esc(w.name)}</div>
+    <div class="src">${w.on ? 'Next: ' + when(w.next) : 'Paused'}</div>${w.error ? `<div class="errline" style="margin:2px 0 0">${esc(w.error)}</div>` : ''}</div>
+    <button class="mini" data-do="${w.on ? 'off' : 'on'}">${w.on ? 'Pause' : 'Resume'}</button><button class="mini" data-do="del" aria-label="Remove" title="Remove">×</button></div>`).join('');
+}
+$('#inbox').onclick = async e => { const b = e.target.closest('[data-do]'); if (!b) return; b.disabled = true;
+  try { await post('/inbox', {id: +b.closest('.card').dataset.id, do: b.dataset.do}); } catch (_) {} loadPro(); };
+$('#watches').onclick = async e => { const b = e.target.closest('[data-do]'); if (!b) return; const id = +b.closest('.card').dataset.id;
+  try { b.dataset.do === 'del' ? await post('/unwatch', {id}) : await post('/watch-on', {id, on: b.dataset.do === 'on'}); } catch (_) {} loadPro(); };
+const HINTS = {goal:['What should ARIS do?',''], remind:['Remind me to…','Details (optional)'], page:['Web address','What matters to you on it?'],
+  folder:['Folder, like C:\\Users\\PC\\Downloads','What matters to you in it?'], brief:['','']};
+function kindForm(){ const k = $('#wKind').value, [a, b] = HINTS[k];
+  $('#wTarget').hidden = !a; $('#wTarget').placeholder = a; $('#wFocus').hidden = !b; $('#wFocus').placeholder = b;
+  $('#wWhen').hidden = k !== 'remind'; $('#lAt').hidden = $('#lDays').hidden = !(k === 'goal' || k === 'brief'); $('#wEvery').hidden = !(k === 'page' || k === 'folder'); $('#wErr').textContent = ''; }
+$('#wKind').onchange = kindForm; kindForm();
+$('#addWatch').onsubmit = async e => { e.preventDefault(); $('#wErr').textContent = ''; const k = $('#wKind').value;
+  try { await post('/watch', {kind:k, target:$('#wTarget').value, focus:$('#wFocus').value, when:$('#wWhen').value, at:$('#wAt').value,
+      weekdays:$('#wDays').checked, every:+$('#wEvery').value, name: k === 'brief' ? 'Daily brief' : ''});
+    $('#wTarget').value = $('#wFocus').value = ''; loadPro(); } catch (x) { $('#wErr').textContent = x.message; } };
+$('#keyForm').onsubmit = async e => { e.preventDefault(); const b = e.target.querySelector('button'); $('#keyErr').textContent = ''; b.textContent = 'Testing models, up to 45 s…'; b.disabled = true;
+  try { await post('/key', {key: $('#keyInput').value}); $('#keyInput').value = ''; $('#keyInput').placeholder = 'Saved'; } catch (x) { $('#keyErr').textContent = x.message; }
+  b.textContent = 'Save key'; b.disabled = false; status(); };
+const maker = m => ({groq: 'Groq', gemini: 'Gemini', claude: 'Claude'})[m.split(':')[0]] || 'NVIDIA';
+function nvShow(s){
+  $('#exList').innerHTML = (s.extra || []).map(x => `<div style="display:flex;gap:8px;padding:2px 0"><span class="dot ${x.ok ? 'ok' : 'bad'}" style="margin-top:6px"></span><span style="width:58px">${esc(x.name)}</span><span style="flex:1;color:var(--lg-l3)">${esc(x.note)}</span></div>`).join('');
+  const cl = (s.extra || []).find(x => x.id === 'claude') || {}, cs = $('#claudeSwitch');
+  cs.classList.toggle('on', !!cl.on); cs.setAttribute('aria-checked', !!cl.on);
+  $('#claudeNote').textContent = cl.on ? (cl.key ? 'on: plans, checks and helps, paid from your credits' : 'on, but there is no key yet') : 'off: never used until you switch it on';
+  s = {...s, nvidia: Object.fromEntries(Object.entries(s.nvidia || {}).filter(([m]) => maker(m) === 'NVIDIA'))};
+  const all = Object.entries(s.nvidia || {}), good = all.filter(x => typeof x[1] === 'number').sort((a, b) => a[1] - b[1]), rest = all.filter(x => typeof x[1] !== 'number');
+  $('#nvRow').hidden = !s.has_key; $('#nvNote').textContent = all.length ? `${good.length} of ${all.length} answering` : 'not tested yet';
+  $('#nvList').innerHTML = good.concat(rest).map(([m, v]) => `<div class="chg" style="display:flex;gap:8px;padding:2px 0"><span class="dot ${typeof v === 'number' ? 'ok' : 'bad'}" style="margin-top:6px"></span><span style="flex:1;overflow-wrap:anywhere">${esc(m.split('/').pop())}</span><span style="color:var(--lg-l3)">${typeof v === 'number' ? v + ' s' : esc(v)}</span></div>`).join('');
+}
+$('#nvTest').onclick = async e => { const b = e.target; b.disabled = true; b.textContent = 'Testing, up to 45 s…'; $('#keyErr').textContent = '';
+  try { await post('/nvidia-test', {}); } catch (x) { $('#keyErr').textContent = x.message; } b.disabled = false; b.textContent = 'Test models'; status(); };
+$('#claudeSwitch').onclick = async () => { await post('/claude', {on: !$('#claudeSwitch').classList.contains('on')}).catch(() => {}); status(); };
+$('#claudeSwitch').onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.target.click(); } };
+$('#cloudSwitch').onclick = async () => { if (!hasKey) return $('#keyInput').focus(); await post('/cloud', {on: !$('#cloudSwitch').classList.contains('on')}).catch(() => {}); status(); };
+$('#startSwitch').onclick = async () => { await post('/startup', {on: !$('#startSwitch').classList.contains('on')}).catch(() => {}); status(); };
+setInterval(loadPro, 10000); loadPro();
+
+function hookGlass(){}
+
+$('#quitBtn').onclick = async () => {
+  if (!confirm('Quit ARIS? This also stops the model.')) return;
+  await fetch('/quit', {method:'POST'}).catch(()=>{});
+  setTimeout(() => window.close(), 900);  // closes ARIS's own window; a normal tab stays and says it stopped
+  document.querySelector('.lg-app').innerHTML = '<div class="empty lg-pane stopped" data-glass><h1 class="lg-heading">ARIS has stopped</h1><p>Open it again from the ARIS icon on your desktop.</p></div>';
+};
+hookGlass(); loadMemory(false); status(); poll();
+</script>
+<script src="/code.js"></script>
+<script src="/content.js"></script>
+<script src="/tasks.js"></script>
+<script src="/more.js"></script>
+<script>
+/* ---------- shell: sidebar, views, side panel, recent chats ---------- */
+(() => {
+  const B = document.body, seg = $('.seg'), narrow = matchMedia('(max-width:1100px)'), phone = matchMedia('(max-width:860px)');
+  const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (_) {} return null; };
+  const icon = p => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  const ICONS = {hive: '<path d="M5 5.5h14a2 2 0 0 1 2 2v7.500a2 2 0 0 1-2 2h-7l-4.5 3.500V17H5a2 2 0 0 1-2-2V7.500a2 2 0 0 1 2-2z"/>',
+    code: '<path d="M8.5 7.500L4 12l4.5 4.500M15.5 7.500L20 12l-4.5 4.5"/>',
+    content: '<path d="M4 20l1-4.500L16 4.500a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.5 19z"/><path d="M14 6.500l3.5 3.5"/>',
+    tasks: '<path d="M4 6.500l1.5 1.500L8 5M4 16.500L5.5 18 8 15M12 7h8M12 17h8"/>',
+    connect: '<path d="M9 7V3m6 4V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5"/>', skills: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',
+    browser: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>'};
+
+  // the view switch from code.js, content.js and tasks.js becomes the sidebar's main links
+  $('#newChat').after(seg);
+  seg.querySelector('[data-v="hive"]').textContent = 'Chat';
+  seg.querySelectorAll('button').forEach(b => b.insertAdjacentHTML('afterbegin', icon(ICONS[b.dataset.v] || '')));
+  // coding sessions live in the sidebar, the coding controls inside the message box
+  const sess = $('#codeView .agents'); sess.removeAttribute('data-glass'); sess.classList.remove('agents'); sess.classList.add('sessions'); $('#sideSlot').appendChild(sess);
+  const cf = $('#cForm'); cf.dataset.glass = ''; $('#cInput').after($('#codeView .cbar'));
+  $('#cSend').innerHTML = $('#send').innerHTML; $('#cSend').setAttribute('aria-label', 'Send'); $('#cSend').title = 'Send';
+  document.querySelectorAll('#codeView .chat, #contentView .chat, #tasksView .chat').forEach(x => x.removeAttribute('data-glass'));
+  const past = Object.assign(document.createElement('div'), {id: 'past'}); $('#thread').after(past);
+
+  const view = () => B.dataset.view, redraw = () => LiquidGlass.redraw();
+  const asFloat = (el, on) => { el.classList.toggle('lg-frost', on); on ? el.removeAttribute('data-glass') : el.dataset.glass = ''; };
+  function sync(){
+    B.dataset.view = (seg.querySelector('.on') || {dataset: {v: 'hive'}}).dataset.v;
+    seg.querySelectorAll('button').forEach(b => b.classList.contains('on') ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    const want = mem('aris.panel.' + view());
+    panel(!narrow.matches && (want === null ? view() !== 'hive' : want === '1'), true);
+  }
+  function panel(on, quiet){
+    B.classList.toggle('showpanel', on); $('#panelBtn').classList.toggle('on', on); $('#panelBtn').setAttribute('aria-expanded', on);
+    if (!quiet && !narrow.matches) mem('aris.panel.' + view(), on ? '1' : '0');
+    marks(); scrim();
+  }
+  function side(on){ B.classList.toggle('noside', !on); if (!phone.matches) mem('aris.side', on ? '1' : '0'); scrim(); }
+  function scrim(){ $('#scrim').hidden = !((phone.matches && !B.classList.contains('noside')) || (narrow.matches && B.classList.contains('showpanel'))); redraw(); }
+  function marks(){ const t = view() === 'hive' && B.classList.contains('showpanel') ? $('#tabs .on')?.dataset.t : '';
+    document.querySelectorAll('#subnav .nav').forEach(b => b.classList.toggle('on', b.dataset.p === t)); }
+  function fit(){ asFloat($('#side'), phone.matches); document.querySelectorAll('.layout .memory').forEach(m => asFloat(m, narrow.matches));
+    B.classList.toggle('noside', phone.matches || mem('aris.side') === '0'); sync(); }
+
+  seg.addEventListener('click', e => { if (!e.target.closest('button')) return; sync(); if (phone.matches) side(false); });
+  $('#panelBtn').onclick = () => panel(!B.classList.contains('showpanel'));
+  $('#sideHide').onclick = () => side(false); $('#sideShow').onclick = () => side(true);
+  $('#scrim').onclick = () => { if (phone.matches) side(false); panel(false, true); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#scrim').hidden) $('#scrim').onclick(); });
+  $('#tabs').addEventListener('click', marks);
+  const toChat = () => { if (view() !== 'hive') seg.querySelector('[data-v="hive"]').click(); else if (phone.matches) side(false); };
+  $('#subnav').onclick = e => { const b = e.target.closest('.nav'); if (!b) return; const shut = b.classList.contains('on');
+    toChat(); if (!shut) $(`#tabs [data-t="${b.dataset.p}"]`).click(); panel(!shut); };
+
+  $('#cList').addEventListener('click', e => { if (phone.matches && e.target.closest('.sess')) side(false); });
+  $('#cNew').addEventListener('click', () => { if (phone.matches) side(false); });
+
+  // offered only when Chrome can install ARIS; after that ARIS draws its own top bar
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); const b = $('#instBtn'); b.classList.add('on');
+    b.onclick = async () => { b.classList.remove('on'); e.prompt(); await e.userChoice; }; });
+  addEventListener('appinstalled', () => $('#instBtn').classList.remove('on'));
+
+  // chats
+  const closePast = () => { B.classList.remove('past'); past.innerHTML = ''; document.querySelectorAll('.past-item.on').forEach(x => x.classList.remove('on')); };
+  const go = async (path, body) => { closePast(); toChat(); if (busy) return;
+    await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}); await loadChat(); redraw(); };
+  $('#newChat').onclick = async () => { await go('/chat/new', {}); input.focus(); };
+  $('#composer').addEventListener('submit', closePast, true);
+  let chats = [];
+  window.loadRecent = async () => {
+    try { chats = (await (await fetch('/chats')).json()).chats.slice(0, 25); } catch (_) { return; }
+    const on = String(chats.find(t => t.open)?.id);
+    $('#recent').innerHTML = chats.map(t => `<button type="button" class="past-item${String(t.id) === on ? ' on' : ''}" data-id="${t.id}" title="${esc(t.title)}">${esc(t.title)}</button>`).join('')
+      || '<div class="hint">Your chats show up here.</div>';
+  };
+  $('#recent').onclick = e => { const b = e.target.closest('.past-item'); if (b) go('/chat/open', {id: +b.dataset.id}); };
+
+  const h = new Date().getHours(); $('#helloText').textContent = h < 5 ? 'Still up?' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  narrow.addEventListener('change', fit); phone.addEventListener('change', fit);
+  fit(); loadRecent(); setInterval(loadRecent, 30000);
+
+  if (ARIS_ONLY) {
+    const rail = ['inbox', 'watch', 'mem', 'agents'].includes(ARIS_ONLY), H = document.documentElement;
+    const go = v => seg.querySelector(`[data-v="${v}"]`)?.click();
+    if (ARIS_ONLY === 'settings') { go('hive'); H.classList.add('cfg'); $('#settings').hidden = false; }
+    else if (rail) { go('hive'); H.classList.add('rail'); $(`#tabs [data-t="${ARIS_ONLY}"]`)?.click(); }
+    else { go(ARIS_ONLY); if (ARIS_ONLY === 'code') H.classList.add('side'); }
+  }
+})();
+</script>
+</body>
+</html>

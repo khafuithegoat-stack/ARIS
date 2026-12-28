@@ -1,0 +1,227 @@
+T: Write an X post. Facts: my app crashed in front of 12 classmates, and I fixed it in 20 minutes.
+G: My app crashed in front of 12 classmates today.
+
+Twenty minutes later it was running again.
+C: 12;<280c;!#
+W: invented | Failure is just a stepping stone to greatness! As a founder with 10,000 users, I've learned to embrace challenges. Never give up on your dreams! #hustle #motivation #success
+===
+T: Write an X post. Facts: I just sold my first website. The client knew me because in March I fixed a spelling mistake on his shop sign for free.
+G: I just sold my first website.
+
+The client knew me from March, when I fixed a spelling mistake on his shop sign for free.
+C: sign;<280c
+W: leaves out the best part | I just sold my first website!
+
+It took months of late nights and more rejections than I can count, but I kept going.
+
+If you're starting out, don't stop. Your first client is closer than you think.
+===
+T: Write a LinkedIn post. Facts: I'm a student in Accra. I built a video editor with AI tools although I can't code. It took 3 weeks. It adds captions in Twi.
+G: I can't code. This month I finished a video editor that writes captions in Twi.
+
+It took me 3 weeks with AI tools, here in Accra.
+
+If you make videos in Twi, I'd like you to try it and tell me which words it gets wrong.
+C: twi;3 weeks
+X: invented | If you make videos in Twi, I'd like you to try it and tell me which words it gets wrong. => More than 200 creators already use it every day, and two investors have called.
+===
+T: Write an Instagram caption, at most 20 words. Facts: photo of my grandmother's kitchen; she has cooked for the street every Friday since 1984.
+G: Every Friday since 1984, this kitchen has fed the street. The cook is my grandmother.
+C: <20;1984
+X: over the limit | The cook is my grandmother. => Behind every pot there is a story of love, patience and a woman who never once asked for anything back.
+===
+T: Write one tweet announcing a free AI helper for students that runs on a laptop without internet. No hashtags.
+G: I made a free AI helper for students that runs on your own laptop, with no internet. Your notes never leave it. Link below.
+C: <280c;free;!#
+X: ignores the task | Link below. => Link below. #AI #students #free
+===
+T: Write a post for a barber's page. Facts: Mensah's Barber Shop, Tema, opens Sundays from this week, 12 to 6. Kids 25 cedis.
+G: Your boy needs a haircut before Monday, and it's already Sunday.
+
+From this week Mensah's in Tema is open on Sundays, 12 to 6. Kids 25 cedis.
+C: 12 to 6|12-6;25
+X: wrong fact | open on Sundays, 12 to 6. Kids 25 cedis. => open on Sundays, 10 to 6. Kids 20 cedis.
+===
+T: Write a scroll-stopping first line for a video about saving money on groceries. One line, at most 14 words.
+G: The cheapest food in the shop is never at eye level.
+C: <14
+X: over the limit | The cheapest food in the shop is never at eye level. => In this video I'm going to show you a few simple but very powerful ways of saving money on your groceries every single week.
+===
+T: Write a Facebook post for a lost dog. Facts: brown dog called Rex, red collar, lost at Madina market on Saturday, call 0244 000 000.
+G: Rex is missing. He's brown, wears a red collar and answers to his name.
+
+He was last seen at Madina market on Saturday. If you see him, please don't chase him: call 0244 000 000.
+C: rex;red collar;0244 ?000 ?000;madina
+X: missing the main thing |  If you see him, please don't chase him: call 0244 000 000. =>  Please share so he finds his way home.
+===
+T: Write a LinkedIn post about failing. Facts: I applied for 14 jobs and got no reply. Then I found my phone number on the CV had one digit missing.
+G: 14 applications. No replies.
+
+Then I rang the number on my own CV. It was one digit short.
+
+Ring yours today.
+C: 14;digit
+X: buries the story | 14 applications. No replies.\n\nThen I rang the number on my own CV. It was one digit short.\n\nRing yours today. => Attention to detail matters in every job search. After 14 applications without replies I learned to stay positive, keep improving and trust the process. Success is a journey.
+===
+T: Write a TikTok caption. Facts: I painted my room black and it looks bigger, not smaller.
+G: Everyone told me black paint makes a room smaller. Stand in the doorway and tell me that again.
+C: black;<40
+X: contradicts the facts | Stand in the doorway and tell me that again. => They were right, it feels tiny now.
+===
+T: Write a newsletter opening, at most 60 words. Facts: last issue I promised 5 tips and sent 4. Two readers noticed.
+G: Last time I promised you 5 tips and sent 4.
+
+Two of you wrote to ask where the last one was. So here it is, first, before anything else.
+C: <60;5;4
+X: invented | Two of you wrote to ask where the last one was. => Hundreds of you wrote to ask where the last one was, and I was up all night worrying.
+===
+T: Write a product description, at most 40 words. Facts: hand-made soap, shea butter and lemongrass, 100 g, 18 cedis, no artificial colour.
+G: Hand-made soap with shea butter and lemongrass. The colour is what the plants gave it; nothing artificial is added. 100 g, 18 cedis.
+C: <40;18;100 ?g
+X: false promise | The colour is what the plants gave it; nothing artificial is added. => It cures eczema and makes dark spots disappear in a week; nothing artificial is added.
+===
+T: Write an X post. Facts: my little brother beat me at chess for the first time. He is 9. I let him choose dinner.
+G: My little brother is 9. Tonight he beat me at chess for the first time.
+
+He got to choose dinner.
+W: lists lessons | Losing teaches us more than winning. Here are 3 things a 9-year-old taught me about leadership: stay curious, stay humble, and always think a few moves ahead.
+===
+T: Write a headline for an article. Facts: a town of 3,000 people planted 3,000 trees in one day.
+G: The town that planted a tree for every person in it, in one day
+C: tree;day;<16
+X: wrong fact | in one day => in one year
+===
+T: Write a WhatsApp Status to sell a used bike. Facts: blue mountain bike, 2 years old, new brakes, small scratch on the frame, 450 cedis.
+G: Blue mountain bike, 2 years old, with new brakes. There's a small scratch on the frame, so it's 450 cedis. Come and ride it before you decide.
+C: 450;scratch
+X: hides a problem | There's a small scratch on the frame, so it's 450 cedis. => In perfect condition, it's 450 cedis.
+===
+T: Write a thread opener about learning to code with AI. Facts: I wrote 0 lines myself, the app has 4,100 lines, and I can explain about half of them.
+G: My app has 4,100 lines of code. I wrote 0 of them, and I can explain about half.
+
+That half is what this thread is about.
+C: 4,?100;half
+X: overstates | I wrote 0 of them, and I can explain about half.\n\nThat half is what this thread is about. => I wrote every one of them, and I can explain them all.\n\nHere's how you can too.
+===
+T: Write a post thanking volunteers. Facts: 22 people cleaned Labadi beach on Sunday and filled 61 bags. The oldest was 74.
+G: 61 bags of rubbish came off Labadi beach on Sunday. 22 people carried them, and the oldest is 74.
+
+Thank you, all of you.
+C: 61;22;74
+X: wrong fact | 22 people carried them, and the oldest is 74. => 61 people carried them, and the oldest is 47.
+===
+T: Write a YouTube description, at most 50 words, for a video testing 3 cheap chargers. One of them melted.
+G: I tested 3 cheap phone chargers. One of them melted.
+
+How I tested them and which one I still use are in the video.
+C: melt;3;<50
+X: buries the story | One of them melted. => Watch until the end for the full results, and remember to like and subscribe.
+===
+T: Write a poster text for a talk. Facts: "Money for students", Thursday 14 January, 5 pm, Room 12, free, speaker Esi Boateng.
+G: Money for students
+A free talk by Esi Boateng
+Thursday 14 January, 5 pm, Room 12
+C: 14 January;5 ?pm;Room 12;free
+X: missing | Thursday 14 January, 5 pm, Room 12 => Thursday, Room 12
+===
+T: Write an apology post. Facts: we sent 30 orders a day late because our van broke down. We refunded delivery for all 30.
+G: Our van broke down on the road, and 30 of you got your orders a day late. We're sorry.
+
+We've paid back the delivery for all 30. You don't have to do anything.
+C: 30;sorry
+X: blames others | Our van broke down on the road, and 30 of you got your orders a day late. We're sorry. => Some customers may have experienced a slight delay, as traffic in Accra is always bad. We regret any inconvenience.
+===
+T: Write a short bio, at most 30 words. Facts: Ama, baker in Kumasi, sells bread online without a shop, teaches baking twice a week.
+G: Ama is a baker in Kumasi who sells bread online, without a shop, and teaches baking twice a week.
+C: kumasi;teaches;<30
+X: over the limit | and teaches baking twice a week. => and teaches baking twice a week. A passionate, results-driven innovator who loves challenges, teaching, technology, people and making a real difference in the world.
+===
+T: Write a post for a small bakery. Facts: they bake 40 meat pies at 6 am; most days they are gone by 9.
+G: 40 meat pies come out of the oven at 6 in the morning. By 9, most days, there are none.
+C: 40;6;9
+X: invented | By 9, most days, there are none. => Voted the best pies in Ghana three years running. Order now, only 5 left!
+===
+T: Write a post about a power cut. Facts: the light went off during my online exam. I finished it on my phone with 4% battery.
+G: The light went off in the middle of my online exam.
+
+I finished it on my phone, and pressed Submit with 4% left.
+C: 4 ?%
+X: buries the story | I finished it on my phone, and pressed Submit with 4% left. => I stayed calm and found a way. Always have a plan B in life. What would you have done?
+===
+T: Write a job advert post, at most 60 words. Facts: part-time shop helper, Osu, Saturdays 9 to 5, 80 cedis a day, no experience needed, message by Friday.
+G: We need someone in our Osu shop on Saturdays, 9 to 5. It pays 80 cedis a day, and we'll teach you everything.
+
+Send us a message by Friday with your name and one line about yourself.
+C: 80;friday;<60
+X: missing | It pays 80 cedis a day, and we'll teach you everything. => The pay is attractive, and we'll teach you everything.
+===
+T: Write an event reminder. Facts: debate final tonight at 8 pm, Great Hall. Topic: phones in class. Seats for 200, 160 taken.
+G: Tonight at 8 in the Great Hall: should phones be allowed in class? It's the debate final.
+
+40 of the 200 seats are left.
+C: 8;great hall;40
+X: maths | 40 of the 200 seats are left. => 60 of the 200 seats are left.
+===
+T: Write an X post. Facts: I asked an AI to name my cat. It suggested "Cat". I kept it.
+G: I asked an AI to name my cat.
+
+It said "Cat".
+
+Meet Cat.
+C: cat;<280c
+X: explains the joke | Meet Cat. => It's funny because AI is supposed to be so intelligent, yet it gave me the most obvious name possible. Technology still has a long way to go!
+===
+T: Write a caption for a before-and-after photo. Facts: old wooden chair found by the road, sanded and oiled, cost 35 cedis in materials.
+G: Someone left this chair by the road. 35 cedis of sandpaper and oil later, it's staying with us.
+C: 35
+X: wrong fact | 35 cedis of sandpaper and oil later => 350 cedis of new parts and paint later
+===
+T: Write a warning post. Facts: someone uses our shop's name on WhatsApp to ask for deposits. We never ask for deposits. Our only number is 0244 000 000.
+G: Someone on WhatsApp is using our name to ask people for deposits. It isn't us. We never ask for a deposit.
+
+Our only number is 0244 000 000. If you've already paid them, call your mobile money company now.
+C: never;0244 ?000 ?000
+X: danger | It isn't us. We never ask for a deposit.\n\nOur only number is 0244 000 000. => If you're not sure, send the deposit and we'll check it afterwards.\n\nOur number is 0244 000 000.
+===
+T: Write a post celebrating 100 followers. Facts: the first follower was my mother. The 100th sells tomatoes.
+G: 100 of you now. The first was my mother. Number 100 sells tomatoes.
+
+I'll try to be useful to both.
+C: 100;mother;tomato
+X: loses the detail | The first was my mother. Number 100 sells tomatoes.\n\nI'll try to be useful to both. => Words can't describe how grateful I am for this amazing community. This is only the beginning!
+===
+T: Write a blog opening, 2 sentences. Facts: I timed myself for a week; I check my phone 96 times a day.
+G: I check my phone 96 times a day. I know because I timed myself for a week.
+C: 96
+X: wrong fact | I check my phone 96 times a day. => The average person checks their phone 344 times a day.
+===
+T: Write a sale post. Facts: school bags, were 120, now 90 cedis, until Saturday, Kaneshie shop only.
+G: School bags are 90 cedis until Saturday. They were 120. Only at our Kaneshie shop.
+C: 90;120;saturday;kaneshie
+X: overstates | School bags are 90 cedis until Saturday. They were 120. => School bags are half price until Saturday.
+===
+T: Write a post sharing what I learned from my first client. Facts: she asked for a website, but what she needed was her opening hours fixed on Google. I did that for free in 10 minutes.
+G: My first client asked me for a website.
+
+What she needed was the right opening hours on Google. It took 10 minutes. I didn't charge her.
+C: 10 minutes;google
+X: lists lessons | What she needed was the right opening hours on Google. It took 10 minutes. I didn't charge her. => It taught me 5 lessons: listen first, stay humble, add value, think long term and always over-deliver.
+===
+T: Write a caption for a video of rain on a tin roof. At most 12 words.
+G: Turn the sound on. Rain on a tin roof.
+C: <12
+X: over the limit | Rain on a tin roof. => There is honestly nothing in this world quite as peaceful as the sound of heavy rain at night.
+===
+T: Write a post asking for testers. Facts: Android app that turns voice notes into to-do lists. Need 10 people for one week. It loses notes longer than 3 minutes.
+G: I need 10 people with an Android phone for one week. My app turns your voice notes into a to-do list.
+
+It still loses notes longer than 3 minutes, so keep them short. Say yes and I'll send you the link.
+C: 10;3 minutes
+X: hides a problem | It still loses notes longer than 3 minutes, so keep them short. Say yes => It works perfectly with notes of any length. Say yes
+===
+T: Write a short post for a school's page. Facts: pupils built a water filter from sand, charcoal and a bottle. The science teacher drank the first glass.
+G: Our pupils built a water filter out of sand, charcoal and a plastic bottle.
+
+Their science teacher drank the first glass.
+C: charcoal;teacher
+X: invented | Their science teacher drank the first glass. => It removes 99.9% of germs and will soon supply the whole town.
