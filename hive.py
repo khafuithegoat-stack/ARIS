@@ -2436,7 +2436,7 @@ class ModelManager:
     def exe(self):
         import shutil, glob
         name = self.c.get("exe", "llama-server")
-        bundled = sorted((ROOT / "tools" / "llama").glob("**/llama-server*"))
+        bundled = sorted(p for p in (ROOT / "tools" / "llama").glob("**/llama-server*") if p.name.lower() in ("llama-server.exe", "llama-server"))  # not llama-server-impl.dll
         if bundled:
             return str(bundled[0])
         found = shutil.which(name)
