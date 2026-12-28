@@ -84,6 +84,7 @@ if (-not $llama) {
     if ($LASTEXITCODE -ne 0) { throw "Verified archive extraction failed." }
     $install = "$Aris\tools\llama"
     $previous = "$Aris\tools\llama.previous"
+    New-Item -ItemType Directory -Force "$Aris\tools" | Out-Null   # a fresh PC has no tools folder yet
     if (Test-Path $previous) { Remove-Item $previous -Recurse -Force }
     if (Test-Path $install) { Move-Item $install $previous }
     Move-Item $stage $install
