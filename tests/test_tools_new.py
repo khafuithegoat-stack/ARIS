@@ -1,4 +1,4 @@
-import base64, io, sys, tempfile, unittest, zipfile
+import base64, io, sys, tempfile, unittest, unittest.mock, zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -121,7 +121,10 @@ class Web(unittest.TestCase):
         for u in ["http://localhost:8765/", "http://127.0.0.1/", "http://192.168.1.1/", "file:///c:/x", "http://[::1]/",
                   "http://10.0.0.2/", "http://2130706433/"]:
             self.assertFalse(browser.public(u), u)
-        self.assertTrue(browser.public("https://example.com/"))
+        with unittest.mock.patch("browser.socket.getaddrinfo", return_value=[(2, 1, 6, "", ("93.184.216.34", 443))]):
+            self.assertTrue(browser.public("https://example.com/"))
+        with unittest.mock.patch("browser.socket.getaddrinfo", side_effect=OSError("temporary DNS failure")):
+            self.assertFalse(browser.public("https://example.com/"))
 
 
 if __name__ == "__main__":

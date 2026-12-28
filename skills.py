@@ -1,6 +1,9 @@
 """Skills for the whole of ARIS: the same folders Code mode reads (skills/<name>/SKILL.md or a .skill file).
 
 The hive sees only names and one-line descriptions, and loads a skill's text when a job needs it. Stdlib only.
+
+Skills called tool-... teach ARIS its own tools, one "## tool" section each. They are listed apart from the owner's
+skills, and when a tool fails, its section's advice is handed to the model together with the error (tip).
 """
 import base64
 import io
@@ -8,6 +11,31 @@ import re
 import shutil
 import zipfile
 from pathlib import Path
+
+HOME = Path(__file__).resolve().parent / "skills"
+OFF = lambda: ()  # hive.py sets this to the names the owner switched off
+SHELVES = {"hive": ("files", "web", "computer", "apps", "memory", "self", "python"), "computer": ("computer",),
+           "code": ("code-project", "code-team"), "google": ("google",)}  # which tool skills each part of ARIS uses
+
+
+def for_tools(name):
+    return str(name).startswith("tool-")
+
+
+def tip(tool, where="hive"):
+    """What the tool's skill says about getting it right: the example and "If it fails". "" when there is nothing."""
+    for shelf in SHELVES[where]:
+        if f"tool-{shelf}" in OFF():
+            continue
+        try:
+            text = (HOME / f"tool-{shelf}" / "SKILL.md").read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        m = re.search(rf"(?ms)^## {re.escape(str(tool))}[ \t]*\n(.*?)(?=^## |\Z)", text)
+        if m:
+            lines = [x.lstrip("- ").strip() for x in m[1].splitlines() if re.match(r"- (?:Example|If it fails)", x)]
+            return ("\nHOW TO GET IT RIGHT: " + " ".join(lines)[:600]) if lines else ""
+    return ""
 
 
 class Skills:

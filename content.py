@@ -15,6 +15,8 @@ connectors are a later piece.
   python content.py plan [--days 7]                           give approved posts posting times
 """
 import json, re, shutil, sqlite3, subprocess, sys, threading, time
+from securedb import ProtectedSQLite
+import config as config_loader
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -297,7 +299,7 @@ class Queue:
 
     def __init__(self, path=":memory:"):
         self.lock = threading.Lock()
-        self.db = sqlite3.connect(str(path), check_same_thread=False)
+        self.db = sqlite3.connect(str(path), check_same_thread=False) if str(path) == ":memory:" else ProtectedSQLite(path)
         self.db.execute("""CREATE TABLE IF NOT EXISTS posts (id INTEGER PRIMARY KEY, platform TEXT, content TEXT,
             source TEXT, status TEXT DEFAULT 'draft', due_at TEXT, created REAL, passed INTEGER, note TEXT)""")
         have = {r[1] for r in self.db.execute("PRAGMA table_info(posts)")}
@@ -571,7 +573,7 @@ def shown(content):
 
 
 def main(argv):
-    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    cfg = config_loader.load(ROOT / "config.json")
     cc = cfg.get("content", {})
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)

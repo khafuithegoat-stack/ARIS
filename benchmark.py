@@ -357,10 +357,19 @@ def live(say=print, port=8765):
     import hive
     import screen
     base = f"http://localhost:{port}"
+    web = {"open": hive.page_opener()}
 
     def call(path, body=None):
         data = None if body is None else json.dumps(body).encode()
-        with urllib.request.urlopen(urllib.request.Request(base + path, data, {"Content-Type": "application/json"}), timeout=20) as r:
+        ask = urllib.request.Request(base + path, data, {"Content-Type": "application/json"})
+        try:
+            r = web["open"].open(ask, timeout=20)
+        except urllib.error.HTTPError as e:
+            if e.code != 403:
+                raise
+            web["open"].open(base + "/", timeout=20).close()  # a new start of ARIS wants a new cookie
+            r = web["open"].open(ask, timeout=20)
+        with r:
             return json.loads(r.read())
     try:
         call("/quit", {})
@@ -382,7 +391,7 @@ def live(say=print, port=8765):
     eyes, game = screen.Screen(), hive.WS / "snake-rush.html"
     mine = lambda: [w for w in eyes.windows() if not re.match(r"\s*(\(\d+\)\s*)?ARIS\b", w["title"])]
 
-    def send(text, limit=420):
+    def send(text, limit=900):
         call("/run", {"goal": text, "chat": True})
         t = time.time()
         while time.time() - t < limit:

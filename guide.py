@@ -49,6 +49,41 @@ def notes(have, job):
     return "\n\n".join(out)
 
 
+# questions about ARIS itself, and not just any message with "you" in it
+ABOUT_ARIS = re.compile(r"(?i)\b(?:can|could|do|does|are|is|will|would|did) (?:you|aris|your|it)\b|\b(?:how|why|what|which|where|who)\b.{0,40}\b(?:you|your|yourself|aris)\b"
+                        r"|\b(?:your|aris'?s?) (?:memory|skills?|tools?|features?|limits?|models?|settings?|abilit|capabilit|permissions?|voice|browser)")
+
+
+def cards():
+    """What ARIS knows about itself: guide/self/*.md as {file: (title, text)}, for the memory index."""
+    out = {}
+    for f in sorted((HOME / "self").glob("*.md")) if (HOME / "self").is_dir() else []:
+        head, _, body = _read(f"self/{f.name}").partition("\n---\n")
+        meta = _meta(head)
+        out[f.stem] = (meta.get("title", f.stem), f"People ask: {meta.get('asked', '')}\n\n# About\n{body.strip()}")
+    return out
+
+
+def _meta(head):
+    return {k.strip(): v.strip() for k, v in (line.split(":", 1) for line in head.splitlines() if ":" in line)}
+
+
+def about(store, question, have, k=2):
+    """The notes about ARIS that answer `question`, each with whether that part works right now."""
+    out, seen = [], set()
+    for *_, ref in store.search(question, k * 3, ("self",)):
+        if ref in seen or len(seen) >= k:
+            continue
+        seen.add(ref)
+        head, _, text = _read(f"self/{ref}.md").partition("\n---\n")
+        meta = _meta(head)
+        title = meta.get("title", ref)
+        needs = {t.strip() for t in meta.get("needs", "").split(",") if t.strip()}
+        now = "" if not needs else " (works right now)" if needs & set(have) else f" (NOT available right now: {meta.get('off', 'it is switched off')})"
+        out.append(f"{title}{now}:\n{text.strip()}")
+    return "\n\n".join(out)
+
+
 def capabilities(have):
     return "; ".join(say for tools, say in CAN if tools & set(have))
 

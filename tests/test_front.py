@@ -162,6 +162,19 @@ class Front(unittest.TestCase):
             self.says = "DO: " + order
             self.assertEqual(self.h.quick("x", []), want, order)
 
+    def test_small_talk_is_answered_even_when_the_model_wants_to_act(self):
+        self.h.llm._json = lambda *a, **k: {"true": "yes", "answers": "yes", "act": "no"}
+        for text, order, answer in (("what's 15% of 240", "DO: Calculate 15% of 240", "36."), ("Okay.", "DO: Open the file snake-rush.html", "Good."), ("thanks, that's great", "DO: Test snake-rush.html", "Any time."),
+                                    ("give me a name for my cat", "PC: Open a text editor to suggest cat names", "Miso.")):
+            says = [order, answer]
+            self.h.llm.front = lambda msgs, show=None: says.pop(0) if len(says) else "x"
+            self.assertEqual(self.say(text), answer, text)
+        self.h.llm.front = lambda msgs, show=None: "DO: Open the file snake-rush.html"  # "okay" after an offer is a yes
+        self.assertIn("Opened snake-rush.html", self.say("okay", [("is it done", "Yes. Shall I open it?")]))
+        self.h.llm.front = lambda msgs, show=None: "DO: List capabilities"
+        self.assertIn("build apps, games", self.say("What are your capabilities currently?"))
+        self.assertIn("Opened snake-rush.html", self.say("what are you working on"))
+
     def test_a_file_that_does_not_show_up_is_said_to_be_missing(self):
         for seen, want in ((True, "Opened snake-rush.html"), (False, "I can't see it on your screen")):
             self.h.look = lambda path: seen
@@ -229,7 +242,7 @@ class Front(unittest.TestCase):
         left, self.orders = list(versions), []
         del self.h.rework  # the real one
         self.h.llm.chat = lambda msgs, role, t=None, **k: (self.orders.append(msgs[-1]["content"]), left.pop(0))[1]
-        self.h.llm._json = lambda msgs, schema, *a, **k: {"tests": []} if schema is hive.TESTS_SCHEMA else {"checks": [], "pass": True, "feedback": "", "true": "yes", "answers": "yes", "act": "no"}
+        self.h.llm._json = lambda msgs, schema, *a, **k: {"tests": []} if schema is hive.TESTS_SCHEMA else {"checks": [{"need": "done", "met": "yes", "proof": "seen"}], "pass": True, "feedback": "", "true": "yes", "answers": "yes", "act": "no"}
         hive.CFG.setdefault("code", {})["browser_args"] = ["--no-sandbox"]
         self.says = "DO: Test snake-rush.html, find what makes it freeze, fix it and open it"
 
@@ -239,7 +252,8 @@ class Front(unittest.TestCase):
         self.fixer("- I looked at it\n```html\n" + SNAKE.replace("Snake", "Snake!") + "\n```", "- The crash had no message\n- max() didn't exist\n```html\n" + good + "\n```")
         desk = self.tmp / "snake-rush.html"
         desk.write_text(SNAKE)
-        self.h.owned = {str(desk): self.h.print_of(desk)}
+        self.h.owned = {}  # a copy from before ARIS kept a list of them
+        folder, pcfiles.folder = pcfiles.folder, lambda where: self.tmp if where == "desktop" else self.tmp / "none"
         hive.ROOT, keep = self.tmp, hive.ROOT
         try:
             out = self.say("fix the snake game, it freezes")
@@ -256,7 +270,7 @@ class Front(unittest.TestCase):
             self.assertEqual((hive.WS / "snake-rush.html").read_text(), SNAKE)
             self.assertEqual(desk.read_text(), SNAKE)
         finally:
-            hive.ROOT = keep
+            hive.ROOT, pcfiles.folder = keep, folder
 
     @unittest.skipUnless(prove.browser() and shutil.which("node"), "needs Node and Chrome")
     def test_a_fix_that_never_works_leaves_the_file_alone_and_says_so(self):

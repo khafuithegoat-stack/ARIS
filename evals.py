@@ -10,6 +10,7 @@ Results are appended to evals_results.jsonl (ignored by git) so runs can be comp
 """
 import json, sys, time
 from pathlib import Path
+import config as config_loader
 
 import brain
 from brain import Spec
@@ -117,7 +118,7 @@ def main(argv):
             print(f"{t['id']:<17} {t['kind']:<10} {t['prompt'][:70]}")
         return 0
     only = argv[argv.index("--only") + 1] if "--only" in argv else None
-    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    cfg = config_loader.load(ROOT / "config.json")
     cloud = None
     try:
         import hive

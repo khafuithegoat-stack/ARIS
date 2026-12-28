@@ -291,6 +291,10 @@
     ],
     "max_background_jobs_per_day": 40
   },
+  "memory": {
+    "meaning": true,
+    "port": 8769
+  },
   "brain": {
     "local_model": "",
     "cloud_fast_role": "fast",

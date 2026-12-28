@@ -6,6 +6,7 @@ but a suggested job runs only after the user presses OK in the app.
 import difflib, html, json, os, re, sqlite3, subprocess, sys, threading, time, urllib.parse, urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
+from securedb import ProtectedSQLite
 
 KINDS = ("brief", "goal", "remind", "page", "folder")
 MIN_EVERY = {"page": 30, "folder": 5, "goal": 60}
@@ -71,7 +72,7 @@ class Proactive:
         self.hive, self.busy, self.execute, self.cfg, self.log = hive, busy, execute, cfg, log
         self.lock = threading.RLock()
         fresh = not Path(path).exists()
-        self.db = sqlite3.connect(path, check_same_thread=False)  # own file: hive.db stays locked during long runs
+        self.db = sqlite3.connect(path, check_same_thread=False) if str(path) == ":memory:" else ProtectedSQLite(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS watches(id INTEGER PRIMARY KEY, kind TEXT, name TEXT, spec TEXT, sched TEXT,

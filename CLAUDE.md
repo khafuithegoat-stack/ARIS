@@ -44,7 +44,7 @@ Goal: get frontier-like reliability out of weak models through structure, so the
 - Shared memory lives in SQLite (`hive.db`) as a `facts` table with an FTS5 index. Workers save up to 3 facts on finishing, and relevant facts are injected into the planner's and workers' prompts. It persists across runs.
 - Web UI (`ui.html`, on the liquid-glass skill: see UI look) is served by `python hive.py` at localhost:8765. It polls `/events?since=N`, and the other endpoints are `/run`, `/memory`, `/status` and `/critic`. Events come from `log(..., kind=...)` through `LISTENERS`.
 - **Model manager** (`ModelManager` in `hive.py`): ARIS runs `llama-server` (llama.cpp) itself. It lists the `.gguf` files in `llama_server.models_dir` (default `~/Downloads`), starts or switches them from the model pill in the UI top bar (endpoints `GET /models` and `POST /model`), and waits on `/health`. It remembers the last model in `aris_state.json`, autostarts it, and stops the server when ARIS exits. Server output goes to `llama-server.log`. It also works with an external server such as LM Studio, which the UI shows as "external".
-- **Install and launch:** `setup.bat` runs `setup.ps1`, which installs Python (from python.org when winget is missing) and downloads the latest llama.cpp Windows CPU build from GitHub into `tools/llama`. This PC has NO winget, and its `python` may be the Microsoft Store stub, so never rely on either. It then creates ARIS shortcuts on the Desktop and in the Start menu (`pythonw hive.py`, icon `aris.ico`). Under pythonw, output goes to `aris.log`. The power button calls `POST /quit`, which stops llama-server and exits. Launching again while ARIS is running just opens the browser.
+- **Install and launch:** `setup.bat` runs `setup.ps1`, which installs Python (from python.org when winget is missing) and downloads a pinned, hash-checked llama.cpp build from GitHub (CPU, or Vulkan with a real graphics card) into `tools/llama`. This PC has NO winget, and its `python` may be the Microsoft Store stub, so never rely on either. It then creates ARIS shortcuts on the Desktop and in the Start menu (`pythonw hive.py`, icon `aris.ico`). Under pythonw, output goes to `aris.log`. The power button calls `POST /quit`, which stops llama-server and exits. Launching again while ARIS is running just opens the browser.
 - Run modes: `python hive.py` (UI), `python hive.py "goal"`, `--chat`, `--memory`.
 - v1 was tested end to end only against a mock server, not yet against a real model.
 
@@ -74,6 +74,20 @@ Goal: get frontier-like reliability out of weak models through structure, so the
   - `editor/` is a git **submodule** of the owner's ai-video-editor repo. Never copy its files into this repo: its Engineer and memory backup need their own git.
   - The editor runs from its install (`config "editor.home"`, which has the venv, power-ups and projects) on port 8766 through `editor_bridge.py`.
   - ARIS reads its `out/` exports, borrows its ffmpeg, and sends clips to its upload API or `inbox/`. ARIS never posts anything.
+
+- **Security layer** (2026-12-28, a friend's work, merged and repaired):
+  - `securedb.py` / `securefile.py`: every `.db`, `secrets.json` and `code_sessions/*/session.json` is DPAPI-encrypted. Open them only through `ProtectedSQLite` and `load_json`/`save_json`, never plain `sqlite3` or `json`. The database lives in memory and is saved whole on each commit, so keep commits few and stores small.
+  - `serverguard.py`: a session cookie per start, given by `/` and `/classic`. Anything outside the page that calls ARIS uses `hive.page_opener()`. Body limit 1 MiB; bigger paths go in `LARGE`.
+  - `safeproxy.py`: ARIS's browser only reaches public addresses.
+  - `planner.py`: trims the Queen's plan. It must keep `n` and `deps`, or workers stop waiting for each other.
+  - `config.py`: the only loader for `config.json`.
+  - The Critic: no usable verdict is asked for once more, then shown as "not checked". It never counts as passed, and it never starts a round of fixes.
+  - `tests/test_merge.py` guards what broke the first time. Always start the real app after a change; unit tests alone missed a crash at launch.
+
+- **Memory** (2026-12-28, `memory.py`, inside `hive.db`): learned facts sit in boxes (`owner`, `projects`, `lessons` 180 days, `notes` 30 days); files fill the boxes `self`, `skills` and `files` (the `knowledge/` folder). Search joins words (FTS5) and meaning (bge-small through a second llama-server on port 8769, 37 MB, fetched once). Without the model, words still work. Use `board.brief()` for prompts and `board.recall()` for plain lists; never read the tables directly. Old notes are set aside, never deleted.
+- **Self-knowledge:** `guide/self/*.md`, found with `guide.about()`. When a feature changes, change its note too.
+- **Tool skills:** `skills/tool-*/SKILL.md`, one `## tool` section per tool. When a tool fails, `skills.tip()` adds its "Example" and "If it fails" lines to the error. A new tool needs a section: `tests/test_memory.py` checks that none is missing.
+- **Combined answers:** `Hive.run` keeps the task numbers the Critic couldn't check (`unchecked`) or never passed (`unfinished`), and labels the answer from those, not from its words.
 
 ## UI look: the owner's liquid-glass skill (don't reinvent it)
 

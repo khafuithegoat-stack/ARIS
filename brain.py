@@ -15,6 +15,8 @@ Stdlib only. Backends are plain callables, so tests run offline with stand-ins.
 """
 import hashlib, json, re, sqlite3, sys, threading, time, urllib.error, urllib.request
 from pathlib import Path
+from securedb import ProtectedSQLite
+import config as config_loader
 
 ROOT = Path(__file__).resolve().parent
 TIERS = ["local", "cloud_fast", "cloud_big"]  # cheapest first: the escalation ladder
@@ -47,7 +49,7 @@ class Cache:
 
     def __init__(self, path=":memory:", ttl_s=30 * 86400):
         self.ttl, self.lock = ttl_s, threading.Lock()
-        self.db = sqlite3.connect(str(path), check_same_thread=False)
+        self.db = sqlite3.connect(str(path), check_same_thread=False) if str(path) == ":memory:" else ProtectedSQLite(path)
         self.db.execute("CREATE TABLE IF NOT EXISTS answers (key TEXT PRIMARY KEY, value TEXT, kind TEXT,"
                         " created REAL, hits INTEGER DEFAULT 0)")
         self.db.commit()
@@ -528,7 +530,7 @@ def from_config(cfg, cloud=None, wake=None, log=None):
 
 
 def main(argv):
-    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    cfg = config_loader.load(ROOT / "config.json")
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0

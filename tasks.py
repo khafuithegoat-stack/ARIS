@@ -10,9 +10,12 @@ import json
 import sqlite3
 import threading
 import time
+from securedb import ProtectedSQLite
 
 STATES = ("working", "ready", "stopped", "done")
 MAX_STEPS = 300
+DEFAULT_RETENTION_DAYS = 90
+MAX_FINISHED_TASKS = 5000
 
 
 class Task:
@@ -47,18 +50,33 @@ class Task:
 
 
 class Tasks:
-    def __init__(self, path=":memory:", on_change=None):
+    def __init__(self, path=":memory:", on_change=None, retention_days=DEFAULT_RETENTION_DAYS, max_finished=MAX_FINISHED_TASKS):
         self.lock = threading.RLock()
         self.on_change = on_change or (lambda tid: None)
-        self.db = sqlite3.connect(str(path), check_same_thread=False)
+        self.retention_days = max(1, int(retention_days))
+        self.max_finished = max(1, int(max_finished))
+        self.db = sqlite3.connect(str(path), check_same_thread=False) if str(path) == ":memory:" else ProtectedSQLite(path)
         self.db.execute("""CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY, kind TEXT, title TEXT,
             channel TEXT, state TEXT, now TEXT, summary TEXT, steps TEXT, created REAL, updated REAL,
             stoppable INTEGER)""")
         # a task still "working" or "ready" when ARIS starts was cut off by a restart
         self.db.execute("UPDATE tasks SET state='stopped', summary=COALESCE(NULLIF(summary,''), 'ARIS restarted "
                         "before this finished.') WHERE state IN ('working','ready')")
+        self.db.execute("CREATE INDEX IF NOT EXISTS tasks_history ON tasks(state, updated)")
         self.db.commit()
         self.live = {}
+        self.cleanup()
+
+    def cleanup(self, now=None):
+        """Bound retained finished-task rows while preserving every active or approval-waiting task."""
+        now = time.time() if now is None else float(now)
+        cutoff = now - self.retention_days * 86400
+        with self.lock:
+            self.db.execute("DELETE FROM tasks WHERE state IN ('done','stopped') AND updated < ?", (cutoff,))
+            self.db.execute("DELETE FROM tasks WHERE state IN ('done','stopped') AND id NOT IN "
+                            "(SELECT id FROM tasks WHERE state IN ('done','stopped') ORDER BY updated DESC LIMIT ?)",
+                            (self.max_finished,))
+            self.db.commit()
 
     def start(self, kind, title, channel="", stoppable=True):
         now = time.time()
@@ -70,6 +88,7 @@ class Tasks:
             self.db.commit()
             t = Task(self, tid, kind, title, channel, stoppable)
             self.live[tid] = t
+            self.cleanup(now)
         self.on_change(tid)
         return t
 

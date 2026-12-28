@@ -10,6 +10,9 @@ from datetime import datetime
 from pathlib import Path
 
 import standards
+import hardware
+from securefile import load_json as protected_json_load, save_json as protected_json_save
+from token_count import estimate_messages
 
 ROOT = Path(__file__).resolve().parent
 WIN = os.name == "nt"
@@ -566,13 +569,11 @@ class Session:
     def save(self):
         with self.lock:
             self.updated = time.time()
-            tmp = self.dir / "session.tmp"
-            tmp.write_text(json.dumps(dict({k: getattr(self, k) for k in self.KEEP}, folder=str(self.folder))), "utf-8")
-            os.replace(tmp, self.dir / "session.json")
+            protected_json_save(self.dir / "session.json", dict({k: getattr(self, k) for k in self.KEEP}, folder=str(self.folder)))
 
     @classmethod
     def load(cls, hub, d):
-        o = json.loads((d / "session.json").read_text("utf-8"))
+        o = protected_json_load(d / "session.json")
         s = cls(hub, o["folder"], d.name)
         for k in cls.KEEP:
             if k in o:
@@ -626,13 +627,13 @@ class Session:
                  if WIN else "bash")
         env = (f"Project folder: {self.folder}\nSystem: {'Windows' if WIN else sys.platform}. Commands run in {shell}\n"
                f"Installed: {', '.join(have) or 'no common developer tools found'}. Python: {sys.executable.replace('pythonw', 'python')}\n"
-               f"The PC has no graphics card, limited memory and slow, paid-for internet, so keep downloads small.\n"
+               f"Hardware: {hardware.summary(hardware.detect())} Memory is limited and the internet is slow and paid for, so keep downloads small.\n"
                f"Today: {datetime.now():%A %d %B %Y}")
         notes = []
         for p in (ROOT / "ARIS.md", self.folder / "ARIS.md", self.folder / "CLAUDE.md", self.folder / "AGENTS.md"):
             if p.is_file():
                 notes.append(f"## {p.name} ({'for every project' if p.parent == ROOT else 'this project'})\n{clip(p.read_text('utf-8', 'replace'), 12000)}")
-        sk = skills(self.folder)
+        sk = {n: v for n, v in skills(self.folder).items() if not n.startswith("tool-") or n.startswith("tool-code")}
         if sk:
             notes.append("## Skills (load one with the skill tool when it fits)\n" + "\n".join(f"- {n}: {d}" for n, (d, _) in sk.items()))
         mode = {"plan": "# PLAN MODE\nYou can only read. Explore, then call present_plan with a short, concrete plan. Make no changes yet."}.get(self.mode, "")
@@ -695,7 +696,7 @@ class Session:
             q, edit = self.path(a.get("path") or "."), name in ("edit_file", "write_file")
             if not edit and self.dir in q.parents:
                 return None  # ARIS's own screenshots
-            if not self.inside(q) and self.mode != "full":
+            if not self.inside(q):
                 title, rule = f"{'Change' if edit else 'Read'} something outside the project", f"{'edit' if edit else 'read'}:{q if q.is_dir() else q.parent}"
                 a = dict(a, path=str(q))
             elif edit and self.mode == "ask":
@@ -704,12 +705,10 @@ class Session:
             cmd = a.get("command", "")
             here = re.compile(r"[\\/]+".join(re.escape(x) for x in re.split(r"[\\/]", str(self.folder))) + r"(?=[\\/\s\"';]|$)", re.I if WIN else 0)
             danger = bool(DANGER.search(here.sub(".", cmd)))
-            if danger or self.mode != "full":
-                simple = not re.search(r"[;&|\n`<>]|\$\(", cmd)
-                words = cmd.split()
-                title = "This can't be undone. Run it?" if danger else "Run a command"
-                broad = len(words) > 1 and not words[1].startswith("-")  # "python -c" must not cover every script
-                rule = "run:" + (" ".join(words[:2]) if broad else cmd) if simple and words and not danger else None
+            title = "This can't be undone. Run it?" if danger else "Run a command"
+            # Shell commands have no OS sandbox. Every invocation therefore needs a fresh yes,
+            # including full mode; compound commands never receive an "always" grant.
+            rule = None
         elif name == "test_page":
             if self.mode == "ask":
                 title, rule = "Test the page in a hidden browser", "test_page"
@@ -855,7 +854,8 @@ class Session:
         return "\n".join(out) or "No matches.", {}
 
     def spawn(self, cmd, out):
-        env = {k: v for k, v in os.environ.items() if k != "NVIDIA_API_KEY"}
+        env = {k: v for k, v in os.environ.items()
+               if not re.search(r"(?:API_?KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL)", k, re.I)}
         env.update(PYTHONIOENCODING="utf-8", PYTHONUTF8="1", CI="1", NO_COLOR="1", GIT_TERMINAL_PROMPT="0")
         if WIN:
             full = ("[Console]::OutputEncoding=[Text.Encoding]::UTF8;$ProgressPreference='SilentlyContinue';$LASTEXITCODE=0;\n"
@@ -1224,7 +1224,8 @@ class Session:
         except Exception as x:
             if e:
                 self.update(e, state="error", result=str(x)[:800])
-            return f"ERROR: {x}"
+            import skills as tool_skills  # skills() is a function in this file
+            return f"ERROR: {x}" + ("" if isinstance(x, PermissionError) else tool_skills.tip(name, "code"))
 
     def loop(self, msgs, tools, steps, sub=None, role=None, say=None, think=True):
         """Model -> tools -> model, until it answers without calling a tool."""
@@ -1282,7 +1283,7 @@ class Session:
         return note
 
     def size(self):
-        return sum(len(m.get("content") or "") + len(json.dumps(m.get("tool_calls", ""))) for m in self.messages) // 3
+        return estimate_messages(self.messages)
 
     def fit(self):
         """Keeps the conversation inside the model's memory: first drop old tool output, then summarise."""
@@ -1308,6 +1309,10 @@ class Session:
             f"\nCALLED {c['function']['name']} {clip(c['function']['arguments'], 500)}" for c in m.get("tool_calls", [])) for m in old]
         s = self.hub.brain.ask([{"role": "system", "content": COMPACT}, {"role": "user", "content": clip("\n\n".join(lines), 240000)}],
                                None, "critic", stop=self.stop, max_tokens=6000)["content"]
+        s = str(s or "").strip()
+        if not s:
+            self.update(note, text="The summary was empty; the existing conversation was kept.")
+            return False
         self.messages[:cut] = [{"role": "user", "content": "Summary of our work so far:\n\n" + s}]
         if len(self.messages) > 1 and self.messages[1]["role"] == "user":  # some models want strict turns
             self.messages.insert(1, {"role": "assistant", "content": "Understood. I'll continue from there."})
@@ -1504,9 +1509,9 @@ class Hub:
                     out.append(dict(id=s.id, title=s.title, folder=str(s.folder), updated=s.updated, busy=s.busy, asking=bool(s.asks)))
                 else:
                     f = d / "session.json"
-                    o = json.loads(f.read_text("utf-8"))
+                    o = protected_json_load(f)
                     out.append(dict(id=d.name, title=o["title"], folder=o["folder"], updated=o["updated"], busy=False, asking=False))
-            except (OSError, ValueError, KeyError):
+            except (OSError, ValueError, KeyError, RuntimeError):
                 pass
         return sorted(out, key=lambda x: -x["updated"])[:60]
 

@@ -341,7 +341,8 @@ class Helper:
             except PermissionError as e:
                 return Private(str(e))
             except Exception as e:
-                result = f"ERROR: {e}"
+                import skills
+                result = f"ERROR: {e}" + skills.tip(act, "google")
             for m in msgs[2:]:  # a small model has little room: keep the newest result whole and shorten older ones
                 if m["role"] == "user" and len(m["content"]) > 1500:
                     m["content"] = m["content"][:1500] + "\n(shortened)"

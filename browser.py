@@ -22,6 +22,7 @@ import threading
 import time
 import urllib.parse
 import urllib.request
+from safeproxy import PublicProxy
 from pathlib import Path
 
 import buttons as btn
@@ -138,7 +139,7 @@ def public(url):
     try:
         infos = socket.getaddrinfo(host, u.port or 443, type=socket.SOCK_STREAM)
     except OSError:
-        return True  # it won't load either
+        return False  # unresolved hosts fail closed; don't defer safety to a later browser lookup
     return all(ipaddress.ip_address(i[4][0].split("%")[0]).is_global for i in infos)
 
 
@@ -148,7 +149,7 @@ class Browser:
         self.perms, self.hidden, self.public = perms, hidden, public_check
         self.report = report or (lambda **k: None)
         self.lock = threading.RLock()
-        self.proc = self.ws = None
+        self.proc = self.ws = self.proxy = None
         self.port = self.target = None
         self.n, self.items, self.url, self.title = 0, [], "", ""
         self.frame, self.frame_n, self.was_hidden = b"", 0, False
@@ -167,14 +168,27 @@ class Browser:
         if not exe:
             raise RuntimeError("no Edge or Chrome was found on this PC")
         self.profile.mkdir(parents=True, exist_ok=True)
+        self.proxy = PublicProxy()
+        extra_flags = os.environ.get("ARIS_BROWSER_FLAGS", "").split()
+        if any(x.lower().startswith(("--proxy", "--host-resolver", "--disable-web-security")) for x in extra_flags):
+            self.proxy.close()
+            self.proxy = None
+            raise RuntimeError("ARIS_BROWSER_FLAGS cannot override browser network security settings")
         mark = self.profile / "DevToolsActivePort"
         mark.unlink(missing_ok=True)
         args = [exe, "--remote-debugging-port=0", f"--user-data-dir={self.profile}", "--no-first-run", "--no-default-browser-check",
-                "--disable-features=Translate", "--window-size=1000,700"] + os.environ.get("ARIS_BROWSER_FLAGS", "").split()
+                "--proxy-server=http=127.0.0.1:%d;https=127.0.0.1:%d" % (self.proxy.port, self.proxy.port),
+                "--proxy-bypass-list=<-loopback>", "--disable-quic", "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+                "--disable-features=Translate", "--window-size=1000,700"] + extra_flags
         if hidden:
             args.append("--headless=new")
         self.was_hidden = hidden
-        self.proc = subprocess.Popen(args + [start_url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            self.proc = subprocess.Popen(args + [start_url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            self.proxy.close()
+            self.proxy = None
+            raise
         end = time.time() + 25
         while time.time() < end:
             try:
@@ -182,11 +196,17 @@ class Browser:
                 break
             except (OSError, ValueError, IndexError):
                 if self.proc.poll() is not None:
+                    self.close()
                     raise RuntimeError("the browser closed as soon as it opened. Close ARIS's browser window if one is left over, then try again")
                 time.sleep(0.2)
         else:
+            self.close()
             raise RuntimeError("the browser didn't start in time")
-        self._attach()
+        try:
+            self._attach()
+        except Exception:
+            self.close()
+            raise
 
     def _pages(self):
         with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(f"http://127.0.0.1:{self.port}/json/list", timeout=10) as r:
@@ -237,6 +257,9 @@ class Browser:
             except subprocess.TimeoutExpired:
                 self.proc.kill()
         self.proc = self.ws = None
+        if self.proxy:
+            self.proxy.close()
+            self.proxy = None
 
     def sign_in_window(self):
         """A visible window on the same profile, for the owner to sign in to sites themselves."""

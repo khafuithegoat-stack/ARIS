@@ -140,16 +140,16 @@ class Clearing(unittest.TestCase):
     def test_chat_is_cleared_at_the_chosen_level_and_keeps_the_newest(self):
         hive.CFG["auto_clear"] = {"on": True, "at": 75}
         t = self.talk(); t.reset(1)
-        for i in range(5): t.add(f"q{i}", "x" * 400)
+        for i in range(5): t.add(f"q{i}", "x" * 520)
         time.sleep(.2); self.assertEqual(len(t.turns), 5)     # 66% full: untouched
-        t.add("q5", "x" * 400); time.sleep(.3)
+        t.add("q5", "x" * 520); time.sleep(.3)
         self.assertEqual([q for q, _ in t.turns], ["(Summary of our chat so far)", "q3", "q4", "q5"]); self.assertEqual(t.turns[0][1], "SUMMARY")
         self.assertLess(t.used(), 75)
 
     def test_switched_off_waits_until_really_full(self):
         hive.CFG["auto_clear"] = {"on": False, "at": 75}
         t = self.talk(); t.reset(1)
-        for i in range(6): t.add(f"q{i}", "x" * 400)
+        for i in range(6): t.add(f"q{i}", "x" * 520)
         time.sleep(.2); self.assertEqual(len(t.turns), 6)
 
     def test_new_chat_during_a_summary_is_left_alone(self):
@@ -160,7 +160,7 @@ class Clearing(unittest.TestCase):
 
     def test_code_session_uses_the_setting(self):
         s = coder.Session.__new__(coder.Session); s.hub = type("H", (), {"cfg": {"context_tokens": 1000}})(); done = []
-        s.compact = lambda: done.append(1); s.messages = [{"role": "user", "content": "x" * 2340}]  # 78%
+        s.compact = lambda: done.append(1); s.messages = [{"role": "user", "content": "x" * 3090}]  # 78%
         s.hub.auto_clear = lambda: (True, 75); s.fit(); self.assertEqual(len(done), 1)
         s.hub.auto_clear = lambda: (True, 85); s.fit(); self.assertEqual(len(done), 1)
         s.hub.auto_clear = lambda: (False, 75); s.fit(); self.assertEqual(len(done), 1)

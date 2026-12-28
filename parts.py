@@ -5,6 +5,7 @@ request. The model is given only that element's HTML. Its reply replaces exactly
 the file, so nothing outside the pick can change. Stdlib only.
 """
 import hashlib
+import securefile
 import json
 import os
 import re
@@ -142,8 +143,8 @@ class Studio:
         out = [(self.ws, "workspace")]
         for f in sorted(self.code_store.glob("*/session.json")):
             try:
-                d = Path(json.loads(f.read_text("utf-8"))["folder"]).resolve()
-            except (OSError, ValueError, KeyError):
+                d = Path(securefile.load_json(f)["folder"]).resolve()
+            except (OSError, ValueError, KeyError, RuntimeError):
                 continue
             if d.is_dir() and d != Path(d.anchor) and d != Path.home() and d not in [x for x, _ in out]:
                 out.append((d, d.name))

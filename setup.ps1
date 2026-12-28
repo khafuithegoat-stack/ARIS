@@ -11,7 +11,7 @@ function Find-Python {
   foreach ($c in @("py", "python")) {
     $cmd = Get-Command $c -ErrorAction SilentlyContinue
     if ($cmd -and $cmd.Source -notlike "*WindowsApps*") {
-      $exe = & $cmd.Source -c "import sys; print(sys.executable)" 2>$null
+      $exe = & $cmd.Source -c "import sys; print(sys.executable if sys.version_info >= (3, 11) else str())" 2>$null
       if ($LASTEXITCODE -eq 0 -and $exe) { return $exe.Trim() }
     }
   }
@@ -31,6 +31,11 @@ if (-not $python) {
   } else {
     $inst = "$env:TEMP\python-3.12-installer.exe"
     Invoke-WebRequest "https://www.python.org/ftp/python/3.12.8/python-3.12.8-amd64.exe" -OutFile $inst
+    $sig = Get-AuthenticodeSignature $inst
+    if ($sig.Status -ne "Valid" -or $sig.SignerCertificate.Subject -notmatch "Python Software Foundation") {
+      Remove-Item $inst -Force -ErrorAction SilentlyContinue
+      throw "Python installer signature is invalid or is not from the Python Software Foundation."
+    }
     Start-Process $inst -ArgumentList "/quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1" -Wait
     Remove-Item $inst -ErrorAction SilentlyContinue
   }
@@ -47,7 +52,7 @@ if (-not $python) {
 }
 Write-Host "Python:       $python" -ForegroundColor Green
 
-# 2. llama.cpp: downloaded straight from GitHub into tools\llama (no winget needed)
+# 2. llama.cpp: pinned build and SHA-256 verified before safe extraction
 function Find-Llama {
   $local = Get-ChildItem "$Aris\tools\llama" -Recurse -Filter llama-server.exe -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($local) { return $local.FullName }
@@ -57,18 +62,34 @@ function Find-Llama {
 }
 $llama = Find-Llama
 if (-not $llama) {
-  Write-Host "Downloading llama.cpp (about 30 MB)..." -ForegroundColor Cyan
+  $tag = "b13759"
+  $assetName = "llama-b13759-bin-win-cpu-x64.zip"
+  $digest = "d19bc55b02fa0d1ed29f3b7b5330b3b710a50a1c8bc63321d8b9d47fa9530027"
+  # A real graphics card gets the Vulkan build. The CUDA build needs a second, much bigger download to start at all.
+  $gpu = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "NVIDIA|Radeon RX|Intel.*Arc.*[AB]\d{3}" } | Select-Object -First 1
+  if ($gpu) {
+    $assetName = "llama-b13759-bin-win-vulkan-x64.zip"
+    $digest = "fd87831806e9cfb0287c46d0d923fd31fc040abbc57b0e3c72177a800963d8b8"
+  }
+  Write-Host "Downloading pinned llama.cpp $tag (about 30 MB)..." -ForegroundColor Cyan
   try {
-    $rel = Invoke-RestMethod "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest" -Headers @{ "User-Agent" = "ARIS-setup" }
-    $asset = $rel.assets | Where-Object { $_.name -match "bin-win-(cpu|avx2)-x64\.zip$" } | Select-Object -First 1
-    if (-not $asset) { $asset = $rel.assets | Where-Object { $_.name -match "bin-win-vulkan-x64\.zip$" } | Select-Object -First 1 }
     $zip = "$env:TEMP\llama.zip"
-    Invoke-WebRequest $asset.browser_download_url -OutFile $zip
-    if (Test-Path "$Aris\tools\llama") { Remove-Item "$Aris\tools\llama" -Recurse -Force }
-    New-Item -ItemType Directory -Force "$Aris\tools\llama" | Out-Null
-    Expand-Archive $zip "$Aris\tools\llama" -Force
+    $url = "https://github.com/ggml-org/llama.cpp/releases/download/$tag/$assetName"
+    Invoke-WebRequest $url -OutFile $zip
+    $actual = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+    if ($actual -ne $digest) { throw "llama.cpp SHA-256 mismatch; refusing to extract the downloaded file." }
+    $stage = "$env:TEMP\aris-llama-$tag"
+    Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
+    & $python "$Aris\artifact.py" extract $zip $stage $digest
+    if ($LASTEXITCODE -ne 0) { throw "Verified archive extraction failed." }
+    $install = "$Aris\tools\llama"
+    $previous = "$Aris\tools\llama.previous"
+    if (Test-Path $previous) { Remove-Item $previous -Recurse -Force }
+    if (Test-Path $install) { Move-Item $install $previous }
+    Move-Item $stage $install
+    Remove-Item $previous -Recurse -Force -ErrorAction SilentlyContinue
     Remove-Item $zip -ErrorAction SilentlyContinue
-    Write-Host "Got $($asset.name)" -ForegroundColor Green
+    Write-Host "Got $assetName ($tag), digest verified" -ForegroundColor Green
   } catch {
     Write-Host "Download failed: $($_.Exception.Message)" -ForegroundColor Red
   }

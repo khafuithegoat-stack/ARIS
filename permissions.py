@@ -11,6 +11,7 @@ Stdlib only. Rules live in permissions.json, the log in actions.db (both runtime
 """
 import json
 import sqlite3
+from securedb import ProtectedSQLite
 import threading
 import time
 from pathlib import Path
@@ -70,7 +71,7 @@ class Permissions:
                 self.rules = {k: v for k, v in saved.items() if v in CHOICES}
             except (ValueError, OSError):
                 self.rules = {}
-        self.db = sqlite3.connect(str(log_path), check_same_thread=False)
+        self.db = sqlite3.connect(str(log_path), check_same_thread=False) if str(log_path) == ":memory:" else ProtectedSQLite(log_path)
         self.db.execute("""CREATE TABLE IF NOT EXISTS actions (id INTEGER PRIMARY KEY, ts REAL, task TEXT, app TEXT,
             action TEXT, detail TEXT, decision TEXT, by TEXT, result TEXT)""")
         self.db.commit()

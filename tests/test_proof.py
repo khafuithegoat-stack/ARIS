@@ -82,7 +82,7 @@ class ProofTest(Base):
                 self.assertIn(want, " ".join(bad))
 
     def test_a_broken_game_goes_back_without_asking_a_model_and_opens_only_when_it_works(self):
-        self.script, self.verdicts = self.build(OVER) + self.build(GOOD), [{"pass": True, "feedback": ""}]
+        self.script, self.verdicts = self.build(OVER) + self.build(GOOD), [{"checks": [{"need": "done", "met": "yes", "proof": "seen"}], "pass": True, "feedback": ""}]
         out = self.h.run("make me a snake game", team=True)
         self.assertEqual(len(self.asked), 1)  # the broken one never reached the critic model
         self.assertIn("BROWSER TEST OF game.html", self.asked[0])
@@ -135,7 +135,7 @@ class ReviewTest(Base):
 
     def test_a_rejected_fix_is_checked_again(self):
         self.script = [say("finish", "It is 5"), say("finish", "It is 6"), say("finish", "It is 7")]
-        self.verdicts = [{"pass": False, "feedback": "wrong"}, {"pass": False, "feedback": "still wrong"}, {"pass": True, "feedback": ""}]
+        self.verdicts = [{"pass": False, "feedback": "wrong"}, {"pass": False, "feedback": "still wrong"}, {"checks": [{"need": "done", "met": "yes", "proof": "seen"}], "pass": True, "feedback": ""}]
         self.assertEqual(self.h.run("sum", team=True), "It is 7")
         self.assertEqual(len(self.asked), 3)
         self.assertIn("It used no tools", self.asked[0])
@@ -181,6 +181,45 @@ class ReviewTest(Base):
     def test_it_knows_what_it_did_last(self):
         self.h.board.db.execute("INSERT INTO runs(goal, answer, ts, how) VALUES(?,?,?,'pc')", ("open the game", "Stopped after 25 steps", time.time()))
         self.assertIn("Stopped after 25 steps", self.h.lately())
+
+
+class CombinedTest(unittest.TestCase):
+    """Two workers, one combined answer: a part that was never checked must not end up under "checked"."""
+
+    def go(self, verdicts):
+        import tempfile
+        h = hive.Hive.__new__(hive.Hive)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        h.board, h.unattended, h.stop, h.on_text, h.looked = hive.Board(":memory:"), False, threading.Event(), lambda t: None, threading.local()
+        h.made, h.saved, h.owned, h.pc_proof, h.spoken = None, set(), {}, "", False
+        h.llm = type("L", (), {"calls": 0, "cloud": type("C", (), {"active": True, "used": "x"})(), "chat": lambda s, *a, **k: "All of it, smoothly told."})()
+        h.plan = lambda goal, history=(): [{"n": n, "role": "writer", "task": f"part {n}", "steps": [], "done_when": [], "deps": []} for n in (1, 2)]
+        h.work = lambda goal, t, results, fb="", tries=0: f"result {t['n']}"
+        h.evidence = lambda name, task="": ("", [])
+        h.page_to_change = lambda goal: None
+        h.check_reply = lambda *a, **k: (True, "", False)
+
+        def review(t, result, **k):
+            h.looked.down = verdicts[t["n"]] is None
+            return bool(verdicts[t["n"]]), "why"
+        h.review = review
+        return h.run("write both parts", team=True), h.checked
+
+    def test_all_good(self):
+        self.assertEqual(self.go({1: True, 2: True}), ("All of it, smoothly told.", "checked \u2713"))
+
+    def test_one_part_never_checked(self):
+        answer, label = self.go({1: True, 2: None})
+        self.assertEqual(label, "partly checked")
+        self.assertIn("Not checked, because the Critic couldn't be reached: part 2", answer)
+        self.assertNotIn("part 1", answer)
+
+    def test_nothing_checked_or_never_right(self):
+        self.assertEqual(self.go({1: None, 2: None})[1], "not checked")
+        answer, label = self.go({1: False, 2: None})
+        self.assertEqual(label, "the Critic isn't satisfied")
+        self.assertIn("according to the Critic: part 1", answer)
 
 
 class RaceTest(unittest.TestCase):

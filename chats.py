@@ -4,6 +4,7 @@ import json
 import sqlite3
 import threading
 import time
+from securedb import ProtectedSQLite
 
 GAP = 3600  # when old messages from before this file existed are brought over, an hour of silence starts another chat
 
@@ -12,7 +13,7 @@ class Chats:
     def __init__(self, path, old=()):
         """old: [(question, answer, time)] to bring over the first time."""
         self.lock = threading.RLock()
-        self.db = sqlite3.connect(path, check_same_thread=False)
+        self.db = sqlite3.connect(path, check_same_thread=False) if str(path) == ":memory:" else ProtectedSQLite(path)
         self.db.execute("CREATE TABLE IF NOT EXISTS chats(id INTEGER PRIMARY KEY, title TEXT, turns TEXT, memory TEXT, updated REAL, is_open INTEGER DEFAULT 0)")
         if not self.db.execute("SELECT 1 FROM chats LIMIT 1").fetchone():
             groups = []

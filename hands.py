@@ -597,7 +597,8 @@ class Hands:
             if type(e).__name__ == "TakenOver":
                 self.end(task, "stopped", "You moved the mouse while ARIS was typing, so it stopped and gave you back control.")
                 return None, False
-            return f"ERROR: {e}", False
+            import skills
+            return f"ERROR: {e}" + ("" if isinstance(e, PermissionError) else skills.tip(act, "computer")), False
         self.perms.log(task.id, "aris", {"open_website": "browse", "search_web": "browse", "open_app": "open_app", "switch_to": "open_app",
                                          "list_windows": "look", "type_text": "type", "write_note": "type", "fill": "type",
                                          "read_window": "read", "read_site": "browse", "press": "mouse"}.get(act, "keys"),

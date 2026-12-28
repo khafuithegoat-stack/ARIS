@@ -72,3 +72,20 @@ The UI uses a liquid-glass design. The left panel shows each agent and what it's
 - **Your own system prompt:** put it in `base_prompt`, and keep it short.
 - **Ollama:** set `base_url` to `http://localhost:11434/v1`.
 - **Plain JSON mode:** if your server doesn't support JSON schema mode, Hive switches to plain JSON prompting automatically.
+
+## Memory and skills
+
+- **Memory** is sorted into boxes: about you, projects, lessons and job notes. It is searched by words and by meaning, on your own PC. Say "remember that ..." to save something, and edit, move or forget anything on the Memory tab.
+- **Knowledge folder:** put documents in `knowledge/` and ask about them. While online models are on, the passages that fit your question are sent to them.
+- **Skills** in `skills/` teach ARIS how to do a kind of job. The `tool-...` ones cover its own tools.
+- The meaning search needs a 37 MB model (bge-small-en-v1.5, MIT licence), which is downloaded once. Turn it off with `"memory": {"meaning": false}` in `config.json`.
+
+## Your data and security
+
+- **Encrypted on disk:** chats, memory, tasks, drafts, the action log, Code sessions and the NVIDIA key are locked to your Windows account (Windows DPAPI). Plain files from an older ARIS are converted the first time this version starts, and older versions can't read them afterwards.
+- **Going back, moving PC or backing up:** close ARIS and run `python securedb.py export decrypted-backup`. The copies are not encrypted, so delete them when you're done.
+- **Local server:** only ARIS's own window can talk to it (a cookie per start, same-origin checks, size limits).
+- **ARIS's browser** goes through a small proxy that refuses addresses on your PC and home network.
+- **Not a sandbox:** commands in the Code tab run with your full Windows rights, which is why every command asks first, even in full mode.
+
+Needs Python 3.11 or newer.
