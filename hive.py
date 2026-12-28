@@ -68,10 +68,55 @@ def parse_json(text):
         try:
             obj = json.loads(c, strict=False)  # models put real line breaks inside text
             if isinstance(obj, dict):
-                return obj
+                return None if cut_off(obj, text[text.rfind("}") + 1:]) else obj
         except Exception:
             pass
+    start = text.find("{")
+    for c in (text[start:], mended(text[start:])) if start >= 0 else ():
+        try:  # two steps in one message, or words after the JSON: the first object counts
+            obj, end = json.JSONDecoder(strict=False).raw_decode(c)
+            if isinstance(obj, dict) and obj:
+                return None if cut_off(obj, c[end:]) else obj
+        except ValueError:
+            pass
     return None
+
+
+def cut_off(step, rest):
+    """The file that should follow this step began but never ended: asking again beats writing an empty one."""
+    return isinstance(step.get("args"), dict) and step["args"].get("content") == "" and "```" in rest
+
+
+def mended(text):
+    """JSON with the slips models make: C:\\Users with single backslashes, and a comma before a closing bracket."""
+    text = re.sub(r"\\(u[0-9a-fA-F]{4}|.)", lambda m: m[0] if m[1][0] in '"\\/bfnrt' or len(m[1]) == 5 else "\\\\" + m[1], text, flags=re.S)
+    return re.sub(r",(\s*[}\]])", r"\1", text)
+
+
+HARMLESS = {"thought": "", "args": {}, "answer": "", "facts": []}  # a step can do without these; a verdict's fields are never filled in
+
+
+def filled(obj, schema):
+    """A worker's step with what the model left out: only fields that change nothing, and only when it is clear what it wants to do."""
+    need = schema.get("required", [])
+    if not isinstance(obj, dict) or "action" not in need:
+        return obj
+    allowed = schema.get("properties", {}).get("action", {}).get("enum") or []
+    if "action" not in obj:
+        named = next((obj[k] for k in ("tool", "name") if isinstance(obj.get(k), str) and obj[k] in allowed), None)
+        if named or "finish" in allowed and str(obj.get("answer") or "").strip():
+            obj = dict(obj, action=named or "finish")
+    if not isinstance(obj.get("action"), str):
+        return obj
+    out = dict({k: v for k, v in HARMLESS.items() if k in need}, **{k: v for k, v in obj.items() if v is not None})
+    if isinstance(out.get("args"), str):
+        out["args"] = parse_json(out["args"]) or {}
+    return out
+
+
+class BadReply(ValueError):
+    """No model kept to the format. `said` is what one of them wrote in plain words, if that was all it did wrong."""
+    said = ""
 
 
 SLOTS = ROOT / "tools" / "slots"  # the loaded instructions of the laptop model
@@ -196,6 +241,8 @@ class Cloud:
         except Exception:
             saved = {}
         self.plain = set()  # models without a "don't think" switch
+        self.loose = set()  # models that can't be held to JSON, only asked for it
+        self.mine = threading.local()  # .used: the model that answered this thread last (workers run side by side)
         self.extra, self.keys, self.lists, self.seen, self.down = self.c.get("extra", {}), {}, {}, 0, {}
         self.thrifty = lambda: False  # True during scheduled jobs: only the cheapest Claude model then
         self.meter, self.day = {}, {}  # extra model -> [(time, pieces)] of the last minute, and requests today
@@ -580,6 +627,8 @@ class Cloud:
             b = dict(body, model=model)
             if model in self.plain:
                 b.pop("chat_template_kwargs", None)
+            if model in self.loose:
+                b.pop("response_format", None)
             try:
                 self.turn(model, b)
                 if stop.is_set():
@@ -606,9 +655,16 @@ class Cloud:
                         self.rate[model] = self.rate.get(model, now) * .6 + now * .4
                     return out.put(("end", i, clean(text)))
                 last = f"{model} gave an empty answer"
+                if "response_format" in b and not stop.is_set():  # some models say nothing at all when they are held to JSON
+                    self.loose.add(model)
+                    text = ""
+                    continue
                 break
             except urllib.error.HTTPError as e:
                 last = f"{model}: error {e.code}"
+                if e.code in (400, 422) and "response_format" in b:
+                    self.loose.add(model)  # this one can't be held to JSON: it is only asked for it
+                    continue
                 if e.code in (400, 422) and extra and model not in self.plain:
                     self.plain.add(model)  # this one has no "don't think" switch
                     continue
@@ -643,10 +699,10 @@ class Cloud:
         times = self.resting.get(model, (0, 0))[1] + 1
         self.resting[model] = (time.time() + min(3600, self.c.get("strong_rest_s", 60) * 2 ** (times - 1)), times)
 
-    def strong_try(self, role, body, on_text=None):
+    def strong_try(self, role, body, on_text=None, avoid=()):
         """The strongest model alone, with time to begin; the next strong one joins only if it stays silent. None when none
         begins: then the usual switching between models starts."""
-        ms, wait = [m for m in self.strong() if self.room(m, body)][:3], self.c.get("strong_wait_s", 20)
+        ms, wait = [m for m in self.strong() if self.room(m, body) and m not in avoid][:3], self.c.get("strong_wait_s", 20)
         if not ms:
             return None
         try:
@@ -693,7 +749,7 @@ class Cloud:
                     if i == lead:
                         on_text(clean(text))
                 elif kind == "end" and lead in (None, i):
-                    self.used = models[i]
+                    self.used = self.mine.used = models[i]
                     print(f"\x1b[90m[model]\x1b[0m {models[i]}{f' after {i} other(s) failed or were slow' if i else ''}, {time.time() - begun:.1f}s", flush=True)
                     for n in range(i):
                         if state[n] == "asked":  # never even started: try it later next time
@@ -722,23 +778,27 @@ class Cloud:
             for ev in stops:
                 ev.set()
 
-    def chat(self, messages, role, temperature, max_tokens, think=True, on_text=None):
+    def chat(self, messages, role, temperature, max_tokens, think=True, on_text=None, as_json=False, avoid=()):
+        """as_json: hold the model to JSON where it can be. avoid: models that just got the format wrong."""
         finish = self.c.get("finish_s", {"queen": 90, "critic": 60, "coder": 150, "fixer": 150, "code": 150}).get(role) if isinstance(role, str) else None
         body = {"messages": messages, "temperature": temperature, "max_tokens": max(max_tokens, self.c.get("max_tokens", 8192), 16000 if role in ("coder", "code", "fixer") else 0)}
         if not think:
             body["chat_template_kwargs"] = {"enable_thinking": False}
+        if as_json:
+            body["response_format"] = {"type": "json_object"}
         paid = self.claude_on() and "claude" in self.connected() and self.purse.ok() and role in self.c.get("best_first", [])
         if isinstance(role, str) and role not in ("fast", "step", "background") and not paid:
-            text = self.strong_try(role, body, on_text)
+            text = self.strong_try(role, body, on_text, avoid)
             if text:
                 return text
-        return self.hunt(role, body, self.c.get("first_s", 5), finish, on_text)
+        return self.hunt(role, body, self.c.get("first_s", 5), finish, on_text, avoid=avoid)
 
-    def hunt(self, role, body, first_s, finish_s=None, on_text=None, together=1):
+    def hunt(self, role, body, first_s, finish_s=None, on_text=None, together=1, avoid=()):
         """race() over the best models for the job. With the hunter on it asks two at once while there is room under NVIDIA's
         limit, goes through every model, and if all fail looks again at the ones that were only busy or silent."""
+        others = lambda ms: [m for m in ms if m not in avoid] or ms  # when only the avoided ones are left, one of them it is
         if not self.hunting:
-            return self.race(self.pick(role)[:4], body, first_s, finish_s, on_text, together)
+            return self.race(others(self.pick(role))[:4], body, first_s, finish_s, on_text, together)
         with self.lock:
             busy = len([t for t in self.sent if time.time() - t < 60])
         together = 2 if busy < self.c.get("rpm", 36) / 2 else 1
@@ -746,7 +806,7 @@ class Cloud:
             together, first_s = 1, max(first_s, self.c.get("deep_first_s", 20))
         for again in (False, True):
             try:
-                ms = [m for m in self.pick(role) if self.room(m, body)][:8]
+                ms = others([m for m in self.pick(role) if self.room(m, body)])[:8]
                 if ms and ms[0].startswith("claude:") and role in self.c.get("best_first", []):  # paid and better: no point racing it
                     return self.race(ms, body, max(first_s, 12), None, on_text, 1)
                 return self.race(ms, body, first_s, finish_s, on_text, together)
@@ -873,9 +933,13 @@ class LLM:
             self.core = None
             log("hive", f"core unavailable ({e}); using the classic path", "33", kind="quiet")
 
-    def chat(self, messages, model_key="default", temperature=None, schema=None, max_tokens=1200, think=True, on_text=None):
+    def chat(self, messages, model_key="default", temperature=None, schema=None, max_tokens=1200, think=True, on_text=None, avoid=()):
         temp = CFG.get("temperature", 0.4) if temperature is None else temperature
-        core = self.core if self.core and self.core.on else None
+        core = self.core if self.core and self.core.on and not avoid else None  # after a bad reply: the usual models, minus that one
+        # A worker may put a whole file after its JSON, which strict JSON forbids, so a step is only held to it on a second try.
+        strict = {"as_json": True} if schema and (avoid or "action" not in schema.get("required", [])) else {}
+        if avoid:
+            strict["avoid"] = avoid
         if core:
             try:
                 lane = core.lane(messages, model_key)
@@ -884,7 +948,7 @@ class LLM:
                     core.stats["local"] += 1
                     return text
                 if lane == "fast":
-                    text = self.cloud.chat(messages, CFG["brain"].get("cloud_fast_role", "fast"), temp, max_tokens, False, on_text)
+                    text = self.cloud.chat(messages, CFG["brain"].get("cloud_fast_role", "fast"), temp, max_tokens, False, on_text, **strict)
                     self.calls += 1
                     core.stats["fast"] += 1
                     return text
@@ -893,7 +957,7 @@ class LLM:
                 log("hive", f"core routing failed ({e}); using the usual models", "33", kind="quiet")
         if self.cloud.active:
             try:
-                text = self.cloud.chat(messages, model_key, temp, max_tokens, think, on_text)
+                text = self.cloud.chat(messages, model_key, temp, max_tokens, think, on_text, **strict)
                 self.calls += 1
                 return text
             except Exception as e:
@@ -1013,7 +1077,7 @@ class LLM:
         """The next step of a computer job as JSON, quickly. Anything odd falls back to the careful way."""
         if self.cloud.active:
             try:
-                obj = parse_json(self.cloud.step(messages))
+                obj = filled(parse_json(self.cloud.step(messages)), schema)
                 self.calls += 1
                 if isinstance(obj, dict) and all(k in obj for k in schema.get("required", [])):
                     return obj
@@ -1030,10 +1094,13 @@ class LLM:
         return self._json(messages, schema, model_key, 0.2)
 
     def _json(self, messages, schema, model_key="default", temperature=None, think=True):
-        msgs = list(messages)
+        msgs, avoid, said = list(messages), [], ""
         for _ in range(CFG.get("max_retries", 2) + 1):
-            raw = self.chat(msgs, model_key, temperature, schema, think=think)
-            obj = parse_json(raw)
+            mine = getattr(self.cloud, "mine", None)
+            if mine:
+                mine.used = None
+            raw = self.chat(msgs, model_key, temperature, schema, think=think, **({"avoid": tuple(avoid)} if avoid else {})) or ""
+            obj = filled(parse_json(raw), schema)
             if obj is None:
                 err = "That was not valid JSON."
             else:
@@ -1041,9 +1108,17 @@ class LLM:
                 err = f"Missing keys: {missing}." if missing else None
             if not err:
                 return obj
-            msgs = msgs + [{"role": "assistant", "content": clip(raw, 1500)},
+            who = getattr(mine, "used", None) or "laptop model"
+            if who not in avoid and who != "laptop model":
+                avoid.append(who)
+            if obj is None and "{" not in raw[:40] and len(raw.split()) >= 8 and not PROMISE.search(raw):
+                said = raw.strip()
+            log("hive", f"{who} got the format wrong ({err}) It wrote: {clip(re.sub(chr(92) + 's+', ' ', raw), 300)}", "33", kind="quiet")
+            msgs = msgs + [{"role": "assistant", "content": clip(raw, 1500) or "(nothing)"},
                            {"role": "user", "content": f"{err} Reply with ONLY one JSON object in the required format."}]
-        raise ValueError("model kept returning invalid JSON")
+        e = BadReply("the AI models kept answering in the wrong format")
+        e.said = said
+        raise e
 
 
 # ------------------------------------------------- shared blackboard + memory
@@ -2101,8 +2176,12 @@ class Hive:
         mem = self.board.brief(goal, CFG.get("context_facts", 4))
         talk = "\n".join(f"Owner: {clip(q, 600)}\nARIS: {'(nothing was done yet)' if self.dodges(q, a) or not DID.match(a) and self.claims(q, a) else clip(a, 1200)}" for q, a in list(history)[-6:]) or ("" if self.unattended else self.lately(3))
         user = (f"EARLIER IN THIS CHAT (the goal may refer to it; copy any detail a worker needs into its order):\n{talk}\n\n" if talk else "") + f"GOAL: {goal}" + (f"\nWHAT THAT MEANS: {self.order}" if getattr(self, "order", None) and self.order != goal else "") + self.about_file(goal) + (f"\n\nHive memory that may help:\n{mem}" if mem else "")
-        out = self.llm.json([{"role": "system", "content": plan_prompt(self.computer_ok())}, {"role": "user", "content": user}],
-                            PLAN_SCHEMA, "queen", temperature=0.3)
+        try:
+            out = self.llm.json([{"role": "system", "content": plan_prompt(self.computer_ok())}, {"role": "user", "content": user}],
+                                PLAN_SCHEMA, "queen", temperature=0.3)
+        except BadReply as e:
+            log("queen", f"no usable plan ({e}): giving the whole job to one worker", "33", kind="quiet")
+            out = {}
         budget = CFG.get("planning_budget_tokens", max(512, min(1800, CFG.get("context_tokens", 12000) // 8)))
         return planner.normalize(out, goal, CFG["roles"], CFG["max_tasks"], budget)
 
@@ -2138,8 +2217,14 @@ class Hive:
                 msgs.append({"role": "user", "content": "This is your last turn: use action finish now."})
             # a helper with full orders is a pair of hands: the Queen did the thinking. Without steps it has to think for itself.
             careful = role == "coder"  # building needs thought, and yesterday's saved answer is no use when something new is wanted
-            o = (self.llm._json if careful else self.llm.json)(msgs, schema, "fixer" if careful and tries and self.llm.cloud.active else self.model_for(role),
-                                                               think=careful or not task.get("steps"))
+            try:
+                o = (self.llm._json if careful else self.llm.json)(msgs, schema, "fixer" if careful and tries and self.llm.cloud.active else self.model_for(role),
+                                                                   think=careful or not task.get("steps"))
+            except BadReply as e:
+                if not e.said:
+                    raise
+                log(name, "answered in plain words; the Critic decides if it will do", "33", kind="quiet")
+                return e.said
             last, act, args = o, o.get("action", "finish"), o.get("args") or {}
             if act == "finish" or act not in TOOLS:
                 for f in (o.get("facts") or [])[:3]:
@@ -2336,6 +2421,7 @@ class Hive:
             log("queen", f"  #{t['n']} {t['role']}: {t['task']}" + (f" (after {t['deps']})" if t["deps"] else ""))
         run_id = self.board.db.execute("INSERT INTO runs(goal, ts, how) VALUES(?,?,'team')", (goal, time.time())).lastrowid
         results, unchecked, unfinished = {}, [], []  # the task numbers the critic couldn't check, and the ones it never passed
+        failed = {}  # task number -> why it broke down: the other workers' results are kept
 
         def do(t):
             name = f"{t['role']}-{t['n']}"
@@ -2343,7 +2429,14 @@ class Hive:
             checking, rounds = CFG.get("use_critic", True), max(0, int(CFG.get("critic_rounds", 2)))
             if checking:
                 self.held[name] = []
-            result = self.work(goal, t, results)
+            try:
+                result = self.work(goal, t, results)
+            except Exception as e:
+                self.check_stop()  # the Stop button is not a failure
+                failed[t["n"]] = e
+                self.held.pop(name, None)
+                log(name, f"couldn't do this part: {e}", "31", kind="finished", n=t["n"], result=f"Failed: {e}")
+                return f"(This part was NOT done: {clip(str(e), 200)})"
             for attempt in range(rounds + 1 if checking else 0):  # every fix is checked again, not just the first try
                 self.check_stop()
                 log("critic", f"checking #{t['n']}...", "35", kind="reviewing", n=t["n"])
@@ -2371,7 +2464,14 @@ class Hive:
                     unfinished.append(t["n"])
                     break
                 log(name, "fixing...", "32", kind="start", n=t["n"])
-                result = self.work(goal, t, results, fb, attempt)
+                try:
+                    result = self.work(goal, t, results, fb, attempt)
+                except Exception as e:  # the fix broke down: keep the version there was, and say what is wrong with it
+                    self.check_stop()
+                    log(name, f"couldn't fix it: {e}", "33", kind="quiet")
+                    result += f"\n\nNot right yet, and the fix broke down: {fb}"
+                    unfinished.append(t["n"])
+                    break
             for path in self.held.pop(name, []):
                 try:
                     if open_made(self, path) is False:
@@ -2392,6 +2492,8 @@ class Hive:
                         self.board.db.execute("INSERT INTO tasks(run, n, role, task, status, result) VALUES(?,?,?,?,?,?)",
                                               (run_id, t["n"], t["role"], t["task"], "done", result))
             left = [t for t in left if t["n"] not in results]
+        if len(failed) == len(results):  # nothing at all was done
+            raise next(iter(failed.values()))
         self.how, self.checked = "team", "checked \u2713" if CFG.get("use_critic", True) else ""
         if len(results) == 1:
             answer = next(iter(results.values()))
@@ -2407,11 +2509,15 @@ class Hive:
                 if ok is False:
                     answer += f"\n\n(The Critic isn't satisfied: {why})"
             about = lambda ns: "; ".join(clip(t["task"], 90).split("\n")[0] for t in tasks if t["n"] in ns)
+            if failed:
+                answer += f"\n\n(Not done, because it broke down: {about(failed)})"
             if unfinished:  # the combined answer reads smoothly and can leave this out, so ARIS says it itself
                 answer += f"\n\n(Not right yet, according to the Critic: {about(unfinished)})"
             if unchecked:
                 answer += f"\n\n(Not checked, because the Critic couldn't be reached: {about(unchecked)})"
-        if unfinished:
+        if failed:
+            self.checked = "partly done"
+        elif unfinished:
             self.checked = "the Critic isn't satisfied"
         elif unchecked and self.checked != "the Critic isn't satisfied":
             self.checked = "not checked" if len(unchecked) == len(results) else "partly checked"

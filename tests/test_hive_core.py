@@ -22,7 +22,7 @@ class FakeCloud:
     def __init__(self, active=True):
         self.active, self.calls = active, []
 
-    def chat(self, messages, role, temperature, max_tokens, think=True, on_text=None):
+    def chat(self, messages, role, temperature, max_tokens, think=True, on_text=None, **how):
         self.calls.append(role)
         return json.dumps({"answer": f"cloud:{role}:{len(self.calls)}"})
 
@@ -108,7 +108,7 @@ class CoreTest(unittest.TestCase):
 
     def test_invalid_json_is_never_saved(self):
         replies = iter(["not json", json.dumps({"answer": "ok"})])
-        self.llm.cloud.chat = lambda *a: next(replies)
+        self.llm.cloud.chat = lambda *a, **k: next(replies)
         self.assertEqual(self.llm.json(HARD, SCHEMA, "queen"), {"answer": "ok"})
         self.assertEqual(self.llm.core.stats["saved"], 1)  # only the valid one
 

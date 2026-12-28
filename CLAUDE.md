@@ -88,6 +88,7 @@ Goal: get frontier-like reliability out of weak models through structure, so the
 - **Self-knowledge:** `guide/self/*.md`, found with `guide.about()`. When a feature changes, change its note too.
 - **Tool skills:** `skills/tool-*/SKILL.md`, one `## tool` section per tool. When a tool fails, `skills.tip()` adds its "Example" and "If it fails" lines to the error. A new tool needs a section: `tests/test_memory.py` checks that none is missing.
 - **Combined answers:** `Hive.run` keeps the task numbers the Critic couldn't check (`unchecked`) or never passed (`unfinished`), and labels the answer from those, not from its words.
+- **Wrong-format replies** (`LLM._json`, 2026-12-28): `parse_json` repairs single backslashes, stray commas and two objects in one reply; `filled` adds only harmless step fields, never a verdict's. Online models are held to JSON (`response_format`) for plans and verdicts at once, and for worker steps only on a retry, because a worker may put a whole file after its JSON. A retry goes to another model (`avoid`). A worker that still fails doesn't end the job: the answer names the part ("partly done"). `aris.log` shows what the model wrote.
 
 ## UI look: the owner's liquid-glass skill (don't reinvent it)
 
