@@ -1,7 +1,7 @@
 ---
 name: tool-files
 description: How to make, read, save and open files with ARIS's file tools: documents, notes, pages, copies on the Desktop, Documents or Downloads.
-tools: list_files, read_file, write_file, save_to_pc, open_file
+tools: list_files, find_files, read_file, write_file, save_to_pc, open_file
 ---
 
 ARIS has two places. The workspace is its desk: it works there freely. The owner's Desktop, Documents and Downloads are where finished things go.
@@ -9,9 +9,16 @@ ARIS has two places. The workspace is its desk: it works there freely. The owner
 Usual order: write_file, then save_to_pc with "from", then open_file. Check a file with read_file before you change it.
 
 ## list_files
-Shows up to 100 workspace files. Use it when you don't know a file's exact name. It doesn't see the owner's own folders.
+Shows up to 100 workspace files. Use it when you don't know a file's exact name. It doesn't see the owner's own folders: that is find_files.
 - Example: {}
 - If it fails: an empty list means nothing was made yet, or the file was only saved outside the workspace. Look in "Files already in the workspace" too.
+
+## find_files
+Finds the owner's own files and folders by name, in Desktop, Documents and Downloads. Always use this to find something on the PC; never the screen, a terminal or the web.
+- Example: {"name": "blue harbor"}. Add "where": "downloads" to look in one place. Spaces, hyphens and capitals don't matter.
+- Then open_file with the full path it gave: {"path": "C:\\Users\\PC\\Downloads\\blue-harbor"}. A folder opens in File Explorer. Programs aren't opened this way.
+- It sees names only, not what is inside a file.
+- If it fails: try one word of the name. If that finds nothing either, say it isn't in those three places; don't guess a path.
 
 ## read_file
 Reads one workspace file. Always read a file before changing it, and change only what was asked.
@@ -33,7 +40,7 @@ Puts a finished file where the owner looks. where is desktop, documents or downl
 - If it fails: give the name an ending such as .txt, .md, .html or .csv. Typed text can't become .docx, .pdf or .xlsx: use .md, .html or .csv and say so. Only one folder deep. Programs (.exe, .bat, .ps1) are refused.
 
 ## open_file
-Shows a file on the owner's screen. Only workspace files and ones ARIS saved.
+Shows a file on the owner's screen: workspace files, ones ARIS saved, and files or folders find_files just found.
 - Example: {"path": "snake-rush.html"}
 - "Will open by itself as soon as the check is done" is success: go on and finish. Don't open it again and don't use the computer for it.
 - If it fails: when no window shows it, say that and give its full path. Don't claim it is open.

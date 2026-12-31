@@ -12,6 +12,15 @@ const css = `
 .mv .tile .row{margin:0;align-items:center}.mv .tile .row span{flex:1;color:var(--lg-ok);font-size:12px}
 .mv .in{width:100%;box-sizing:border-box;border-radius:14px;padding:10px 13px;font-size:13px;margin-bottom:8px}
 .mv textarea.in{min-height:130px;resize:vertical}
+.lg-bar{display:flex;gap:8px;align-items:center;margin:0 0 14px;flex-wrap:wrap}.lg-bar .in{flex:1;min-width:160px;margin:0}
+.lg-row{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;border-radius:16px;background:var(--lg-fill);margin-bottom:6px;font-size:12.5px;line-height:1.45}
+.lg-row i{width:8px;height:8px;border-radius:50%;margin-top:5px;background:#e0a63c}.lg-row.error i{background:#ff5d6c}
+.lg-row b{font-size:13px;font-weight:600;overflow-wrap:anywhere}.lg-row .n{color:var(--lg-l3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lg-row p{grid-column:2/-1;margin:0;color:var(--lg-l3);overflow-wrap:anywhere}
+.lg-line{display:grid;grid-template-columns:92px 90px minmax(0,1fr);gap:10px;padding:5px 2px;font-size:12px;line-height:1.45}
+.lg-line span{color:var(--lg-l3);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg-line div{overflow-wrap:anywhere;white-space:pre-wrap}
+.lg-line.warning div{color:#e0a63c}.lg-line.error div{color:#ff7d89}
+@media(max-width:560px){.lg-line{grid-template-columns:auto 1fr}.lg-line div{grid-column:1/-1}.lg-row{grid-template-columns:8px minmax(0,1fr)}.lg-row .n{grid-column:2}}
 .mv .shot{width:100%;border-radius:14px;background:var(--lg-fill);min-height:200px;display:block}
 `;
 document.head.appendChild(Object.assign(document.createElement('style'), {textContent: css}));
@@ -115,4 +124,35 @@ draw.browser = async () => {
 const brDo = (path, body) => async () => { $('#brErr').textContent = ''; try { await call(path, body ? body() : {}); } catch (x) { $('#brErr').textContent = x.message; } draw.browser(); };
 $('#brOpen').onclick = brDo('/browser/window'); $('#brClose').onclick = brDo('/browser/close');
 $('#brHidden').onclick = brDo('/browser/settings', () => ({hidden: !$('#brHidden').classList.contains('on')}));
+
+/* ---------------------------------------------------------------- logs: repeated problems are one entry, with a count */
+const lo = add('logs', 'Logs', `<div class="lg-bar"><input class="in lg-input" id="loFind" placeholder="Search the logs" autocomplete="off" aria-label="Search the logs">
+    <button type="button" class="mini" id="loCopy">Copy</button><button type="button" class="mini" id="loClear">Clear problems</button></div>
+  <div class="errline" id="loErr"></div><h2 class="lg-label" id="loHead">Problems</h2><div id="loBad"></div>
+  <h2 class="lg-label">Everything ARIS did, newest first</h2><div id="loAll"></div>`);
+const ago = t => { const s = Date.now() / 1000 - t; return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago'; };
+const at = t => { const d = new Date(t * 1000), p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+let logTimer = 0, logs = null, was = '', sure = 0;
+draw.logs = async () => {
+  clearTimeout(logTimer); if (lo.hidden) return;
+  try { logs = await call('/logs?search=' + encodeURIComponent($('#loFind').value.trim())); $('#loErr').textContent = ''; } catch (x) { $('#loErr').textContent = 'ARIS did not answer. Is it still running?'; }
+  if (logs) {
+    const now = JSON.stringify([logs.problems, logs.lines[0], logs.lines.length, Math.floor(Date.now() / 60000)]);
+    if (now !== was && !String(getSelection())) { was = now;
+      const finding = $('#loFind').value.trim();
+      $('#loHead').textContent = logs.problems.length ? `Problems (${logs.problems.length})` : 'Problems';
+      $('#loBad').innerHTML = logs.problems.map(g => `<div class="lg-row ${esc(g.bad)}"><i title="${g.bad === 'error' ? 'Serious' : 'ARIS usually copes with this by itself'}"></i><b>${esc(g.means || g.msg.split('\n')[0].slice(0, 160))}</b>
+        <span class="n">${g.count > 1 ? g.count + ' times · ' : ''}${ago(g.last)}</span><p>${g.means ? esc(g.who + ': ' + g.msg.split('\n')[0].slice(0, 260)) : esc(g.who)}${g.count > 1 ? ' · first ' + at(g.first) : ''}</p></div>`).join('')
+        || `<div class="hint">${finding ? 'No problem matches that.' : 'Nothing has gone wrong.'}</div>`;
+      $('#loAll').innerHTML = logs.lines.map(l => `<div class="lg-line ${esc(l.bad)}"><span>${at(l.t)}</span><span>${esc(l.who)}</span><div>${esc(l.msg.slice(0, 400))}</div></div>`).join('') || `<div class="hint">${finding ? 'No line matches that.' : 'Nothing yet.'}</div>`;
+    }
+  }
+  logTimer = setTimeout(draw.logs, 4000);
+};
+$('#loFind').oninput = () => { clearTimeout(logTimer); logTimer = setTimeout(draw.logs, 250); };
+$('#loCopy').onclick = async e => { if (!logs) return; const b = e.target;
+  const text = 'ARIS problems\n' + logs.problems.map(g => `[${g.bad}] ${g.count}x, last ${at(g.last)}, ${g.who}: ${g.msg}`).join('\n') + '\n\nLast lines, newest first\n' + logs.lines.slice(0, 80).map(l => `${at(l.t)} ${l.who}: ${l.msg}`).join('\n');
+  try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch (_) { b.textContent = 'Could not copy'; } setTimeout(() => b.textContent = 'Copy', 1600); };
+$('#loClear').onclick = async e => { const b = e.target; if (Date.now() - sure > 4000) { sure = Date.now(); b.textContent = 'Sure?'; setTimeout(() => b.textContent = 'Clear problems', 4000); return; }
+  sure = 0; b.textContent = 'Clear problems'; try { logs = await call('/logs/clear', {}); was = ''; } catch (x) { $('#loErr').textContent = x.message; } draw.logs(); };
 })();

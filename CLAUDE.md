@@ -90,6 +90,12 @@ Goal: get frontier-like reliability out of weak models through structure, so the
 - **Combined answers:** `Hive.run` keeps the task numbers the Critic couldn't check (`unchecked`) or never passed (`unfinished`), and labels the answer from those, not from its words.
 - **Wrong-format replies** (`LLM._json`, 2026-12-28): `parse_json` repairs single backslashes, stray commas and two objects in one reply; `filled` adds only harmless step fields, never a verdict's. Online models are held to JSON (`response_format`) for plans and verdicts at once, and for worker steps only on a retry, because a worker may put a whole file after its JSON. A retry goes to another model (`avoid`). A worker that still fails doesn't end the job: the answer names the part ("partly done"). `aris.log` shows what the model wrote.
 - **Giving memory back** (2026-12-28, config `"rest_minutes"`, 5; 0 = never): after that long without work, both llama-servers sleep and wake by themselves (`--sleep-idle-seconds`; the 4B goes from about 6 GB to 0.1 GB, back in 3 to 5 s, longer on a cold disk), the call voices are dropped (`Voice.rest`) and a hidden browser closes (`Browser.rest`; a visible one may be in use, so it stays). `hardware.lean_args` adds only options that `llama-server --help` lists. `/health`, `/props` and `/v1/models` don't wake it. Anything that asks a model a question does, so never poll with one. `-ctk/-ctv q8_0` would save another 0.5 GB but seemed to read prompts slower in tests, so it is off.
+- **Finding, windows, questions, logs** (2026-12-31, from the owner's real log):
+  - `find_files` / `pcfiles.find`: names only, in Desktop, Documents and Downloads; hyphens and spaces don't count. `Hive.fetch` opens "my blue harbor project" without a model. `open_file` opens the owner's files only if they are in `hive.found`; never programs, and web files ask first.
+  - `Hands.find` accepts "Title (app)", hidden characters in Edge titles, and a changed tab title when only one window of that browser is open. Between two it never guesses.
+  - `asks_able`: "can you access X?" is answered, never carried out, even if the Critic rejects the reply. The Critic is told which apps are connected (`abilities`).
+  - `prove.is_game`: only real games get played; "log level" once made a log page fail.
+  - `logbook.py` + the Logs tab (`more.js`, `/logs`): repeated problems are one entry. Data in `activity.json` (encrypted). A new kind of error gets a line in `MEANING`.
 
 ## UI look: the owner's liquid-glass skill (don't reinvent it)
 

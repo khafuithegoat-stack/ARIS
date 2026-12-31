@@ -14,6 +14,7 @@ CAN = [  # (tools, what to tell the owner and the quick answer)
     ({"write_file"}, "build apps, games and web pages, and write documents"),
     ({"read_file"}, "read, test and fix anything ARIS made: pages are really opened, pressed and played in a hidden browser, so nobody has to describe the fault"),
     ({"save_to_pc"}, "save files to the Desktop, Documents or Downloads, and open them on the owner's screen"),
+    ({"find_files"}, "find the owner's own files and folders on this PC by name, and open them"),
     ({"web_search", "browser_open"}, "search the web and use websites in ARIS's own browser"),
     ({"app_find"}, "work in connected apps"),
     ({"remember"}, "remember things between chats"),

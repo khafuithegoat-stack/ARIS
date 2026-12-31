@@ -154,6 +154,15 @@ OFF_LIMITS = "that window is off limits (ARIS's own page or the Claude app)"
 SEARCH_BOX = re.compile(r"\b(search|find|filter)\b", re.I)
 
 
+SPOKEN = {"google chrome": "chrome", "microsoft edge": "msedge", "edge": "msedge", "mozilla firefox": "firefox", "file explorer": "explorer",
+          "microsoft word": "winword", "word": "winword", "microsoft excel": "excel", "powerpoint": "powerpnt"}  # what people call an app: its real name
+
+
+def plain_title(text):
+    """A window title without the invisible characters Edge and others hide in it, in small letters."""
+    return re.sub(r"\s+", " ", re.sub(r"[\u200b-\u200f\u202a-\u202e\u2060\ufeff]", "", str(text or ""))).strip().lower()
+
+
 def own(window):
     """ARIS's own window or the Claude app: pressing Allow there would be approving itself."""
     return window.get("app", "").lower() == "claude" or bool(re.match(r"\s*(\(\d+\)\s*)?ARIS\b", window.get("title", "")))
@@ -207,13 +216,24 @@ class Hands:
             raise Refused(f"NOT ALLOWED by the owner: {detail[:120]}. Don't try it another way.")
 
     def find(self, name):
-        q = str(name or "").strip().lower()
+        q = plain_title(name).lstrip("- ").strip("'\"")
         if not q:
             raise ValueError("say which window")
         wins = [w for w in self.screen.windows() if not own(w)]
-        hits = [w for w in wins if q == w["app"].lower()] or [w for w in wins if q in w["title"].lower() or q in w["app"].lower()]
+        app = lambda w: w["app"].lower()
+        tail = re.search(r"\s*\((\w[\w .-]*)\)$", q)  # "Budget (excel)", the way list_windows writes it
+        if tail and any(app(w) == tail[1] for w in wins):
+            q, wins = q[:tail.start()].strip(), [w for w in wins if app(w) == tail[1]]
+        hits = [w for w in wins if q == app(w)] or [w for w in wins if q and (q in plain_title(w["title"]) or q in app(w))]
+        if not hits and tail and len(wins) == 1:
+            hits = wins  # the only window of that app: its title changed
+        if not hits:  # "Old page - Google Chrome", but the page in it is another one by now
+            kind = next((a for words, a in SPOKEN.items() if q == words or q.endswith("- " + words)), None)
+            same = [w for w in wins if kind and app(w) == kind]
+            hits = same if q in SPOKEN or len(same) == 1 else []
         if not hits:
-            raise ValueError(f"no open window matches {name!r}. Open the app first, or use list_windows")
+            now = "; ".join(f"{w['title'][:60]} ({w['app']})" for w in wins[:8])
+            raise ValueError(f"no open window matches {name!r}. Open now: {now or 'nothing'}. Use one of these, or open the app first")
         return hits[0]
 
     def bring(self, name):
@@ -265,6 +285,8 @@ class Hands:
         return f"sent {url} to the browser" + (f"; in front now: {f['title']!r}" if f["app"] in BROWSERS else " (unconfirmed: the browser isn't in front)")
 
     def t_open_website(self, task, a):
+        if re.match(r"(?i)\s*(?:file:|[a-z]:[\\/])", str(a.get("url") or "")):
+            raise ValueError("that is a file or folder on this PC, not a website. Finish with done and say that find_files and open_file are the tools for it")
         url = webpage.tidy(a.get("url"))
         if not self.web.known(url):
             self.allow(task, "browser", "submit", f"Open a website you didn't mention, after reading a page\n{url}")

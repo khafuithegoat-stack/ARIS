@@ -1,4 +1,4 @@
-tools: write_file, read_file, list_files, save_to_pc, open_file
+tools: write_file, read_file, list_files, find_files, save_to_pc, open_file
 always: yes
 ---
 Files:

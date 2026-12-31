@@ -1584,7 +1584,7 @@ async function benchmark() {  // the Critic's test runs inside ARIS; this only s
 const CMDS = [['/stop', 'Stop the job that is running', stopJob], ['/new', 'Start a new chat', newChat], ['/chat', 'Show this chat', () => loadChat(true)], ['/benchmark', 'Test how well the Critic judges', benchmark], ['/history', 'Your earlier chats', () => pickChat().catch(e => toast(e.message))], ['/team', 'Plan it and split it between workers: /team your goal', null],
   ['/call', 'Talk to ARIS out loud', () => startCall()], ['/open', 'Open the page in its own tab', openRaw], ['/save', 'Save a copy of the page', saveRaw], ['/workshop', 'See and change what ARIS built', () => setView(3)],
   ['/tasks', 'Tasks and computer jobs', () => openDeck(true, 'tasks')], ['/code', 'Code mode', () => openDeck(true, 'code')], ['/content', 'Content studio', () => openDeck(true, 'content')],
-  ['/connectors', 'Connect your apps', () => openDeck(true, 'connect')], ['/skills', 'Your skills', () => openDeck(true, 'skills')], ['/browser', 'ARIS\u2019s own browser', () => openDeck(true, 'browser')],
+  ['/connectors', 'Connect your apps', () => openDeck(true, 'connect')], ['/skills', 'Your skills', () => openDeck(true, 'skills')], ['/logs', 'What went wrong, and what ARIS did', () => openDeck(true, 'logs')], ['/browser', 'ARIS\u2019s own browser', () => openDeck(true, 'browser')],
   ['/memory', 'What ARIS remembers', () => openDeck(true, 'mem')], ['/permissions', 'What ARIS may do without asking', () => openDeck(true, 'tasks')], ['/models', 'Models, keys and switches', () => openDeck(true, 'settings')],
   ['/quit', 'Close ARIS completely', quitAris], ['/classic', 'The old screen', () => location.href = '/classic'], ['/tweak', 'Frost, distortion, size and placement', () => openTweak(true)], ['/settings', 'Fonts, background and glass', () => openPrefs(true)]];
 function slashMenu(q) {
@@ -1648,8 +1648,12 @@ buildPrefs();
 { let saved; try { saved = localStorage.getItem('aris.screen.pic'); } catch {} if (saved) { const img = new Image(); img.onload = () => G?.setPicture(img); img.src = saved; } }
 
 /* ================= everything else ARIS does, on one glass pane ================= */
+let faults = 0;
+const fault = msg => { if (faults++ < 5) fetch('/logs/page', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({msg: String(msg).slice(0, 300)})}).catch(() => {}); };
+addEventListener('error', e => { if (e.message) fault(`${e.message} (line ${e.lineno})`); });
+addEventListener('unhandledrejection', e => { if (!/fetch|network|abort/i.test(e.reason)) fault(e.reason?.message || e.reason); });
 const DECK = [['tasks', 'Tasks'], ['inbox', 'For you'], ['watch', 'Watching'], ['mem', 'Memory'], ['code', 'Code'], ['content', 'Content'],
-  ['connect', 'Connectors'], ['skills', 'Skills'], ['browser', 'Browser'], ['settings', 'Models & permissions']];
+  ['connect', 'Connectors'], ['skills', 'Skills'], ['browser', 'Browser'], ['logs', 'Logs'], ['settings', 'Models & permissions']];
 let deckAt = 'tasks';
 function openDeck(on, at) {
   deckOpen = on;

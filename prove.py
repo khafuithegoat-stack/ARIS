@@ -73,10 +73,19 @@ const imgs=[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getAttr
 if(/lorem ipsum/i.test(t))throw Error('it still has Lorem ipsum text');const o=[];if(bad.length)throw Error('links to places that are not on the page: '+bad.slice(0,5).join(', '));if(imgs.length)o.push('pictures that do not load: '+imgs.slice(0,5).join(', '));if(ph)o.push('placeholder text: '+ph[0]);return o.length?'WARN '+o.join('; '):'links and pictures are fine'"""
 
 
+def is_game(html):
+    """A game says so in its title, a heading or its file, or has at least two things only games have. "Log level" isn't one."""
+    head = " ".join(re.findall(r"(?is)<(?:title|h1)[^>]*>(.*?)</(?:title|h1)>", html))
+    if re.search(r"(?i)\b(?:logs?|dashboard|tracker|report|viewer|planner|monitor)\b", head) and not re.search(r"(?i)\bgame\b", head):
+        return False
+    signs = {"game": r"\bgames?\b", "over": r"game\s*-?over", "score": r"\b(?:high\s*-?)?scores?\b", "player": r"\bplayer\b", "lives": r"\blives\b", "kind": r"\b(?:snake|tetris|pong|breakout|invaders)\b"}
+    return bool(re.search(r"(?i)\b(?:game|snake|tetris|pong|breakout|invaders)\b", head)) or sum(bool(re.search(p, html, re.I)) for p in signs.values()) >= 2
+
+
 def steps(html):
     """The tests for this page. A game gets played; any other page gets every button pressed and its forms filled in."""
     keys = bool(re.search(r"key(down|up|press)", html))
-    game = bool(re.search(r"\b(game|score|snake|player|level)\b", html, re.I)) and (keys or "<canvas" in html.lower())
+    game = is_game(html) and (keys or "<canvas" in html.lower())
     ready = {"name": "get ready", "js": SEE + ";return true"}
     out = [ready,
            {"name": "the page shows something", "js": "await wait(1200);const w=$words().trim(),c=[...document.querySelectorAll('canvas')].some(c=>{const x=c.getContext('2d');if(!x||!c.width)return !!c.width;"
