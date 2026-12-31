@@ -20,6 +20,7 @@ import composio_link
 import drive
 import gcal
 import gmail
+import skills
 
 ROOT = Path(__file__).resolve().parent
 NAMES = {"mail": "Gmail", "calendar": "Calendar", "drive": "Drive"}
@@ -193,7 +194,7 @@ def no_blanks(text):
     return re.sub(r"[ \t]*\[(your|my|sender|owner|name)[^\]\n]{0,30}\]", "", text, flags=re.I).rstrip()
 
 
-NEEDS = {"search_mail": ("query",), "read_mail": ("id",), "save_draft": ("id", "to", "subject", "text"), "see_calendar": ("when", "date", "query"),
+NEEDS = {"guidance": ("query",), "search_mail": ("query",), "read_mail": ("id",), "save_draft": ("id", "to", "subject", "text"), "see_calendar": ("when", "date", "query"),
          "new_event": ("subject", "date", "time"), "find_files": ("query",), "read_file": ("id", "query"), "answer": ("text",)}
 FIELDS = {"mail": ("query", "id", "to", "subject", "text"), "calendar": ("query", "when", "date", "time", "subject", "text"), "drive": ("query", "id", "text")}
 ORDER = ("query", "id", "when", "date", "time", "to", "subject", "text")
@@ -277,7 +278,10 @@ class Helper:
 
     def run(self, goal, task, turns=()):
         talk = "".join(f"Owner: {q[:400]}\nYou: {a[:900]}\n" for q, a in list(turns)[-2:])
-        msgs = [{"role": "system", "content": self.system()},
+        system = self.system()
+        if skills.has_guide("google"):
+            system += '\n- guidance: put an available action name in "query" to read its tool-google instructions without doing it.'
+        msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": (f"EARLIER IN THIS CHAT:\n{talk}\n" if talk else "") + f"THE OWNER ASKS: {goal}"}]
         mail, cal, files = ("mail" in self.use), ("calendar" in self.use), ("drive" in self.use)
         did, read, made, mails, docs, looked = set(), [], [], set(), set(), False
@@ -315,11 +319,22 @@ class Helper:
             nothing = looked and not mails and not docs and "event" not in todo
             if not can or n >= self.max_steps - 2 or (nothing if todo else did or turns):
                 can.append("answer")
+            if any(c != "answer" for c in can) and skills.has_guide("google"):
+                can.append("guidance")
             remind = f"The owner asked you: \"{goal[:300]}\"\n" + ("Tell the owner what they asked. Don't write a reply to anyone.\n" if not todo and mail else "")
             now = msgs + [{"role": "user", "content": remind + "Actions you can use now: " + ", ".join(can)}]
             o = (self.fill and self.fill(now, forms(can, mails | docs))) or self.ask(now, schema(can, mails | docs))
             f = lambda k: str(o.get(k) or "").strip()
             act, text, uid = f("action"), f("text"), (re.findall(r"f?\d+", f("id")) or [""])[0]
+            event_tool = "add_event" if self.can_add else "event_page"
+            if act == "guidance" and act in can:
+                action = f("query")
+                if action == "new_event" and action in can:
+                    result = skills.guidance("google", event_tool, [event_tool])
+                else:
+                    result = skills.guidance("google", action, can)
+                msgs += [{"role": "assistant", "content": json.dumps(o)[:500]}, {"role": "user", "content": result}]
+                continue
             if act == "answer" and "answer" in can and text:
                 if text.count("}") > text.count("{"):
                     text = re.sub(r"['\"]?\}+$", "", text).rstrip()
@@ -341,8 +356,7 @@ class Helper:
             except PermissionError as e:
                 return Private(str(e))
             except Exception as e:
-                import skills
-                result = f"ERROR: {e}" + skills.tip(act, "google")
+                result = f"ERROR: {e}" + skills.tip(event_tool if act == "new_event" else act, "google")
             for m in msgs[2:]:  # a small model has little room: keep the newest result whole and shorten older ones
                 if m["role"] == "user" and len(m["content"]) > 1500:
                     m["content"] = m["content"][:1500] + "\n(shortened)"

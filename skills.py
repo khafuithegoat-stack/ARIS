@@ -2,7 +2,7 @@
 
 The hive sees only names and one-line descriptions, and loads a skill's text when a job needs it. Stdlib only.
 
-Skills called tool-... teach ARIS its own tools, one "## tool" section each. They are listed apart from the owner's
+Registered tool guides teach ARIS its own tools, one "## tool" section each. They are listed apart from the owner's
 skills, and when a tool fails, its section's advice is handed to the model together with the error (tip).
 """
 import base64
@@ -18,8 +18,61 @@ SHELVES = {"hive": ("files", "web", "computer", "apps", "memory", "self", "pytho
            "code": ("code-project", "code-team"), "google": ("google",)}  # which tool skills each part of ARIS uses
 
 
+GUIDES = frozenset("tool-" + shelf for shelves in SHELVES.values() for shelf in shelves)
+
+
 def for_tools(name):
-    return str(name).startswith("tool-")
+    return name in GUIDES
+
+
+def allowed(name, where):
+    return not for_tools(name) or name[5:] in SHELVES[where]
+
+
+def scoped(on, where):
+    return {n: v for n, v in on.items() if allowed(n, where)}
+
+
+def inventory(on):
+    """Chat can describe all roles, even when only a specialist can use a guide."""
+    owners = sorted(n for n in on if not for_tools(n))
+    lines = ["Owner's saved skills: " + ", ".join(owners)] if owners else []
+    groups = {}
+    for name in sorted(on):
+        if for_tools(name):
+            roles = [role for role in SHELVES if allowed(name, role)]
+            if roles:
+                groups.setdefault("/".join(roles), []).append(name)
+    for roles, names in groups.items():
+        lines.append(f"Tool skills ({roles}): " + ", ".join(names))
+    if not lines:
+        return "\nNo enabled skills."
+    return "\nEnabled skills across ARIS (include both kinds when listing skills). Guidance grants no permissions.\n" + "\n".join(lines)
+
+
+def section(text, tool):
+    if not re.fullmatch(r"\w+", tool):
+        raise ValueError("Expected a tool name")
+    match = re.search(rf"(?ms)^## {tool}[ \t]*\n.*?(?=^## |\Z)", text)
+    if not match:
+        raise ValueError("No such tool section")
+    return match[0].strip()
+
+
+def has_guide(where):
+    name = "tool-" + where
+    return where in ("computer", "google") and allowed(name, where) and name not in OFF() and (HOME / name / "SKILL.md").is_file()
+
+
+def guidance(where, tool, actions):
+    """Local read-only lookup for the computer and private Google loops."""
+    if tool in actions and has_guide(where):
+        try:
+            text = (HOME / ("tool-" + where) / "SKILL.md").read_text("utf-8")
+            return section(text, tool)[:1500]
+        except (OSError, ValueError):
+            pass
+    return "No guidance available for that action."
 
 
 def tip(tool, where="hive"):
@@ -29,12 +82,11 @@ def tip(tool, where="hive"):
             continue
         try:
             text = (HOME / f"tool-{shelf}" / "SKILL.md").read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
+            part = section(text, str(tool))
+        except (OSError, ValueError):
             continue
-        m = re.search(rf"(?ms)^## {re.escape(str(tool))}[ \t]*\n(.*?)(?=^## |\Z)", text)
-        if m:
-            lines = [x.lstrip("- ").strip() for x in m[1].splitlines() if re.match(r"- (?:Example|If it fails)", x)]
-            return ("\nHOW TO GET IT RIGHT: " + " ".join(lines)[:600]) if lines else ""
+        lines = re.findall(r"(?m)(?:^|[ \t])- ((?:Example(?: step| \([^\n)]*\))?|If it fails):[^\n]*)", part)
+        return ("\nHOW TO GET IT RIGHT: " + " ".join(lines)[:600]) if lines else ""
     return ""
 
 
@@ -67,6 +119,8 @@ class Skills:
         s = re.sub(r"[^a-z0-9]+", "-", str(name).lower()).strip("-")[:48]
         if not s:
             raise ValueError("give the skill a name")
+        if for_tools(s):
+            raise ValueError("that name is reserved for an ARIS tool guide")
         return s
 
     def write(self, name, about, body):

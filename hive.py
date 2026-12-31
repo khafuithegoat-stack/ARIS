@@ -15,6 +15,7 @@ from pathlib import Path
 
 import blanks
 import guide
+import skills
 import memory
 import pcfiles
 import claude_link
@@ -1059,7 +1060,7 @@ class LLM:
     def script(self, goal):
         """All the steps of a computer job in one call to a strong, quick model."""
         import hands
-        o = parse_json(self.cloud.hunt("plan_pc", {"messages": [{"role": "system", "content": hands.PLANNER}, {"role": "user", "content": f"GOAL: {goal}"}],
+        o = parse_json(self.cloud.hunt("plan_pc", {"messages": [{"role": "system", "content": hands.planner_prompt()}, {"role": "user", "content": f"GOAL: {goal}"}],
                        "temperature": 0.2, "max_tokens": 1500, "chat_template_kwargs": {"enable_thinking": False}}, 3, 8))
         self.calls += 1
         return o.get("steps") if isinstance(o, dict) else None
@@ -1204,7 +1205,11 @@ def t_remember(hive, a, who):
 
 
 def t_about_aris(hive, a, who):
-    return guide.about(hive.board.mem, a.get("question", ""), usable(hive, hive.computer_ok())) or "ARIS has no note about that. Say you aren't sure; don't guess."
+    question = a.get("question", "")
+    note = guide.about(hive.board.mem, question, usable(hive, hive.computer_ok()))
+    if getattr(hive, "skills", None) and re.search(r"(?i)\bskills?\b", question):
+        note = skills.inventory(hive.skills.on()) + "\n" + note
+    return note or "ARIS has no note about that. Say you aren't sure; don't guess."
 
 
 def t_list_files(hive, a, who):
@@ -1388,7 +1393,19 @@ def t_app_run(hive, a, who):
 
 def t_use_skill(hive, a, who):
     name, limit = str(a.get("name", "")).strip(), hive.room(6000)
-    whole = hive.skills.text(name, 200_000)
+    if not getattr(hive, "skills", None) or not skills.allowed(name, "hive"):
+        raise ValueError("No such skill available to this worker")
+    try:
+        whole = hive.skills.text(name, 200_000)
+    except (ValueError, OSError):
+        raise ValueError("No such enabled skill here. Check the listed names.") from None
+    label = "The owner's skill (follow it where it fits the task):"
+    if skills.for_tools(name):
+        label = f"Tool guidance ({name}). Use only available tools with existing permissions:"
+        limit = hive.room(3800)
+        if a.get("tool"):
+            whole = skills.section(whole, str(a["tool"]).strip())
+            return label + "\n" + clip(whole, limit)  # never mix in other sections from memory
     if len(whole) > limit:  # too long for one prompt: how it starts, then the sections that fit this job best
         text, left = whole[: limit // 3], limit * 2 // 3
         for *_, title, part, ref in hive.board.mem.search(getattr(hive, "goal", "") or name, 40, ("skills",), ref=name):
@@ -1396,7 +1413,7 @@ def t_use_skill(hive, a, who):
                 text += f"\n\n[{title}]\n{part}"
                 left -= len(part) + len(title)
         whole = text + "\n\n[ARIS left out the sections that fit this job least]"
-    return "The owner's skill (follow it where it fits the task):\n" + whole
+    return label + "\n" + whole
 
 
 TOOLS.update({
@@ -1407,7 +1424,7 @@ TOOLS.update({
     "browser_read": (t_browser_read, '{"find": "optional words"} look at the open page again'),
     "app_find": (t_app_find, '{"query": "what you want done"} find actions in the owner\'s connected apps, with their arguments'),
     "app_run": (t_app_run, '{"tool": "SLACK_...", "args": {...}} run one action that app_find listed'),
-    "use_skill": (t_use_skill, '{"name": "..."} load one of the owner\'s skills and follow it'),
+    "use_skill": (t_use_skill, '{"name": "...", "tool": "optional tool section"} load a listed owner skill or tool guide'),
 })
 
 
@@ -1418,7 +1435,7 @@ def usable(hive, computer):
         off |= {"web_search", "browser_open", "browser_click", "browser_type", "browser_read"}
     if not getattr(hive, "apps", None) or not hive.apps.connected():
         off |= {"app_find", "app_run"}
-    if not getattr(hive, "skills", None) or not hive.skills.on():
+    if not getattr(hive, "skills", None) or not skills.scoped(hive.skills.on(), "hive"):
         off.add("use_skill")
     if not CFG.get("allow_python"):
         off.add("run_python")
@@ -1428,14 +1445,17 @@ def usable(hive, computer):
 def skill_lines(hive, job):
     """The skills that fit this job, with what they do; the others by name only, so a long list costs little.
     The ones about ARIS's own tools come last and are few, so they never push out the owner's."""
-    import skills
-    usable_here = {f"tool-{x}" for x in skills.SHELVES["hive"]}
-    on = {n: v for n, v in hive.skills.on().items() if not skills.for_tools(n) or n in usable_here}
+    on = skills.scoped(hive.skills.on(), "hive")
     ranked = list(dict.fromkeys(ref for *_, ref in hive.board.mem.search(job, 30, ("skills",)) if ref in on))
     mine, tools = [n for n in sorted(on) if not skills.for_tools(n)], [n for n in sorted(on) if skills.for_tools(n)]
     fit = (mine if len(mine) <= 5 else [n for n in ranked if n in mine][:4]) + [n for n in ranked if n in tools][:2]
-    rest = [n for n in mine + tools if n not in fit]
-    return "\n".join([f"- {n}: {on[n][0][:160]}" for n in fit] + (["- others: " + ", ".join(rest[:40])] if rest else []))
+    lines = []
+    for names, kind in ((mine, "owner skill"), (tools, "tool guide")):
+        lines.extend(f"- {n}: {on[n][0][:160]} ({kind})" for n in fit if n in names)
+        rest = [n for n in names if n not in fit][:40]
+        if rest:
+            lines.append(f"- Other {kind}s: " + ", ".join(rest))
+    return "\n".join(lines)
 
 
 def extras_note(hive, job=""):
@@ -1443,8 +1463,8 @@ def extras_note(hive, job=""):
     apps = hive.apps.connected() if getattr(hive, "apps", None) else {}
     if apps:
         out += "\nConnected apps (app_find, then app_run): " + ", ".join(apps.values()) + "."
-    if getattr(hive, "skills", None) and hive.skills.on():
-        out += "\nSkills (use_skill when one fits; tool-... ones teach your tools, for when you are unsure how):\n" + skill_lines(hive, job)
+    if getattr(hive, "skills", None) and skills.scoped(hive.skills.on(), "hive"):
+        out += "\nSkills (use_skill when one fits, within existing permissions):\n" + skill_lines(hive, job)
     return out
 
 
@@ -1847,9 +1867,8 @@ class Hive:
         apps = self.apps.connected() if getattr(self, "apps", None) else {}
         if apps:
             more += f"\n- the connected apps are: {', '.join(apps.values())}"
-        own = [n for n in self.skills.on() if not n.startswith("tool-")] if getattr(self, "skills", None) else []
-        if own:
-            more += f"\n- the owner's saved skills are: {', '.join(own)}"
+        if getattr(self, "skills", None):
+            more += skills.inventory(self.skills.on())
         more += "\nIf the owner asks what you can do, tell them this list in your own words." + (FRONT_PC if pc else "") + FRONT_SHOW
         files, past = guide.recent_files(WS, 8), self.lately()
         if files:
@@ -2206,7 +2225,6 @@ class Hive:
                 + (f"\n\nFiles already in the workspace, newest first: {', '.join(files)}" if files else "")
                 + time.strftime("\n\nIt is now %A %d %B %Y, %H:%M."))
         msgs = [{"role": "system", "content": worker_prompt(name, role, self.steps(), self.computer_ok(), have, note)}, {"role": "user", "content": user}]
-        import skills
         seen, last, tipped = set(), {}, set()
         for step in range(self.steps()):
             self.check_stop()
@@ -2223,10 +2241,13 @@ class Hive:
                 log(name, "answered in plain words; the Critic decides if it will do", "33", kind="quiet")
                 return e.said
             last, act, args = o, o.get("action", "finish"), o.get("args") or {}
-            if act == "finish" or act not in TOOLS:
+            if act == "finish":
                 for f in (o.get("facts") or [])[:3]:
                     self.board.remember(str(f), name)
                 return o.get("answer") or o.get("thought", "")
+            if not isinstance(act, str) or act not in have:
+                msgs.append({"role": "user", "content": "That action is unavailable. Use a listed tool or finish."})
+                continue
             log(name, f"{act} {clip(json.dumps(args, ensure_ascii=False), 120)}", "90", kind="tool", n=task["n"])
             key = act + json.dumps(args, sort_keys=True)
             if act.startswith("browser_"):  # the same press on a new page is a new step
@@ -2237,16 +2258,20 @@ class Hive:
                 seen.add(key)
                 if act == "read_page" or act.startswith(("web_", "browser_")):
                     self.read_web = True  # what follows may carry words from a web page
+                denied = False
                 try:
-                    obs = TOOLS[act][0](self, args, name)
+                    obs = have[act][0](self, args, name)
+                except PermissionError as e:
+                    denied = True
+                    obs = f"ERROR: {e}"
                 except Exception as e:
                     obs = f"ERROR: {e}"
                 self.did.setdefault(name, []).append(f"{act} {clip(json.dumps(args, ensure_ascii=False), 140)} -> {clip(obs, 500)}")
-                if obs.startswith("ERROR") and act not in tipped and "didn't allow" not in obs:  # once per tool, and never a way around the owner's no
+                if obs.startswith("ERROR") and not denied and act not in tipped and "didn't allow" not in obs:
                     tipped.add(act)
                     obs += skills.tip(act)
             msgs += [{"role": "assistant", "content": json.dumps(o, ensure_ascii=False)},
-                     {"role": "user", "content": f"RESULT of {act}:\n{clip(obs, self.room(4000 if act in ('read_page', 'use_skill') or act.startswith(('browser_', 'web_', 'app_')) else 1500))}"}]
+                     {"role": "user", "content": f"RESULT of {act}:\n{clip(obs, self.room(4000 if act in ('read_page', 'use_skill', 'about_aris') or act.startswith(('browser_', 'web_', 'app_')) else 1500))}"}]
         return last.get("answer") or last.get("thought", "(no result)")
 
     def own_tests(self, task, path):
@@ -2894,7 +2919,7 @@ def serve(hive, port, background=False):
         if use_eyes:
             see.watch(over)
         try:
-            return hands.Hands(real, lambda msgs, schema: hive.llm.step_json(msgs, schema, oc.get("role", "fast"), hands.TOOLS, hands.LISTS),
+            return hands.Hands(real, lambda msgs, schema: hive.llm.step_json(msgs, schema, oc.get("role", "fast"), hands.step_tools(schema), hands.LISTS),
                                perms, WS / "notes", plan=hive.llm.script if hive.llm.cloud.active else None, match=hive.llm.match, max_steps=oc.get("tool_steps", 25), eyes=take_over).run(goal, task)
         finally:
             over.set()
@@ -2960,7 +2985,7 @@ def serve(hive, port, background=False):
     hive.look = look
 
     # -- ARIS's own browser, connected apps, skills
-    import browser, connectors, skills
+    import browser, connectors
     def action(**k):  # one thing ARIS is doing right now, for the screen to show
         log("pc" if k.get("source") == "pc" else "web", str(k.get("what", ""))[:200], "35", kind="action", **k)
     hive.web = browser.Browser(ROOT, perms, report=lambda **k: action(source="browser", **k),

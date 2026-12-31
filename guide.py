@@ -17,7 +17,7 @@ CAN = [  # (tools, what to tell the owner and the quick answer)
     ({"web_search", "browser_open"}, "search the web and use websites in ARIS's own browser"),
     ({"app_find"}, "work in connected apps"),
     ({"remember"}, "remember things between chats"),
-    ({"use_skill"}, "follow the owner's saved skills"),
+    ({"use_skill"}, "load owner skills and tool guidance when needed"),
 ]
 
 

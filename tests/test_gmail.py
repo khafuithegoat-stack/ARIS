@@ -179,6 +179,33 @@ class HelperTests(unittest.TestCase):
             return steps.pop(0)
         return personal.Helper(model, lambda n, a: tools[n](a), allow).run(goal, self.task, turns)
 
+    def test_guidance_does_not_count_as_mail_access(self):
+        self.go("what did ama say?", do("guidance", query="search_mail"), do("guidance", query="save_draft"),
+                do("search_mail"), do("answer", text="Lunch."))
+        self.assertIn("guidance", self.can[0])
+        self.assertIn("## search_mail", self.seen[1])
+        self.assertIn("No guidance", self.seen[2])
+        self.assertEqual(self.can[0], self.can[2])
+
+    def test_forms_gate_read_guidance_until_search(self):
+        seen = []
+        steps = iter([do("guidance", query="read_mail"), do("search_mail"), do("guidance", query="read_mail"),
+                      do("answer", text="Done")])
+        def fill(msgs, forms):
+            seen.append(msgs[-2]["content"])
+            self.assertEqual(forms["guidance"], [("query", None, 60)])
+            return next(steps)
+        tool = mock.Mock(return_value={"found": 1, "emails": [dict(id="5", date="", subject="", unread=False, **{"from": "A"})]})
+        allow = mock.Mock()
+        personal.Helper(self.fail, tool, allow, fill=fill).run("check my inbox", Task())
+        self.assertIn("No guidance", seen[1])
+        self.assertIn("## read_mail", seen[3])
+        tool.assert_called_once()
+        allow.assert_called_once()
+        with mock.patch.object(personal.skills, "OFF", return_value={"tool-google"}):
+            self.go("check my inbox", do("search_mail"), do("answer", text="Done"))
+            self.assertNotIn("guidance", self.can[0])
+
     def test_search_read_answer(self):
         r = self.go("what did ama say?", do("search_mail", query="from:ama"), do("read_mail", id="id 5"), do("answer", text="Lunch on Friday at 1."))
         self.assertIsInstance(r, personal.Private)
@@ -190,7 +217,7 @@ class HelperTests(unittest.TestCase):
     def test_must_look_before_answering_or_replying(self):
         self.go("reply to ama", do("answer", text="Done!"), do("search_mail", query="ama"), do("save_draft", id="5", text="Yes"),
                 *[do("answer", text="ok")] * 5)
-        self.assertEqual(self.can[:4], ["search_mail", "search_mail", "search_mail, read_mail", "search_mail, read_mail"])
+        self.assertEqual(self.can[:4], ["search_mail, guidance"] * 2 + ["search_mail, read_mail, guidance"] * 2)
         self.assertEqual(self.go("did ama reply to me?", do("search_mail"), do("answer", text="Yes.")).split("\n")[0], "Yes.")  # a question, not an order
         self.assertEqual(self.imap.saved, [])
 

@@ -225,7 +225,11 @@ class HelperTests(DriveTests.__base__):
             self.props = set(schema["properties"])
             return steps.pop(0)
         self.task = Task()
-        return personal.Helper(model, tool, lambda *a: self.asked.append(a[:2]), use, self.pages.append, date(2026, 12, 25)).run(goal, self.task, turns)
+        # Resolve relative periods in the fake calendar against the helper's clock too.
+        today = date(2026, 12, 25)
+        with mock.patch.object(gcal, "date", wraps=date) as clock:
+            clock.today.return_value = today
+            return personal.Helper(model, tool, lambda *a: self.asked.append(a[:2]), use, self.pages.append, today).run(goal, self.task, turns)
 
     def test_calendar_question(self):
         r = self.go("what's on my calendar on Sunday?", {"calendar"}, do("answer", text="Church at 9."))
@@ -237,6 +241,33 @@ class HelperTests(DriveTests.__base__):
         self.assertIn("Sat 26 Dec 2026:\n- nothing", r)  # the model was wrong, and it shows
         self.assertEqual(self.props, {"action", "text"})  # only the fields this step needs
         self.assertEqual(self.asked, [("calendar", "read")])
+
+    def test_calendar_guidance_and_failure_follow_event_mode(self):
+        for can_add, section in ((False, "event_page"), (True, "add_event")):
+            steps = iter([do("guidance", query="new_event"), do("new_event", subject="Dinner", date="2026-12-26"),
+                          do("answer", text="Failed")])
+            seen = []
+            def model(msgs, schema):
+                seen.append(msgs[-2]["content"])
+                return next(steps)
+            def tool(name, args):
+                if name == "see_calendar":
+                    return dict(found=0, events=[], range="Saturday")
+                if name == section:
+                    raise ValueError("calendar error")
+                return dict(title="Dinner", when="Saturday")
+            helper = personal.Helper(model, tool, mock.Mock(), ("calendar",), can_add=can_add, max_steps=4)
+            helper.run("add dinner on Saturday to my calendar", Task())
+            self.assertIn("## " + section, seen[1])
+            self.assertIn("calendar error", seen[2])
+            self.assertIn("If it fails:", seen[2])
+
+    def test_drive_guidance_requires_search(self):
+        self.go("find syllabus", {"drive"}, do("guidance", query="read_file"), do("find_files", query="syllabus"),
+                do("guidance", query="read_file"), do("answer", text="Found"))
+        self.assertIn("No guidance", self.seen[1])
+        self.assertIn("## read_file", self.seen[3])
+        self.assertEqual(self.asked, [("drive", "read")])
 
     def test_new_event_opens_a_page_and_says_it_is_not_saved(self):
         r = self.go("add dinner on Saturday at 6pm to my calendar", {"calendar"}, do("new_event", subject="Dinner", date="2026-12-26", time="18:00"), do("answer", text="Ready."))

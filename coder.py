@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 import standards
+import skills as tool_skills
 import hardware
 from securefile import load_json as protected_json_load, save_json as protected_json_save
 from token_count import estimate_messages
@@ -520,15 +521,42 @@ def skills(folder):
             try:
                 with zipfile.ZipFile(z) as f:
                     flat = "SKILL.md" in f.namelist()
+                    # Packages are owner content, even when a bundled guide was removed.
+                    if (flat and tool_skills.for_tools(z.stem.lower())) or any(
+                            tool_skills.for_tools(part.lower()) for entry in f.namelist()
+                            for part in Path(entry).parts):
+                        continue
                     f.extractall(mine / z.stem if flat else mine)
             except (zipfile.BadZipFile, OSError):
                 pass
     for base in (mine, Path.home() / ".claude" / "skills", Path(folder) / ".claude" / "skills"):
         for p in base.glob("*/SKILL.md") if base.is_dir() else []:
-            t = p.read_text("utf-8", "replace")
+            name = p.parent.name
+            if tool_skills.for_tools(name.lower()) and (base != mine or name != name.lower()):
+                continue
+            try:
+                t = p.read_text("utf-8", "replace")
+            except OSError:
+                continue
             m = re.search(r"(?m)^description:\s*(.+(?:\n[ \t]+.+)*)", t[:6000])
             out[p.parent.name] = (re.sub(r"\s+", " ", m[1]).strip(" >|\"'")[:400] if m else "", p)
     return out
+
+
+def code_skills(folder):
+    off = tool_skills.OFF()
+    return tool_skills.scoped({n: v for n, v in skills(folder).items() if n not in off}, "code")
+
+
+def skill_note(folder):
+    catalog = code_skills(folder)
+    if not catalog:
+        return ""
+    lines = ["## Skills (load with the skill tool when relevant, within existing permissions)"]
+    for name, (description, _) in catalog.items():
+        kind = "tool guide" if tool_skills.for_tools(name) else "owner skill"
+        lines.append(f"- {name} ({kind}): {description}")
+    return "\n".join(lines)
 
 
 def load_team():
@@ -621,7 +649,7 @@ class Session:
         self.messages = out + [{"role": "tool", "tool_call_id": i, "content": "Interrupted."} for i in need]
 
     # ---------------------------------------------------------- prompt
-    def system(self, extra=""):
+    def environment(self):
         have = [x for x in ("git", "node", "npm", "python", "py", "pip", "java", "ffmpeg", "cargo", "go") if shutil.which(x)]
         shell = ("Windows PowerShell 5.1. Chain commands with ; because && and || don't exist. Use -Encoding utf8 when writing files. Call npm.cmd and npx.cmd, because plain npm and npx are blocked here."
                  if WIN else "bash")
@@ -629,13 +657,16 @@ class Session:
                f"Installed: {', '.join(have) or 'no common developer tools found'}. Python: {sys.executable.replace('pythonw', 'python')}\n"
                f"Hardware: {hardware.summary(hardware.detect())} Memory is limited and the internet is slow and paid for, so keep downloads small.\n"
                f"Today: {datetime.now():%A %d %B %Y}")
+        return env
+
+    def system(self, extra=""):
+        env = self.environment()
         notes = []
         for p in (ROOT / "ARIS.md", self.folder / "ARIS.md", self.folder / "CLAUDE.md", self.folder / "AGENTS.md"):
             if p.is_file():
                 notes.append(f"## {p.name} ({'for every project' if p.parent == ROOT else 'this project'})\n{clip(p.read_text('utf-8', 'replace'), 12000)}")
-        sk = {n: v for n, v in skills(self.folder).items() if not n.startswith("tool-") or n.startswith("tool-code")}
-        if sk:
-            notes.append("## Skills (load one with the skill tool when it fits)\n" + "\n".join(f"- {n}: {d}" for n, (d, _) in sk.items()))
+        if note := skill_note(self.folder):
+            notes.append(note)
         mode = {"plan": "# PLAN MODE\nYou can only read. Explore, then call present_plan with a short, concrete plan. Make no changes yet."}.get(self.mode, "")
         self.env = env
         return (LEAD if self.leading() and not extra else PROMPT).format(env=env, extra="\n\n".join(x for x in ["# Project notes\n" + "\n\n".join(notes) if notes else "", mode, extra] if x))
@@ -644,14 +675,14 @@ class Session:
         return self.team and self.mode != "plan"
 
     def tools(self, kind="main"):
+        load = [x for x in MAIN_TOOLS if x["function"]["name"] == "skill"] if code_skills(self.folder) else []
         if kind == "main" and self.leading():
-            return READ_TOOLS + [RECALL, assign_tool(load_team())] + [x for x in MAIN_TOOLS if x["function"]["name"] in ("todo", "ask_user")
-                or x["function"]["name"] == "skill" and skills(self.folder)]  # the lead acts only through workers
+            return READ_TOOLS + load + [RECALL, assign_tool(load_team())] + [x for x in MAIN_TOOLS if x["function"]["name"] in ("todo", "ask_user")]
         if kind == "explore":
-            return READ_TOOLS
-        t = READ_TOOLS + ([] if self.mode == "plan" else EDIT_TOOLS) + self.hub.mcp_tools(self.mode)
+            return READ_TOOLS + load
+        t = READ_TOOLS + load + ([] if self.mode == "plan" else EDIT_TOOLS) + self.hub.mcp_tools(self.mode)
         if kind == "main":
-            t = t + [RECALL] + [x for x in MAIN_TOOLS if x["function"]["name"] != "skill" or skills(self.folder)] + ([PLAN_TOOL] if self.mode == "plan" else [])
+            t = t + [RECALL] + [x for x in MAIN_TOOLS if x["function"]["name"] != "skill"] + ([PLAN_TOOL] if self.mode == "plan" else [])
         return t
 
     # ---------------------------------------------------------- permissions
@@ -1099,10 +1130,12 @@ class Session:
             return self.loop(msgs, self.tools(kind), prof.get("steps_max", 40), sub=e, role=prof["models"], say=say, think=think)
 
         def brief(who, prof):
-            self.system("x")  # refreshes self.env
+            env = self.environment()
             notes = [clip(p.read_text("utf-8", "replace"), 6000) for p in (ROOT / "ARIS.md", self.folder / "ARIS.md", self.folder / "CLAUDE.md") if p.is_file()]
+            if note := skill_note(self.folder):
+                notes.append(note)
             return [{"role": "system", "content": WORKER.format(name=who, job=prof["job"], order=number(prof.get("order", [])), good=number(prof.get("good", [])),
-                     env=self.env, extra="# Project notes\n" + "\n\n".join(notes) if notes else "")}, {"role": "user", "content": "\n\n".join(card)}]
+                     env=env, extra="# Project notes\n" + "\n\n".join(notes) if notes else "")}, {"role": "user", "content": "\n\n".join(card)}]
         msgs = brief(j["worker"], w)
         report, why = attempt(j["worker"], w, msgs), ""
         tries = 3 if self.hub.review() and w.get("critic", True) else 0
@@ -1160,9 +1193,10 @@ class Session:
         return "Saved.", {}
 
     def t_skill(self, a):
-        s = skills(self.folder).get(a["name"])
+        available = code_skills(self.folder)
+        s = available.get(a.get("name"))
         if not s:
-            return "No skill has that name. Available: " + ", ".join(skills(self.folder)), {}
+            return "No skill has that name. Available: " + ", ".join(available), {}
         rest = [str(f) for f in s[1].parent.rglob("*") if f.is_file() and f != s[1]][:40]
         return s[1].read_text("utf-8", "replace") + (f"\n\nSkill folder: {s[1].parent}\nOther files:\n" + "\n".join(rest) if rest else ""), {}
 
@@ -1214,6 +1248,8 @@ class Session:
                 out, extra = getattr(self, "t_" + name)(a)
             if extra.get("diff") and getattr(self.local, "diffs", None) is not None:
                 self.local.diffs.append(f"--- {a.get('path')}\n{extra['diff']}")
+            if extra.get("bad"):
+                out = str(out) + tool_skills.tip(name, "code")
             if e:
                 self.update(e, state="error" if extra.get("bad") else "done", result=clip(out, 6000), diff=extra.get("diff", ""))
             return str(out)
@@ -1224,7 +1260,6 @@ class Session:
         except Exception as x:
             if e:
                 self.update(e, state="error", result=str(x)[:800])
-            import skills as tool_skills  # skills() is a function in this file
             return f"ERROR: {x}" + ("" if isinstance(x, PermissionError) else tool_skills.tip(name, "code"))
 
     def loop(self, msgs, tools, steps, sub=None, role=None, say=None, think=True):
@@ -1346,7 +1381,7 @@ class Session:
         own = commands(self.folder)
         if name in own:
             return own[name].replace("$ARGUMENTS", rest) + ("" if "$ARGUMENTS" in own[name] or not rest else "\n\n" + rest)
-        sk = skills(self.folder)
+        sk = code_skills(self.folder)
         if name in sk:
             return f"Load the skill \"{name}\" and use it. {rest}"
         return text
@@ -1520,7 +1555,7 @@ class Hub:
         s = self.get(sid)
         with s.lock:
             ev = [{k: v for k, v in e.items() if k[0] != "_"} for e in s.events if seen.get(str(e["id"]), -1) != e["v"]]
-            cmds = ["init", "compact", "clear"] + sorted(commands(s.folder)) + sorted(skills(s.folder)) if not seen else None
+            cmds = ["init", "compact", "clear"] + sorted(commands(s.folder)) + sorted(code_skills(s.folder)) if not seen else None
             return dict(events=ev, busy=s.busy, partial=s.partial, activity=s.activity, thought=s.thought, secs=round(time.time() - s.since) if s.busy else 0, todos=s.todos, mode=s.mode, team=s.team, title=s.title, folder=str(s.folder), commands=cmds,
                         used=min(100, s.size() * 100 // self.cfg.get("context_tokens", 150000)),
                         background=[[i, p[3][:80]] for i, p in s.procs.items() if p[0].poll() is None], mcp_errors=self.mcp_errors)

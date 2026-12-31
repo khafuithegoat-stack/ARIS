@@ -145,6 +145,34 @@ class HandsTests(unittest.TestCase):
         out = hands.Hands(pc, model, self.perms, self.tmp, max_steps=max_steps, wait_s=0, eyes=eyes).run("goal", task)
         return out, self.tasks.list()[0]["summary"]
 
+    def test_guidance_is_not_computer_work(self):
+        pc = FakePC()
+        self.go(pc, do("guidance", tool="press"), do("done"), do("done"))
+        self.assertIn("## press", self.heard[1])
+        self.assertIn("Nothing has been done", self.heard[2])
+        self.assertEqual(self.asked, [])
+
+    def test_planned_lookup_stops_script_and_reaches_step_model(self):
+        plan = lambda goal: [do("guidance", tool="press"), do("open_app", app="notepad")]
+        model = mock.Mock(return_value=do("ask", question="Which app?"))
+        h = hands.Hands(FakePC(), model, self.perms, self.tmp, plan=plan)
+        self.assertIn("guidance", hands.planner_prompt())
+        h.run("goal", self.tasks.start("operator", "goal"))
+        msgs, schema = model.call_args.args
+        self.assertIn("## press", msgs[-1]["content"])
+        self.assertIn("guidance", hands.step_tools(schema))
+        self.assertEqual(self.asked, [])
+        with mock.patch.object(hands.skills, "OFF", return_value={"tool-computer"}):
+            self.assertEqual(hands.planner_prompt(), hands.PLANNER)
+            self.assertEqual(h.script("goal"), [])
+            h.run("goal", self.tasks.start("operator", "goal"))
+            self.assertNotIn("guidance", hands.step_tools(model.call_args.args[1]))
+
+    def test_unknown_action_has_no_computer_guidance(self):
+        self.go(FakePC(), do("guidance", tool="use_computer"), do("ask", question="Which app?"))
+        self.assertIn("No guidance", self.heard[1])
+        self.assertEqual(self.asked, [])
+
     def test_open_notepad_and_type_makes_a_new_note(self):
         pc = FakePC(("my essay - Notepad", "notepad"))
         out, summary = self.go(pc, do("write_note", text="hello", name="greeting"), do("done", summary="Wrote hello."))

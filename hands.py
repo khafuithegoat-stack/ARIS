@@ -22,6 +22,7 @@ from urllib.parse import quote_plus, urlparse
 
 import buttons as btn
 import webpage
+import skills
 
 BROWSERS = {"chrome", "msedge", "firefox", "brave", "opera", "vivaldi", "arc"}
 SEARCH = {
@@ -64,6 +65,19 @@ TOOLS = {
 }
 SCHEMA = {"type": "object", "required": ["thought", "action", "args"], "properties": {
     "thought": {"type": "string"}, "action": {"type": "string", "enum": list(TOOLS)}, "args": {"type": "object"}}}
+
+HELP = '{"tool": "action name"} read one tool-computer section without doing the action'
+
+
+def step_tools(schema):
+    return dict(TOOLS, guidance=HELP) if "guidance" in schema["properties"]["action"]["enum"] else TOOLS
+
+
+def planner_prompt():
+    if not skills.has_guide("computer"):
+        return PLANNER
+    return PLANNER + "\n- guidance " + HELP + ". End the plan here so the next turn can use the guidance."
+
 
 SYSTEM = ("You work the owner's Windows PC through tools. You can't see the screen: you know only what the tools report.\n"
           'Each turn reply with ONLY one JSON object: {"thought": "one short sentence", "action": "<tool>", "args": {...}}\n'
@@ -459,7 +473,11 @@ class Hands:
                        ("Read a web page" if known else "Read a page you didn't mention, after reading another one") + f"\n{url}")
             return True
         self.web = webpage.Reader(goal, may)
-        msgs = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": f"GOAL: {goal}"}]
+        schema, system = SCHEMA, SYSTEM
+        if skills.has_guide("computer"):
+            schema = dict(SCHEMA, properties=dict(SCHEMA["properties"], action={"type": "string", "enum": [*TOOLS, "guidance"]}))
+            system += "\n- guidance " + HELP
+        msgs = [{"role": "system", "content": system}, {"role": "user", "content": f"GOAL: {goal}"}]
         worked, did, challenged, story, script = 0, set(), False, [], []
         again = [None, 0]  # the last step and how often it came round
         self.goal = goal.split("\n\n(Earlier in this chat")[0]
@@ -480,7 +498,7 @@ class Hands:
             if task.stop.is_set():
                 return self.end(task, "stopped", "Stopped by you.")
             try:
-                step = self.next(script) or self.ask(msgs, SCHEMA)
+                step = self.next(script) or self.ask(msgs, schema)
             except Exception as e:
                 return self.end(task, "stopped", f"The model didn't answer: {e}")
             if task.stop.is_set():
@@ -501,6 +519,8 @@ class Hands:
                 if challenged:
                     return self.end(task, "stopped", "Nothing was done: the model said it had finished without doing anything.")
                 challenged, result = True, "Nothing has been done yet. Use a tool, or use ask if these tools can't do it."
+            elif act == "guidance":
+                result = skills.guidance("computer", str(args.get("tool", "")), TOOLS)
             elif act not in TOOLS:
                 result = f"ERROR: there is no tool called {act!r}"
             else:
@@ -545,6 +565,11 @@ class Hands:
             return []
         out = []
         for s in (steps if isinstance(steps, list) else [])[:8]:
+            if isinstance(s, dict) and s.get("action") == "guidance":
+                args = s.get("args")
+                if isinstance(args, dict) and args.get("tool") in tuple(TOOLS) and skills.has_guide("computer"):
+                    out.append({"thought": "", "action": "guidance", "args": args})
+                break  # the interactive model must see the result before deciding what to do
             if not isinstance(s, dict) or s.get("action") not in TOOLS or not isinstance(s.get("args", {}), dict):
                 break
             out.append({"thought": "", "action": s["action"], "args": s.get("args") or {}})
@@ -597,7 +622,6 @@ class Hands:
             if type(e).__name__ == "TakenOver":
                 self.end(task, "stopped", "You moved the mouse while ARIS was typing, so it stopped and gave you back control.")
                 return None, False
-            import skills
             return f"ERROR: {e}" + ("" if isinstance(e, PermissionError) else skills.tip(act, "computer")), False
         self.perms.log(task.id, "aris", {"open_website": "browse", "search_web": "browse", "open_app": "open_app", "switch_to": "open_app",
                                          "list_windows": "look", "type_text": "type", "write_note": "type", "fill": "type",
